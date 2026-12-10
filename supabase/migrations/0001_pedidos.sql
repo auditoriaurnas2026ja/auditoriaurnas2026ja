@@ -24,6 +24,7 @@ create index if not exists pedidos_ip_idx on public.pedidos (ip_hmac, created_at
 -- Nenhum acesso público: só a Edge Function (service role) lê e escreve.
 alter table public.pedidos enable row level security;
 revoke all on public.pedidos from anon, authenticated;
+grant select, insert, update, delete on public.pedidos to service_role;
 
 -- Limpeza: chamada pela função a cada pedido.
 create or replace function public.limpar_pedidos() returns void
@@ -36,3 +37,6 @@ language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.limpar_pedidos() from public, anon, authenticated;
 grant execute on function public.limpar_pedidos() to service_role;
+
+-- Função criada pelo Supabase (RLS automático): não deve ser chamável pela API pública.
+revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
