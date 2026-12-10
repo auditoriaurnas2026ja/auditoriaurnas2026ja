@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<title>Confirmar envio · Auditoria Urnas 2026 Já</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a12);--ink:light-dark(#0f1a14,#eef4ef);--mut:light-dark(#4b5a51,#a9bcaf)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+header{background:#00843d;color:#fff;border-bottom:4px solid #ffd400;padding:14px max(5vw,16px)}
+header a{color:#fff;font:800 18px Archivo,sans-serif;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+h1{font:800 clamp(28px,5vw,40px)/1.1 Archivo,sans-serif;margin:0 0 16px}
+h2{font:800 20px Archivo,sans-serif;margin:28px 0 8px}
+.box{background:#ffd400;color:#0b2a6f;border-radius:10px;padding:18px 22px;font-weight:600}
+a{color:light-dark(#0b2a6f,#9db8ff)}
+.mut{color:var(--mut);font-size:15px}
+</style>
+</head><body>
+<header><a href="./">Auditoria Urnas 2026 Já</a></header>
+<main>
+<h1>Confirmar o envio do pedido</h1>
+<div class="box" id="st" role="status">Confirmando...</div>
+<p class="mut">O código do pedido é um comprovante do site, que é independente e não tem vínculo com o TSE. O número oficial é dado por quem recebe o pedido, que responde direto para o seu e-mail.</p>
+<p><a href="./#pedido">Voltar ao site</a></p>
+</main>
+<script>
+{const API="";
+const q=new URLSearchParams(location.search),st=document.getElementById("st");
+history.replaceState(null,"",location.pathname);
+if(!API){st.textContent="O envio automático ainda não está ativo."}
+else if(!q.get("id")||!q.get("t")){st.textContent="Link incompleto. Abra o link exatamente como chegou no seu e-mail."}
+else fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"confirmar",id:q.get("id"),t:q.get("t")})})
+.then(r=>r.json()).then(j=>{st.textContent=j.msg||j.erro||"Não foi possível confirmar."}).catch(()=>{st.textContent="Sem conexão com o servidor. Tente de novo em instantes."})}
+</script>
+</body></html>

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auditoria Urnas 2026 Já</title>
@@ -119,7 +119,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <body>
 <nav aria-label="Seções"><div class="wrap">
 <a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
-<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a>
+<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="wrap">
@@ -235,6 +235,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <ol class="steps">
 <li><b>Baixe o PDF</b> com o pedido e o comprovante. <button class="btn" type="button" id="pdf">Baixar PDF</button></li>
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
+<li id="autobox" hidden><b>Ou deixe o site enviar por você.</b> Mandamos um link de confirmação para o seu e-mail. Só depois que você confirmar, o pedido segue para <b>o destino acima</b>, com o PDF anexado, cópia para você e resposta direto para o seu e-mail. Exige CPF válido; limite de 1 pedido por CPF por dia. <div id="ts"></div><button class="btn" type="button" id="auto">Enviar automaticamente</button><p class="note" id="autost" role="status"></p></li>
 <li><b>Guarde a resposta.</b> Quem recebe gera o número oficial. Anote-o junto com o código acima.</li>
 </ol>
 <pre id="txt"></pre>
@@ -448,8 +449,7 @@ $("to").textContent=to;$("txt").textContent=cur.subject+"\n\n"+cur.text;
 $("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.cc)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
 $("out").hidden=false;$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
 $("copy").addEventListener("click",async()=>{if(!cur)return;try{await navigator.clipboard.writeText("Para: "+cur.to+"\nCc: "+cur.cc+"\nAssunto: "+cur.subject+"\n\n"+cur.text);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="Selecione o texto abaixo"}});
-$("pdf").addEventListener("click",()=>{if(!cur)return;
-if(!window.jspdf){$("pdf").textContent="PDF indisponível: use Copiar texto";return}
+const makePdf=()=>{
 const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=18,TW=W-2*M,BL="[preencher]";let y=0;
 const band=()=>{doc.setFillColor(0,132,61);doc.rect(0,0,W,9,"F");doc.setFillColor(255,212,0);doc.rect(0,9,W,2,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("AUDITORIA URNAS 2026 JÁ - site independente, sem vínculo com o TSE | "+cur.code,M,6);doc.setTextColor(20)};const head=()=>{y=20};
 const need=h=>{if(y+h>282){doc.addPage();head()}};
@@ -519,7 +519,22 @@ h1("PARTE IV - ANEXOS");
 tab(["Nº","Documento"],p.anx.map((i,k)=>[String(k+1),ANX[i]]),[14,160]);
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já (auditoriaurnas2026ja.com.br), sem vínculo com o TSE. Os fatos e dados foram informados por quem preencheu. Revise com assessoria jurídica antes de protocolar.",{i:1,s:8,c:[85,85,85]});}
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);band();doc.setFontSize(7.5);doc.setTextColor(110);doc.setFont("helvetica","normal");doc.text("pág. "+i+" de "+n,W-M,290,{align:"right"})}
-try{doc.save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
+return doc};
+$("pdf").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("pdf").textContent="PDF indisponível: use Copiar texto";return}
+try{makePdf().save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
+const API="",TS_KEY="";
+const cpfOk=c=>{const d=c.replace(/\D/g,"");if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;for(const n of [9,10]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);if(((s*10)%11)%10!==+d[n])return false}return true};
+if(API){$("autobox").hidden=false;if(TS_KEY){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.async=true;document.head.appendChild(sc);$("ts").innerHTML='<div class="cf-turnstile" data-sitekey="'+TS_KEY+'" data-language="pt-br"></div>'}}
+$("auto").addEventListener("click",async()=>{if(!cur||!API)return;const st=$("autost");
+if(!cpfOk(cur.v.cpf||"")){st.textContent="Para o envio automático, informe um CPF válido no item 1 e gere o pedido de novo.";return}
+if(!window.jspdf){st.textContent="Não foi possível gerar o PDF neste navegador.";return}
+const cap=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||"";
+if(TS_KEY&&!cap){st.textContent="Marque a verificação \"não sou um robô\" acima.";return}
+$("auto").disabled=true;st.textContent="Enviando...";
+try{const pdf=makePdf().output("datauristring").split("base64,")[1];
+const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"solicitar",nome:cur.v.nome,email:cur.cc,cpf:cur.v.cpf,dest:cur.to,subject:cur.subject,text:cur.text,code:cur.code,pdf_b64:pdf,captcha:cap})});
+const j=await r.json().catch(()=>({}));st.textContent=j.msg||j.erro||"Não foi possível enviar agora. Use o envio pelo seu e-mail.";if(!r.ok)$("auto").disabled=false}
+catch(e){st.textContent="Sem conexão com o servidor. Use o envio pelo seu e-mail.";$("auto").disabled=false}});
 }
 </script>
 

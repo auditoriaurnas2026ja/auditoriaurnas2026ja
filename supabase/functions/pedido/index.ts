@@ -1,0 +1,150 @@
+// Edge Function "pedido": recebe o pedido do formulário, pede confirmação por e-mail
+// e, depois de confirmado, envia ao destino com o PDF anexado e cópia para a pessoa.
+// Variáveis: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (automáticas), RESEND_API_KEY,
+// HMAC_SECRET, FROM_EMAIL, SITE_URL, TURNSTILE_SECRET (opcional), ALLOWED_ORIGIN.
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+
+const env = (k: string, d = "") => Deno.env.get(k) ?? d;
+const SITE = env("SITE_URL", "https://auditoriaurnas2026ja.com.br");
+const FROM = env("FROM_EMAIL", "Cidadão Audita <cidadaoaudita@auditoriaurnas2026ja.com.br>");
+const ORIGIN = env("ALLOWED_ORIGIN", SITE);
+const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+
+const LIMITE_CPF_DIA = 1;
+const LIMITE_IP_DIA = 5;
+const MAX_PDF = 3_000_000; // base64
+// Destinos aceitos para envio automático: Justiça Eleitoral, MP, Defensoria, OAB e entidades .org.br.
+const DEST_OK = [/@tse\.jus\.br$/i, /@tre-[a-z]{2}\.jus\.br$/i, /\.jus\.br$/i, /\.mp\.br$/i, /@mpf\.mp\.br$/i, /defensoria/i, /\.def\.br$/i, /oab/i, /\.org\.br$/i];
+
+const cors = (origin: string | null) => ({
+  "Access-Control-Allow-Origin": origin && (origin === ORIGIN || origin.endsWith(".claudeusercontent.com")) ? origin : ORIGIN,
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
+  "Vary": "Origin",
+});
+const json = (o: unknown, status: number, h: Record<string, string>) =>
+  new Response(JSON.stringify(o), { status, headers: { ...h, "Content-Type": "application/json" } });
+
+const enc = new TextEncoder();
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha256 = async (s: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
+const hmac = async (s: string) => {
+  const k = await crypto.subtle.importKey("raw", enc.encode(env("HMAC_SECRET")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(s)));
+};
+
+export function cpfValido(c: string): boolean {
+  const d = c.replace(/\D/g, "");
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (const n of [9, 10]) {
+    let s = 0;
+    for (let i = 0; i < n; i++) s += +d[i] * (n + 1 - i);
+    const dv = ((s * 10) % 11) % 10;
+    if (dv !== +d[n]) return false;
+  }
+  return true;
+}
+const emailOk = (e: string) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(e) && e.length < 200;
+
+async function resend(payload: Record<string, unknown>) {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!r.ok) throw new Error("envio falhou: " + r.status + " " + (await r.text()).slice(0, 200));
+}
+
+async function captchaOk(token: string, ip: string) {
+  const secret = env("TURNSTILE_SECRET");
+  if (!secret) return true; // captcha desligado até ser configurado
+  const f = new FormData();
+  f.append("secret", secret); f.append("response", token || ""); if (ip) f.append("remoteip", ip);
+  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: f });
+  return (await r.json()).success === true;
+}
+
+async function solicitar(b: any, ip: string) {
+  await db.rpc("limpar_pedidos");
+  const nome = String(b.nome || "").trim().slice(0, 120);
+  const email = String(b.email || "").trim().toLowerCase();
+  const dest = String(b.dest || "").trim().toLowerCase();
+  const cpf = String(b.cpf || "").replace(/\D/g, "");
+  const subject = String(b.subject || "").slice(0, 200);
+  const body = String(b.text || "").slice(0, 20000);
+  const code = String(b.code || "");
+  const pdf = String(b.pdf_b64 || "");
+  if (!nome || !emailOk(email)) return [400, { erro: "Informe nome e e-mail válidos." }];
+  if (!cpfValido(cpf)) return [400, { erro: "CPF inválido." }];
+  if (!emailOk(dest) || !DEST_OK.some((r) => r.test(dest))) return [400, { erro: "Este destino não aceita envio automático. Use o envio pelo seu próprio e-mail." }];
+  if (!/^AUJ26-\d{8}-[0-9A-F]{8}$/.test(code) || !subject.includes(code)) return [400, { erro: "Comprovante inválido. Gere o pedido novamente." }];
+  if (!pdf || pdf.length > MAX_PDF || !/^[A-Za-z0-9+/=]+$/.test(pdf)) return [400, { erro: "PDF ausente ou grande demais." }];
+  if (!(await captchaOk(String(b.captcha || ""), ip))) return [400, { erro: "Confirme que você não é um robô." }];
+
+  const cpf_hmac = await hmac("cpf:" + cpf);
+  const ip_hmac = ip ? await hmac("ip:" + ip) : null;
+  const desde = new Date(Date.now() - 864e5).toISOString();
+  const { count: nCpf } = await db.from("pedidos").select("id", { count: "exact", head: true })
+    .eq("cpf_hmac", cpf_hmac).in("status", ["pendente", "enviado"]).gte("created_at", desde);
+  if ((nCpf ?? 0) >= LIMITE_CPF_DIA) return [429, { erro: "Este CPF já fez um pedido nas últimas 24 horas." }];
+  if (ip_hmac) {
+    const { count: nIp } = await db.from("pedidos").select("id", { count: "exact", head: true }).eq("ip_hmac", ip_hmac).gte("created_at", desde);
+    if ((nIp ?? 0) >= LIMITE_IP_DIA) return [429, { erro: "Muitos pedidos desta conexão hoje. Tente amanhã." }];
+  }
+
+  const token = hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
+  const body_hash = await sha256(body);
+  const { data, error } = await db.from("pedidos").insert({
+    code, body_hash, cpf_hmac, ip_hmac, dest, token_hash: await sha256(token), email, nome, subject, body, pdf_b64: pdf,
+  }).select("id").single();
+  if (error) return [409, { erro: "Este comprovante já foi usado. Gere o pedido novamente." }];
+
+  const link = `${SITE}/confirmar.html?id=${data.id}&t=${token}`;
+  await resend({
+    from: FROM, to: [email], subject: `Confirme o envio do seu pedido ${code}`,
+    text: `Olá, ${nome}.\n\nRecebemos no site Auditoria Urnas 2026 Já um pedido em seu nome, com o comprovante ${code}, para envio a ${dest}.\n\nPara confirmar e enviar, abra este link em até 24 horas:\n${link}\n\nSe não foi você, ignore este e-mail: nada será enviado.\n\nO código ${code} é um comprovante do site, que é independente e não tem vínculo com o TSE. O número oficial é dado por quem recebe o pedido.`,
+  });
+  return [200, { ok: true, msg: `Enviamos um link de confirmação para ${email}. O pedido só sai depois que você confirmar.` }];
+}
+
+async function confirmar(b: any) {
+  const id = String(b.id || ""), t = String(b.t || "");
+  if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f]{64}$/.test(t)) return [400, { erro: "Link inválido." }];
+  const { data: p } = await db.from("pedidos").select("*").eq("id", id).single();
+  if (!p) return [404, { erro: "Pedido não encontrado ou já apagado." }];
+  if (p.status === "enviado") return [200, { ok: true, code: p.code, dest: p.dest, msg: "Este pedido já foi enviado." }];
+  if (p.status !== "pendente" || Date.now() - Date.parse(p.created_at) > 864e5) return [410, { erro: "Link expirado. Gere o pedido novamente." }];
+  if ((await sha256(t)) !== p.token_hash) return [403, { erro: "Link inválido." }];
+  // trava contra duplo clique
+  const { data: lock } = await db.from("pedidos").update({ status: "enviado", confirmed_at: new Date().toISOString(), token_hash: null })
+    .eq("id", id).eq("status", "pendente").select("id");
+  if (!lock?.length) return [200, { ok: true, code: p.code, dest: p.dest, msg: "Este pedido já foi enviado." }];
+  try {
+    await resend({
+      from: FROM, to: [p.dest], cc: [p.email], reply_to: p.email, subject: p.subject,
+      text: p.body + `\n\n---\nEnviado por ${p.nome} (${p.email}) por meio do site independente Auditoria Urnas 2026 Já, após confirmação do próprio e-mail. Responda diretamente a ${p.email}.`,
+      attachments: [{ filename: `${p.code}.pdf`, content: p.pdf_b64 }],
+    });
+  } catch (e) {
+    await db.from("pedidos").update({ status: "falhou" }).eq("id", id);
+    console.error(e);
+    return [502, { erro: "Não foi possível enviar agora. Use o envio pelo seu próprio e-mail." }];
+  }
+  await db.from("pedidos").update({ sent_at: new Date().toISOString(), email: null, nome: null, subject: null, body: null, pdf_b64: null }).eq("id", id);
+  return [200, { ok: true, code: p.code, dest: p.dest, msg: `Pedido ${p.code} enviado para ${p.dest}, com cópia para você.` }];
+}
+
+Deno.serve(async (req) => {
+  const h = cors(req.headers.get("origin"));
+  if (req.method === "OPTIONS") return new Response(null, { headers: h });
+  if (req.method !== "POST") return json({ erro: "Método não permitido." }, 405, h);
+  const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  try {
+    const b = await req.json();
+    const [s, o] = b.acao === "confirmar" ? await confirmar(b) : await solicitar(b, ip);
+    return json(o, s as number, h);
+  } catch (e) {
+    console.error(e);
+    return json({ erro: "Erro interno. Tente de novo ou use o envio pelo seu e-mail." }, 500, h);
+  }
+});
