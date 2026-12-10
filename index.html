@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria Urnas 2026 Já</title>
+<meta name="claude:search" content="Site independente e apartidário em português que explica, passo a passo, como pedir arquivos e auditoria do sistema eletrônico de votação das Eleições 2026 conforme as resoluções do TSE. Traz linha do tempo com prazos, lista de quem pode pedir, modelos de requerimento em PDF, um formulário que gera o pedido preenchido com comprovante e e-mail pronto, e links para as normas oficiais. Visual verde e amarelo, como um guia cívico de fiscalização eleitoral.">
+<meta name="description" content="Guia independente e apartidário para pedir arquivos e auditoria das Eleições 2026 conforme as regras do TSE, com modelos em PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday civic guide: firm, clear, neutral, never alarmist
+   IDEA a protocol form from a public office, printed in the national colours, with its deadline stamp
+   PICTURE the electoral cycle at true time scale, with a "hoje" marker and the windows still open
+   COLOUR flag green ground, gold yellow support, deep blue accent, white panels; night = same on dark green
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT green band: title + stamp countdown, full-width timeline beneath; then white sections in two columns, stacking under 700px */
+:root{color-scheme:light dark;--g:light-dark(#00843d,#0f5c33);--gd:light-dark(#006b31,#0a3f23);--y:#ffd400;--b:light-dark(#0b2a6f,#9db8ff);--bg:light-dark(#ffffff,#0c1a12);--pan:light-dark(#f2f7f3,#13261b);--ink:light-dark(#0f1a14,#eef4ef);--mut:light-dark(#4b5a51,#a9bcaf);--line:light-dark(#cfe0d4,#2a4434)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--b)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--gd);border-bottom:4px solid var(--y)}
+nav .wrap{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-decoration-color:var(--y);text-underline-offset:5px}
+nav .brand{font-family:Archivo;font-weight:800;font-size:17px;margin-right:8px;display:flex;align-items:center;gap:8px}
+.hero{background:var(--g);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.hero h1{font-size:clamp(40px,6.5vw,72px);font-weight:800}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:44ch;margin:14px 0 0}
+.tag{display:inline-block;background:#fff;color:#0b2a6f;font-weight:700;font-size:14px;border-radius:4px;padding:3px 10px;margin-bottom:14px}
+.stamp{background:var(--y);color:#0b2a6f;border-radius:10px;padding:18px 22px;min-width:250px;box-shadow:0 0 0 3px var(--y),0 0 0 6px #0b2a6f;transform:rotate(-1.5deg)}
+.stamp b{display:block;font:800 clamp(44px,6vw,64px)/1 Archivo;white-space:nowrap}
+.stamp span{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.tl{position:relative;margin-top:36px;height:210px}
+.tl .axis{position:absolute;left:0;right:0;top:105px;height:6px;background:rgba(255,255,255,.35);border-radius:3px}
+.tl .open{position:absolute;top:101px;height:14px;background:var(--y);border-radius:7px}
+.tl .m{position:absolute;top:0;height:100%;width:0}
+.tl .m i{position:absolute;left:-6px;top:102px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #0b2a6f}
+.tl .m div{position:absolute;width:112px;font-size:13.5px;line-height:1.25;left:-56px;text-align:center}
+.tl .m.up div{bottom:118px}.tl .m.dn div{top:124px}
+.tl .m div b{display:block;font-size:14px;white-space:nowrap}
+.tl .m.now i{width:16px;height:16px;left:-8px;top:100px;background:#0b2a6f;border-color:var(--y)}
+.tl .m.now div{color:var(--y);font-weight:700}
+.tl .yr{position:absolute;top:118px;font-size:13px;opacity:.8;transform:translateX(-50%)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:22px;height:8px;border-radius:4px;background:var(--y);margin-right:6px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.alert{border-left:6px solid var(--y);background:var(--pan);padding:16px 20px;border-radius:6px;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 54px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;font:800 18px/38px Archivo;text-align:center}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.alt{background:var(--pan)}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.doc{background:var(--bg);border:1px solid var(--line);border-top:8px solid var(--g);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.doc.c{border-top-color:var(--y)}
+.doc small{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--b);color:light-dark(#fff,#0b1a3f);font-weight:700;text-decoration:none;margin-top:auto;align-self:flex-start}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:Archivo;font-size:14px;color:var(--mut);font-weight:700}
+td.d{white-space:nowrap;font-weight:700}
+tr.past td{color:var(--mut)}
+tr.soon td.d{color:var(--g)}
+.st{font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.st.o{background:var(--y);color:#0b2a6f}.st.p{background:var(--line);color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+.src{font-size:14px;color:var(--mut)}
+footer{background:#0b2a6f;color:#e8eeff;border-top:8px solid var(--y)}
+footer a{color:#fff}
+@media(max-width:760px){.top{grid-template-columns:1fr}.stamp{justify-self:start}.two{grid-template-columns:1fr}}
+@media(max-width:900px){.tl{height:auto;margin-top:28px}.tl .axis,.tl .open,.tl .yr{display:none}
+.tl .m{position:relative;left:auto!important;width:auto;height:auto;padding:0 0 14px 26px;border-left:3px solid rgba(255,255,255,.35)}
+.tl .m i{left:-8px;top:4px}.tl .m.now i{left:-10px;top:2px}
+.tl .m div,.tl .m.up div,.tl .m.dn div{position:static;width:auto;text-align:left}.tl .m div b{display:inline;margin-right:6px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);font-weight:600}}
+fieldset{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:16px 18px 18px;margin:0 0 16px}
+legend{font:800 18px Archivo;padding:0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px;margin-top:10px}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px;margin-top:10px}
+.form label.opt{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:16px;min-height:32px}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#00843d}
+input,select,textarea{font:16px "Source Sans 3",system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:4px 24px}
+.note{font-size:15px;color:var(--mut);margin:10px 0 0}
+#err{color:#b42318;font-weight:600}
+button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;margin:6px 6px 0 0}
+.btn.big{min-height:52px;font-size:18px;padding:0 28px;background:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:var(--b);box-shadow:inset 0 0 0 2px var(--b)}
+.out{margin-top:24px}
+.out .btn{margin:6px 6px 0 0}
+.receipt{background:var(--y);color:#0b2a6f;border-radius:10px;padding:16px 20px;margin-bottom:20px;box-shadow:0 0 0 3px var(--y),0 0 0 6px #0b2a6f;display:inline-block}
+.receipt span,.receipt small{display:block;font-weight:600;font-size:14px}
+.receipt b{display:block;font:800 clamp(22px,4vw,34px)/1.1 Archivo;overflow-wrap:anywhere}
+#txt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
+.cta{display:inline-flex;margin-top:18px;background:var(--y);color:#0b2a6f}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Seções"><div class="wrap">
+<a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
+<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+<div class="top">
+<div>
+<span class="tag">Site independente e apartidário · não é o TSE</span>
+<h1>Fiscalizar a eleição é um direito previsto em norma</h1>
+<p class="lead">Guia prático para pedir arquivos e auditoria das Eleições 2026, seguindo as regras do Tribunal Superior Eleitoral, com modelos prontos para baixar.</p>
+<a class="btn cta" href="#pedido">Fazer meu pedido agora</a>
+</div>
+<div class="stamp" role="status"><span>Prazo para pedir arquivos termina em</span><b id="cd">—</b><span>12 de janeiro de 2027<br>100 dias do 1º turno (Res. 23.673, art. 48)</span></div>
+</div>
+<div class="tl" id="tl" aria-label="Linha do tempo do ciclo eleitoral 2026"></div>
+<div class="legend"><span>Janela aberta para pedidos de arquivos e de verificação após a eleição</span></div>
+</div></header>
+
+<section class="band alt" id="pedido"><div class="wrap">
+<h2>Faça o seu pedido</h2>
+<p>Preencha uma vez e o site monta o pedido, o PDF e o e-mail prontos. <b>Seus dados ficam só no seu navegador</b>: este site não recebe nem guarda nada. Você envia do seu próprio e-mail, com cópia para você.</p>
+<form id="f" class="form" autocomplete="on">
+<fieldset><legend>1. Quem está pedindo</legend>
+<div class="row">
+<label class="opt"><input type="radio" name="perfil" value="eleitor" checked> Sou eleitor(a)</label>
+<label class="opt"><input type="radio" name="perfil" value="entidade"> Represento uma entidade fiscalizadora</label>
+</div>
+<div class="grid">
+<label>Nome completo*<input id="nome" required></label>
+<label>E-mail*<input id="email" type="email" required></label>
+<label>CPF<input id="cpf" inputmode="numeric" placeholder="opcional"></label>
+<label>Telefone<input id="tel" inputmode="tel" placeholder="opcional"></label>
+<label>Título de eleitor<input id="titulo" inputmode="numeric" placeholder="opcional"></label>
+<label>UF*<select id="uf" required></select></label>
+<label>Município*<input id="mun" required></label>
+<label>Zona<input id="zona" inputmode="numeric"></label>
+<label>Seção<input id="secao" inputmode="numeric"></label>
+</div>
+<div class="grid ent" hidden>
+<label>Nome da entidade*<input id="ent"></label>
+<label>CNPJ<input id="cnpj" inputmode="numeric"></label>
+<label>Inciso do art. 6º<input id="inc" placeholder="ex.: I (partido)"></label>
+</div>
+</fieldset>
+<fieldset><legend>2. Motivos (marque quantos quiser)</legend>
+<div class="checks" id="mot"></div>
+<label>Outros motivos<input id="outro" placeholder="Descreva em uma frase"></label>
+<label>O que você observou (fatos, datas, locais e registros)<textarea id="fatos" rows="4" placeholder="Ex.: Na seção 123 da 45ª zona, a urna foi substituída às 10h, conforme ata da mesa."></textarea></label>
+</fieldset>
+<fieldset><legend>3. O que pedir</legend>
+<div class="checks">
+<label class="opt"><input type="checkbox" name="pede" value="arq" checked> Arquivos da minha seção ou zona: logs, RDV, imagens de BU (arts. 45 e 46)</label>
+<label class="opt"><input type="checkbox" name="pede" value="ver"> Verificação dos sistemas após a eleição, com plano de trabalho (arts. 51 e 52)</label>
+<label class="opt"><input type="checkbox" name="pede" value="inf" checked> Informações e relatórios de auditoria do meu estado</label>
+</div>
+</fieldset>
+<fieldset><legend>4. Para quem enviar</legend>
+<div class="row">
+<label class="opt"><input type="radio" name="dest" value="ent" checked> Cobrar uma entidade legitimada</label>
+<label class="opt"><input type="radio" name="dest" value="tse"> Enviar direto à Justiça Eleitoral</label>
+</div>
+<div class="grid d-ent">
+<label>Tipo de entidade<select id="tipo"><option>Partido político</option><option>OAB (seccional)</option><option>Ministério Público Eleitoral</option><option>Defensoria Pública</option></select></label>
+<label>Nome da entidade ou órgão<input id="dnome" placeholder="Ex.: OAB Seção São Paulo"></label>
+<label>E-mail da entidade*<input id="demail" type="email"></label>
+</div>
+<div class="d-tse" hidden>
+<div class="grid"><label>Destino<select id="tsedest"><option value="protocolo@tse.jus.br">TSE: Protocolo Administrativo (protocolo@tse.jus.br)</option><option value="">TRE do meu estado (informe o e-mail)</option></select></label>
+<label class="tre" hidden>E-mail do TRE<input id="treemail" type="email"></label></div>
+<p class="note">Pelo art. 6º da Res. 23.673/2021, só entidades fiscalizadoras fazem pedido formal de auditoria. Enviado por eleitor, o texto chega como manifestação e pedido de informação, e o número oficial é dado pelo tribunal quando o recebe.</p>
+</div>
+</fieldset>
+<button class="btn big" type="submit">Gerar meu pedido</button>
+<p class="note" id="err" role="alert"></p>
+</form>
+<div id="out" class="out" hidden>
+<div class="receipt"><span>Comprovante do site · não é protocolo do TSE</span><b id="code"></b><small id="rmeta"></small></div>
+<ol class="steps">
+<li><b>Baixe o PDF</b> com o pedido e o comprovante. <button class="btn" type="button" id="pdf">Baixar PDF</button></li>
+<li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
+<li><b>Guarde a resposta.</b> Quem recebe gera o número oficial. Anote-o junto com o código acima.</li>
+</ol>
+<pre id="txt"></pre>
+</div>
+</div></section>
+
+<section class="band" id="quem"><div class="wrap">
+<h2>Quem pode pedir auditoria</h2>
+<p class="alert"><b>Antes de tudo:</b> os pedidos formais de arquivos e de verificação dos sistemas são feitos pelas <b>entidades fiscalizadoras</b> listadas no art. 6º da Resolução TSE nº 23.673/2021. O eleitor comum tem outros caminhos, explicados ao lado, e pode acionar uma dessas entidades.</p>
+<div class="two">
+<div class="panel"><h3>Entidades fiscalizadoras (art. 6º)</h3>
+<ul class="chips"><li>Partidos, federações e coligações</li><li>OAB</li><li>Ministério Público</li><li>Defensoria Pública</li><li>Congresso Nacional</li><li>CGU</li><li>Polícia Federal</li><li>Sociedade Brasileira de Computação</li><li>CONFEA</li><li>CNJ</li><li>CNMP</li><li>TCU</li><li>CNI e Sistema S</li><li>Entidades sem fins lucrativos credenciadas no TSE</li><li>Departamentos de TI de universidades credenciadas</li></ul>
+<p class="src">A Defensoria Pública foi incluída pela Res. 23.758/2026. STF e Forças Armadas foram retirados da lista pela Res. 23.722/2023.</p></div>
+<div class="panel"><h3>Se você é eleitor</h3>
+<ol class="steps">
+<li><b>Consulte os dados públicos.</b> Resultados por seção, boletins de urna e arquivos de divulgação ficam no Portal de Dados Abertos e nas páginas de resultados do TSE.</li>
+<li><b>Peça informação pela LAI.</b> A Lei 12.527/2011 garante resposta em até 20 dias, prorrogáveis por 10, sem exigir motivo.</li>
+<li><b>Acione uma entidade legitimada.</b> Leve os fatos e documentos ao partido, à OAB, à Promotoria Eleitoral ou à Defensoria, que podem protocolar o pedido.</li>
+</ol></div>
+</div>
+</div></section>
+
+<section class="band alt" id="passos"><div class="wrap">
+<h2>Passo a passo do pedido</h2>
+<div class="two">
+<div><h3>Pedido de arquivos (arts. 45 a 50)</h3>
+<ol class="steps">
+<li><b>Escolha os arquivos.</b> Logs das urnas, RDV, imagens de BU, logs do Transportador e do RecArquivos, banco da totalização, relatórios de urnas substituídas, votação por seção e comparecimento.</li>
+<li><b>Endereçe certo.</b> Zona eleitoral, se for uma zona; TRE, se for mais de uma zona da mesma UF; TSE, se envolver mais de uma UF (art. 47).</li>
+<li><b>Protocole no prazo.</b> Até 100 dias contados do 1º turno, ou seja, até 12/1/2027 (art. 48).</li>
+<li><b>Ofereça as mídias.</b> Se o tribunal pedir, o requerente entrega as mídias, e o prazo começa a contar dessa entrega (art. 50).</li>
+<li><b>Acompanhe.</b> O atendimento deve ocorrer em até 5 dias úteis (art. 49). Guarde o número de protocolo.</li>
+</ol></div>
+<div><h3>Verificação dos sistemas após a eleição (arts. 51 e 52)</h3>
+<ol class="steps">
+<li><b>Reúna fatos e indícios.</b> O pedido precisa relatar fatos concretos, com indícios e circunstâncias. Sem isso, é indeferido de plano (art. 51).</li>
+<li><b>Defina o objeto.</b> Sistemas dos computadores da Justiça Eleitoral, das urnas (com logs e reimpressão do BU) ou dos servidores do TSE (art. 52).</li>
+<li><b>Escreva o plano de trabalho.</b> Diga o que será verificado, como será aferido e quais são os objetivos (art. 51, §§ 2º e 3º).</li>
+<li><b>Dirija ao tribunal competente</b> e protocole até 5 dias antes da data-limite do calendário para manutenção dos lacres (art. 51, § 1º). Pela data dos lacres divulgada, isso dá cerca de 7/1/2027; confirme no calendário oficial.</li>
+</ol></div>
+</div>
+</div></section>
+
+<section class="band" id="modelos"><div class="wrap">
+<h2>Modelos para baixar</h2>
+<p>Preencha, revise com quem vai assinar e protocole pelo canal indicado pelo tribunal. Os modelos citam os artigos da norma, mas não substituem a orientação de um advogado.</p>
+<div class="docs" id="docs"></div>
+</div></section>
+
+<section class="band alt" id="prazos"><div class="wrap">
+<h2>Prazos das Eleições 2026</h2>
+<div class="scroll"><table class="stack" id="tab"><thead><tr><th>Data</th><th>O que acontece</th><th>Base</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Datas futuras marcadas com “cerca de” são cálculo a partir da norma; confira sempre a Resolução nº 23.760/2026 (calendário). Situação calculada pela data do seu aparelho.</p>
+</div></section>
+
+<section class="band" id="normas"><div class="wrap">
+<h2>Normas e fontes oficiais</h2>
+<div class="two" id="links"></div>
+</div></section>
+
+<section class="band alt" id="duvidas"><div class="wrap">
+<h2>Dúvidas frequentes</h2>
+<details><summary>Este site é do TSE?</summary><p>Não. O Auditoria Urnas 2026 Já é um site independente e apartidário, não fala em nome da Justiça Eleitoral nem de nenhum partido. Todo o conteúdo remete ao texto oficial das resoluções.</p></details>
+<details><summary>Qual a diferença entre teste de integridade e verificação após a eleição?</summary><p>O teste de integridade é a auditoria de funcionamento feita no dia da votação, com urnas sorteadas, em sessão pública filmada (arts. 53 a 66). A verificação após a eleição é um pedido de uma entidade fiscalizadora, baseado em fatos e indícios, para examinar sistemas depois do pleito (arts. 51 e 52).</p></details>
+<details><summary>Os relatórios da auditoria de funcionamento são públicos?</summary><p>Sim. Os relatórios individuais devem ser publicados em até 30 dias após o 2º turno, e o TSE publica um relatório consolidado em até 90 dias após o 2º turno (art. 66, §§ 2º e 3º).</p></details>
+<details><summary>O que acontece com as urnas depois dos 100 dias?</summary><p>Elas ficam lacradas até a data-limite do calendário. Depois disso os TREs podem fazer a manutenção e reutilizar as mídias. Os dados de votação, logs e registros continuam guardados nos servidores da Justiça Eleitoral.</p></details>
+<details><summary>Perdi o prazo. E agora?</summary><p>Você ainda pode consultar os dados públicos e fazer pedidos pela Lei de Acesso à Informação. Para 2028, acompanhe as fases que começam um ano antes do pleito: abertura dos códigos-fonte, teste público de segurança e cerimônia de lacração.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>Auditoria Urnas 2026 Já</b> (auditoriaurnas2026ja) é um projeto independente, apartidário e sem vínculo com o Tribunal Superior Eleitoral ou qualquer órgão público. As informações são educativas e não constituem aconselhamento jurídico. Normas consultadas em 10/12/2026; sempre confira a versão vigente em <a href="https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021">tse.jus.br</a>.</p>
+<p>Contato: <a href="mailto:contato@auditoriaurnas2026ja.com.br">contato@auditoriaurnas2026ja.com.br</a></p>
+</div></footer>
+
+<script>
+{
+const D=(y,m,d)=>new Date(y,m-1,d);
+const now=new Date();const today=D(now.getFullYear(),now.getMonth()+1,now.getDate());
+const ev=[
+{d:D(2025,10,1),l:"out/2025",t:"Códigos-fonte abertos para inspeção",s:"Res. 23.673, art. 9",tl:1},
+{d:D(2025,12,1),l:"dez/2025",t:"Teste Público de Segurança (TPS 2025)",s:"TSE",tl:1},
+{d:D(2026,7,6),l:"6/7/2026",t:"Entidades entregam programas próprios de verificação",s:"Res. 23.760/2026",tl:1},
+{d:D(2026,9,14),l:"até 14/9/2026",t:"Cerimônia de assinatura digital e lacração dos sistemas",s:"Res. 23.673, art. 19",tl:1},
+{d:D(2026,10,4),l:"4/10/2026",t:"1º turno, com teste de integridade",s:"Res. 23.760/2026",tl:1,tll:"4 e 25/10",tlt:"1º e 2º turnos"},
+{d:D(2026,10,25),l:"25/10/2026",t:"2º turno, com teste de integridade",s:"Res. 23.760/2026",tl:0},
+{d:D(2026,11,24),l:"24/11/2026",t:"Limite para publicar os relatórios individuais da auditoria de funcionamento",s:"Res. 23.673, art. 66, § 2º",tl:0},
+{d:D(2027,1,7),l:"cerca de 7/1/2027",t:"Limite estimado para pedir verificação dos sistemas",s:"Res. 23.673, art. 51, § 1º",tl:0},
+{d:D(2027,1,12),l:"12/1/2027",t:"Fim dos 100 dias: último dia para pedir arquivos; fim da manutenção dos lacres",s:"Res. 23.673, art. 48; Res. 23.751/2026, art. 272",tl:1},
+{d:D(2027,1,23),l:"23/1/2027",t:"Limite para o relatório consolidado do TSE",s:"Res. 23.673, art. 66, § 3º",tl:0}];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const days=(a,b)=>Math.round((b-a)/864e5);
+const end=D(2027,1,12);const left=days(today,end);
+document.getElementById("cd").textContent=left>1?left+" dias":left===1?"1 dia":left===0?"hoje":"encerrado";
+const A=D(2025,9,1),B=D(2027,2,15),pos=d=>Math.max(0,Math.min(100,days(A,d)/days(A,B)*100));
+let h='<div class="axis"></div><div class="open" style="left:'+pos(D(2026,10,25))+'%;width:'+(pos(end)-pos(D(2026,10,25)))+'%"></div>';
+const marks=ev.filter(e=>e.tl).map(e=>({p:pos(e.d),l:e.tll||e.l,t:e.tlt||e.t.split(/[,:;]/)[0].replace(/ \(.*\)/,"")}));
+if(today>=A&&today<=B)marks.push({p:pos(today),l:"hoje",t:"você está aqui",now:1});
+marks.sort((a,b)=>a.p-b.p);
+h+=marks.map((m,i)=>'<div class="m '+(i%2?"dn":"up")+(m.now?" now":"")+'" style="left:'+m.p+'%"><i></i><div><b>'+esc(m.l)+'</b>'+esc(m.t)+'</div></div>').join("");
+document.getElementById("tl").innerHTML=h;
+document.getElementById("tab").tBodies[0].innerHTML=ev.map(e=>{const k=days(today,e.d);const past=k<0;
+return '<tr class="'+(past?"past":k<=45?"soon":"")+'"><td class="d">'+esc(e.l)+'</td><td>'+esc(e.t)+'</td><td>'+esc(e.s)+'</td><td><span class="st '+(past?"p":"o")+'">'+(past?"passou":k===0?"hoje":"faltam "+k+" dias")+'</span></td></tr>'}).join("");
+const docs=[
+{f:"guia-fiscalizacao-eleicoes-2026.pdf",t:"Guia completo das regras",w:"Para todos",d:"Resumo da Res. 23.673/2021 com quem pode pedir, o que pedir, prazos e boas práticas. 2 páginas.",c:1},
+{f:"modelo-requerimento-arquivos.pdf",t:"Requerimento de arquivos",w:"Entidade fiscalizadora",d:"Logs, RDV, imagens de BU, dados da totalização e relatórios, com caixas para marcar (arts. 45 a 50)."},
+{f:"modelo-pedido-verificacao-sistemas.pdf",t:"Verificação dos sistemas após a eleição",w:"Entidade fiscalizadora",d:"Estrutura com fatos, indícios, objeto e plano de trabalho exigidos pelos arts. 51 e 52."},
+{f:"modelo-pedido-lai.pdf",t:"Pedido pela Lei de Acesso à Informação",w:"Qualquer pessoa",d:"Para pedir informações ao TSE ou ao TRE do seu estado, com exemplos de perguntas objetivas.",c:1},
+{f:"modelo-pedido-cidadao-entidade.pdf",t:"Pedido a partido, OAB, MP ou Defensoria",w:"Eleitor",d:"Para levar fatos e documentos a uma entidade legitimada e pedir que ela protocole.",c:1}];
+document.getElementById("docs").innerHTML=docs.map(x=>'<div class="doc'+(x.c?" c":"")+'"><small>'+esc(x.w)+'</small><h3>'+esc(x.t)+'</h3><p style="margin:0">'+esc(x.d)+'</p><a class="btn" href="pdf/'+x.f+'">Baixar PDF</a></div>').join("");
+const L=[
+["Resolução TSE nº 23.673/2021 (compilada)","Fiscalização e auditoria do sistema eletrônico de votação","https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021"],
+["Resolução TSE nº 23.758/2026","Alterações de 2/3/2026: Defensoria Pública, teste de integridade com biometria","https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-758-de-2-de-marco-de-2026"],
+["Resolução TSE nº 23.760/2026","Calendário eleitoral das Eleições 2026","https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-760-de-2-de-marco-de-2026"],
+["Resolução TSE nº 23.751/2026","Atos gerais do processo eleitoral","https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-751-de-26-de-fevereiro-de-2026"],
+["Acesso à Informação no TSE","Canal para pedidos pela Lei 12.527/2011","https://www.tse.jus.br/transparencia-e-prestacao-de-contas/informacoes-exigidas-por-lei/acesso-a-informacao"],
+["Portal de Dados Abertos do TSE","Resultados, boletins de urna e bases eleitorais","https://dadosabertos.tse.jus.br/"],
+["Instruções para baixar os arquivos da divulgação 2026","Documento técnico do TSE","https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/divulgacao-de-resultados/tse-instrucoes-para-download-dos-arquivos-da-divulgacao-2026"],
+["Relatório do Teste Público de Segurança 2025","Publicação oficial do TSE","https://www.tse.jus.br/institucional/catalogo-de-publicacoes/arquivos/tse-teste-publico-de-seguranca-dos-sistemas-eleitorais-2025"],
+["Códigos-fonte abertos para inspeção (abr/2026)","Notícia oficial do TSE","https://www.tse.jus.br/comunicacao/noticias/2026/Abril/eleicoes-2026-codigos-fonte-dos-sistemas-eleitorais-continuam-abertos-para-inspecao"],
+["Relatórios dos testes de integridade 2026","Página oficial do TSE com os relatórios do 1º e 2º turnos","https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos"],
+["Urnas lacradas até janeiro de 2027","Notícia do TRE-AL, nov/2026","https://www.tre-al.jus.br/comunicacao/noticias/2026/Novembro/urnas-eletronicas-ficam-lacradas-ate-janeiro-de-2027-apos-eleicoes"]];
+const half=Math.ceil(L.length/2);
+document.getElementById("links").innerHTML=[L.slice(0,half),L.slice(half)].map(col=>'<div>'+col.map(x=>'<p style="margin:0 0 14px"><a href="'+esc(x[2])+'"><b>'+esc(x[0])+'</b></a><br><span class="src">'+esc(x[1])+'</span></p>').join("")+'</div>').join("");
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const UF="AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO ZZ".split(" ");
+$("uf").innerHTML='<option value="">Escolha</option>'+UF.map(u=>'<option>'+u+'</option>').join("");
+const MOT=[
+"Quero conferir o boletim de urna da minha seção com o resultado publicado",
+"Quero acesso aos logs e ao Registro Digital do Voto (RDV) da minha seção ou zona",
+"Houve ocorrência registrada em ata na minha seção (urna substituída, atraso, falha)",
+"Quero conhecer os relatórios dos testes de integridade do meu estado",
+"Defendo mais transparência e auditoria independente do processo eleitoral",
+"Fiscal ou eleitor relatou ocorrência no dia da votação"];
+$("mot").innerHTML=MOT.map((m,i)=>'<label class="opt"><input type="checkbox" name="mot" value="'+i+'"> '+m+'</label>').join("");
+const f=$("f"),KEY="auj26-form";
+const ids=["nome","email","cpf","tel","titulo","uf","mun","zona","secao","ent","cnpj","inc","outro","fatos","tipo","dnome","demail","tsedest","treemail"];
+const val=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
+const sync=()=>{const ent=val("perfil")[0]==="entidade",tse=val("dest")[0]==="tse";
+f.querySelector(".ent").hidden=!ent;f.querySelector(".d-ent").hidden=tse;f.querySelector(".d-tse").hidden=!tse;
+f.querySelector(".tre").hidden=$("tsedest").value!=="";};
+const save=()=>{try{const o={};ids.forEach(i=>o[i]=$(i).value);["perfil","dest","pede","mot"].forEach(n=>o[n]=val(n));localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});["perfil","dest","pede","mot"].forEach(n=>{if(o[n])f.querySelectorAll('[name='+n+']').forEach(x=>x.checked=o[n].includes(x.value))})}}catch(e){}
+sync();f.addEventListener("change",()=>{sync();save()});f.addEventListener("input",save);
+const hex=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0").repeat(8)}};
+const p2=n=>String(n).padStart(2,"0");
+let cur=null;
+f.addEventListener("submit",async ev=>{ev.preventDefault();
+const g=i=>$(i).value.trim(),perfil=val("perfil")[0],dest=val("dest")[0],pede=val("pede"),mot=val("mot").map(i=>MOT[+i]);
+if(g("outro"))mot.push(g("outro"));
+let to=dest==="ent"?g("demail"):($("tsedest").value||g("treemail"));
+const errs=[];if(!g("nome"))errs.push("nome");if(!/\S+@\S+\.\S+/.test(g("email")))errs.push("seu e-mail");if(!g("uf"))errs.push("UF");if(!g("mun"))errs.push("município");
+if(!/\S+@\S+\.\S+/.test(to))errs.push("e-mail de destino");if(perfil==="entidade"&&!g("ent"))errs.push("nome da entidade");if(!pede.length)errs.push("o que pedir");if(!mot.length)errs.push("ao menos um motivo");
+$("err").textContent=errs.length?"Falta preencher: "+errs.join(", ")+".":"";if(errs.length)return;
+const d=new Date(),stamp=p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes());
+const loc="UF "+g("uf")+", município de "+g("mun")+(g("zona")?", "+g("zona")+"ª zona":"")+(g("secao")?", seção "+g("secao"):"");
+const quem=perfil==="entidade"?g("ent")+(g("cnpj")?", CNPJ "+g("cnpj"):"")+", entidade fiscalizadora (art. 6º"+(g("inc")?", inciso "+g("inc"):"")+", da Res. TSE 23.673/2021), representada por "+g("nome"):g("nome")+(g("cpf")?", CPF "+g("cpf"):"")+(g("titulo")?", título de eleitor "+g("titulo"):"")+", eleitor(a)";
+const itens=[];
+if(pede.includes("arq"))itens.push("Fornecimento dos arquivos referentes a "+loc+", nos termos dos arts. 45 a 50 da Res. TSE 23.673/2021: arquivos de log das urnas, Registro Digital do Voto (RDV) por seção, imagens dos boletins de urna, relatório de urnas substituídas e dados de votação por seção, do 1º e do 2º turno de 2026.");
+if(pede.includes("ver"))itens.push("Verificação dos sistemas eleitorais após a eleição (arts. 51 e 52 da Res. TSE 23.673/2021), conforme o plano de trabalho abaixo.");
+if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os relatórios dos testes de integridade e de autenticidade realizados na UF "+g("uf")+" em 2026, e sobre os pedidos de arquivos já apresentados por entidades fiscalizadoras.");
+const plano=pede.includes("ver")?["PLANO DE TRABALHO (art. 51, §§ 2º e 3º)","Verificações: conferência da integridade e da assinatura digital dos sistemas da(s) urna(s) de "+loc+"; leitura dos arquivos de log; reimpressão do boletim de urna e comparação com o resultado publicado.","Forma de aferição: comparação dos resumos digitais (hashes) com os publicados na Cerimônia de Assinatura Digital e Lacração; confronto entre BU, RDV e totalização.","Objetivo: confirmar a correspondência entre os votos registrados e o resultado divulgado para as seções indicadas.","Equipe técnica: a ser indicada pela entidade fiscalizadora requerente."]:[];
+let A,body;
+if(dest==="ent"){A="Pedido de atuação como entidade fiscalizadora - Eleições 2026";
+body=["A(o) "+(g("dnome")||g("tipo"))+",","",quem+", residente em "+g("mun")+"/"+g("uf")+", solicita que esta entidade, legitimada pelo art. 6º da Resolução TSE nº 23.673/2021, apresente à Justiça Eleitoral os pedidos abaixo, dentro dos prazos da norma: arquivos até 12/1/2027 (100 dias do 1º turno, art. 48) e verificação dos sistemas até 5 dias antes da data-limite de manutenção dos lacres (art. 51, § 1º).","","PEDIDOS:",...itens.map((x,i)=>(i+1)+". "+x)];}
+else{A="Requerimento - fiscalização e auditoria das Eleições 2026";
+body=["Ao "+(to==="protocolo@tse.jus.br"?"Tribunal Superior Eleitoral - Protocolo Administrativo":"Tribunal Regional Eleitoral - "+g("uf")),"",quem+", com base na Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011 (Lei de Acesso à Informação), requer:",...itens.map((x,i)=>(i+1)+". "+x),perfil==="eleitor"?"(Pedido apresentado por eleitor: recebe-se como manifestação e pedido de informação, nos termos da Lei 12.527/2011.)":""];}
+body.push("","MOTIVOS:",...mot.map(m=>"- "+m));
+if(g("fatos"))body.push("","FATOS OBSERVADOS:",g("fatos"));
+if(plano.length)body.push("",...plano);
+body.push("","Contato: "+g("email")+(g("tel")?" | "+g("tel"):""),"Local e data: "+g("mun")+"/"+g("uf")+", "+stamp,"",g("nome"));
+const text=body.join("\n");
+const h=await hex(text+"|"+to+"|"+d.getTime());
+const code="AUJ26-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+h.slice(0,8).toUpperCase();
+const foot="\n\n---\nComprovante do site Auditoria Urnas 2026 Já: "+code+"\nGerado em "+stamp+". Impressão digital SHA-256 do pedido: "+h+"\nEste código comprova apenas que o pedido foi gerado no site, que é independente e não tem vínculo com o TSE. Não é protocolo oficial.";
+cur={code,h,stamp,to,cc:g("email"),subject:A+" ["+code+"]",text:text+foot};
+$("code").textContent=code;$("rmeta").textContent="Gerado em "+stamp+" · SHA-256 "+h.slice(0,16)+"…";
+$("to").textContent=to;$("txt").textContent=cur.subject+"\n\n"+cur.text;
+$("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.cc)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
+$("out").hidden=false;$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
+$("copy").addEventListener("click",async()=>{if(!cur)return;try{await navigator.clipboard.writeText("Para: "+cur.to+"\nCc: "+cur.cc+"\nAssunto: "+cur.subject+"\n\n"+cur.text);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="Selecione o texto abaixo"}});
+$("pdf").addEventListener("click",()=>{if(!cur)return;
+if(!window.jspdf){$("pdf").textContent="PDF indisponível: use Copiar texto";return}
+const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=18;let y=0;
+const head=()=>{doc.setFillColor(0,132,61);doc.rect(0,0,W,9,"F");doc.setFillColor(255,212,0);doc.rect(0,9,W,2,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("AUDITORIA URNAS 2026 JÁ - site independente, sem vínculo com o TSE",M,6);doc.setTextColor(20);y=20};
+head();
+doc.setFillColor(255,212,0);doc.rect(M,y,W-2*M,22,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(11,42,111);
+doc.text("COMPROVANTE DO SITE - NÃO É PROTOCOLO DO TSE",M+4,y+6);doc.setFontSize(16);doc.text(cur.code,M+4,y+14);doc.setFontSize(8);doc.setFont("helvetica","normal");
+doc.text("Gerado em "+cur.stamp+" | destino: "+cur.to+" | cópia: "+cur.cc,M+4,y+19);y+=28;
+doc.setTextColor(20);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(doc.splitTextToSize(cur.subject,W-2*M),M,y);y+=10;
+doc.setFont("helvetica","normal");doc.setFontSize(10);
+for(const line of doc.splitTextToSize(cur.text,W-2*M)){if(y>280){doc.addPage();head()}doc.text(line,M,y);y+=5}
+try{doc.save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
+}
+</script>
+
+</body>
+</html>
