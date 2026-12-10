@@ -42,6 +42,9 @@ nav .brand{font-family:Archivo;font-weight:800;font-size:17px;margin-right:8px;d
 .stamp{background:var(--y);color:#0b2a6f;border-radius:10px;padding:18px 22px;min-width:250px;box-shadow:0 0 0 3px var(--y),0 0 0 6px #0b2a6f;transform:rotate(-1.5deg)}
 .side{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
 .count{margin:0;font-size:16px;font-weight:600;background:rgba(0,0,0,.18);border-radius:8px;padding:8px 14px}
+.count p{margin:0}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffd400;width:0}
 .count b{font:800 26px Archivo;color:#ffd400;margin-right:6px;font-variant-numeric:tabular-nums}
 .stamp b{display:block;font:800 clamp(44px,6vw,64px)/1 Archivo;white-space:nowrap}
 .stamp span{display:block;font-weight:600;font-size:15px;line-height:1.35}
@@ -134,7 +137,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <a class="btn cta" href="#pedido">Fazer meu pedido agora</a>
 </div>
 <div class="side"><div class="stamp" role="status"><span>Prazo para pedir arquivos termina em</span><b id="cd">—</b><span>12 de janeiro de 2027<br>100 dias do 1º turno (Res. 23.673, art. 48)</span></div>
-<p class="count" id="cnt" hidden><b id="cntn"></b> acessos ao site</p></div>
+<div class="count" id="cnt" hidden><p><b id="cntn"></b> acessos ao site · meta: 1.500</p><div class="bar"><i id="cntbar"></i></div></div></div>
 </div>
 <div class="tl" id="tl" aria-label="Linha do tempo do ciclo eleitoral 2026"></div>
 <div class="legend"><span>Janela aberta para pedidos de arquivos e de verificação após a eleição</span></div>
@@ -527,9 +530,9 @@ return doc};
 $("pdf").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("pdf").textContent="PDF indisponível: use Copiar texto";return}
 try{makePdf().save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
 const API="",TS_KEY="";
-const CNT_API="";
+const CNT_API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido";
 if(CNT_API){let k="auj26-visita",hoje=new Date().toDateString(),ja=false;try{ja=localStorage.getItem(k)===hoje}catch(e){}
-fetch(CNT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"visita",repetida:ja})}).then(r=>r.json()).then(j=>{if(j.total>0){$("cntn").textContent=Number(j.total).toLocaleString("pt-BR");$("cnt").hidden=false;try{localStorage.setItem(k,hoje)}catch(e){}}}).catch(()=>{})}
+fetch(CNT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"visita",repetida:ja})}).then(r=>r.json()).then(j=>{if(j.total>0){$("cntn").textContent=Number(j.total).toLocaleString("pt-BR");$("cntbar").style.width=Math.min(100,j.total/1500*100)+"%";$("cnt").hidden=false;try{localStorage.setItem(k,hoje)}catch(e){}}}).catch(()=>{})}
 const cpfOk=c=>{const d=c.replace(/\D/g,"");if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;for(const n of [9,10]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);if(((s*10)%11)%10!==+d[n])return false}return true};
 if(API){$("autobox").hidden=false;if(TS_KEY){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.async=true;document.head.appendChild(sc);$("ts").innerHTML='<div class="cf-turnstile" data-sitekey="'+TS_KEY+'" data-language="pt-br"></div>'}}
 $("auto").addEventListener("click",async()=>{if(!cur||!API)return;const st=$("autost");

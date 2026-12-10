@@ -85,7 +85,7 @@ async function solicitar(b: any, ip: string) {
   const ip_hmac = ip ? await hmac("ip:" + ip) : null;
   const desde = new Date(Date.now() - 864e5).toISOString();
   const { count: nCpf } = await db.from("pedidos").select("id", { count: "exact", head: true })
-    .eq("cpf_hmac", cpf_hmac).in("status", ["pendente", "enviado"]).gte("created_at", desde);
+    .eq("cpf_hmac", cpf_hmac).in("status", ["pendente", "fila", "enviando", "enviado"]).gte("created_at", desde);
   if ((nCpf ?? 0) >= LIMITE_CPF_DIA) return [429, { erro: "Este CPF já fez um pedido nas últimas 24 horas." }];
   if (ip_hmac) {
     const { count: nIp } = await db.from("pedidos").select("id", { count: "exact", head: true }).eq("ip_hmac", ip_hmac).gte("created_at", desde);
