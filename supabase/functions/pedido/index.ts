@@ -112,13 +112,26 @@ async function confirmar(b: any) {
   if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f]{64}$/.test(t)) return [400, { erro: "Link inválido." }];
   const { data: p } = await db.from("pedidos").select("*").eq("id", id).single();
   if (!p) return [404, { erro: "Pedido não encontrado ou já apagado." }];
-  if (p.status === "enviado") return [200, { ok: true, code: p.code, dest: p.dest, msg: "Este pedido já foi enviado." }];
+  if (["fila", "enviando", "enviado"].includes(p.status)) return [200, { ok: true, code: p.code, dest: p.dest, msg: p.status === "enviado" ? "Este pedido já foi enviado." : "Este pedido já está na fila de envio." }];
   if (p.status !== "pendente" || Date.now() - Date.parse(p.created_at) > 864e5) return [410, { erro: "Link expirado. Gere o pedido novamente." }];
   if ((await sha256(t)) !== p.token_hash) return [403, { erro: "Link inválido." }];
-  // trava contra duplo clique
-  const { data: lock } = await db.from("pedidos").update({ status: "enviado", confirmed_at: new Date().toISOString(), token_hash: null })
+  // entra na fila; o envio sai 1 por minuto (acao "processar")
+  const { data: lock } = await db.from("pedidos").update({ status: "fila", confirmed_at: new Date().toISOString(), token_hash: null })
     .eq("id", id).eq("status", "pendente").select("id");
-  if (!lock?.length) return [200, { ok: true, code: p.code, dest: p.dest, msg: "Este pedido já foi enviado." }];
+  if (!lock?.length) return [200, { ok: true, code: p.code, dest: p.dest, msg: "Este pedido já foi confirmado." }];
+  const { data: pos } = await db.rpc("posicao_na_fila", { p_id: id });
+  const n = Number(pos) || 1;
+  return [200, { ok: true, code: p.code, dest: p.dest, posicao: n,
+    msg: `Confirmado! O pedido ${p.code} entrou na fila de envio para ${p.dest}, na posição ${n}. A previsão é de cerca de ${n} minuto${n > 1 ? "s" : ""}. Você recebe a cópia no seu e-mail quando ele sair.` }];
+}
+
+async function processar(b: any) {
+  const { data: cfg } = await db.from("config").select("valor").eq("chave", "cron_token").single();
+  if (!cfg || String(b.token || "") !== cfg.valor) return [403, { erro: "Proibido." }];
+  await db.rpc("limpar_pedidos");
+  const { data: rows } = await db.rpc("proximo_da_fila");
+  const p = rows?.[0];
+  if (!p) return [200, { ok: true, fila: 0 }];
   try {
     await resend({
       from: FROM, to: [p.dest], cc: [p.email], reply_to: p.email, subject: p.subject,
@@ -126,12 +139,20 @@ async function confirmar(b: any) {
       attachments: [{ filename: `${p.code}.pdf`, content: p.pdf_b64 }],
     });
   } catch (e) {
-    await db.from("pedidos").update({ status: "falhou" }).eq("id", id);
     console.error(e);
-    return [502, { erro: "Não foi possível enviar agora. Use o envio pelo seu próprio e-mail." }];
+    if (p.tentativas < 3) {
+      await db.from("pedidos").update({ status: "fila" }).eq("id", p.id);
+    } else {
+      await db.from("pedidos").update({ status: "falhou", email: null, nome: null, subject: null, body: null, pdf_b64: null }).eq("id", p.id);
+      try {
+        await resend({ from: FROM, to: [p.email], subject: `Não foi possível enviar o pedido ${p.code}`,
+          text: `Olá, ${p.nome}.\n\nTentamos 3 vezes e não conseguimos enviar o seu pedido ${p.code} para ${p.dest}. Gere o pedido de novo no site e use a opção de envio pelo seu próprio e-mail.\n\nAuditoria Urnas 2026 Já (site independente, sem vínculo com o TSE).` });
+      } catch (_) { /* sem mais tentativas */ }
+    }
+    return [200, { ok: false }];
   }
-  await db.from("pedidos").update({ sent_at: new Date().toISOString(), email: null, nome: null, subject: null, body: null, pdf_b64: null }).eq("id", id);
-  return [200, { ok: true, code: p.code, dest: p.dest, msg: `Pedido ${p.code} enviado para ${p.dest}, com cópia para você.` }];
+  await db.from("pedidos").update({ status: "enviado", sent_at: new Date().toISOString(), email: null, nome: null, subject: null, body: null, pdf_b64: null }).eq("id", p.id);
+  return [200, { ok: true, enviado: p.code }];
 }
 
 Deno.serve(async (req) => {
@@ -141,7 +162,7 @@ Deno.serve(async (req) => {
   const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   try {
     const b = await req.json();
-    const [s, o] = b.acao === "confirmar" ? await confirmar(b) : await solicitar(b, ip);
+    const [s, o] = b.acao === "confirmar" ? await confirmar(b) : b.acao === "processar" ? await processar(b) : await solicitar(b, ip);
     return json(o, s as number, h);
   } catch (e) {
     console.error(e);
