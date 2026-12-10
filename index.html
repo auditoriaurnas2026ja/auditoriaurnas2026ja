@@ -68,6 +68,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:4
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .doc{background:var(--bg);border:1px solid var(--line);border-top:8px solid var(--g);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .doc.c{border-top-color:var(--y)}
+.doc .btn{margin-top:0}.doc .btn:first-of-type{margin-top:auto}
 .doc small{color:var(--mut);font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--b);color:light-dark(#fff,#0b1a3f);font-weight:700;text-decoration:none;margin-top:auto;align-self:flex-start}
 .btn:focus-visible,nav a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
@@ -300,12 +301,13 @@ document.getElementById("tl").innerHTML=h;
 document.getElementById("tab").tBodies[0].innerHTML=ev.map(e=>{const k=days(today,e.d);const past=k<0;
 return '<tr class="'+(past?"past":k<=45?"soon":"")+'"><td class="d">'+esc(e.l)+'</td><td>'+esc(e.t)+'</td><td>'+esc(e.s)+'</td><td><span class="st '+(past?"p":"o")+'">'+(past?"passou":k===0?"hoje":"faltam "+k+" dias")+'</span></td></tr>'}).join("");
 const docs=[
+{f:"modelo-requerimento-plano-auditoria-tse.pdf",x:"modelo-requerimento-plano-auditoria-tse.docx",t:"Requerimento + Plano de Auditoria Técnica",w:"Entidade fiscalizadora · completo",d:"Pedido formal de verificação pós-eleição ao TSE ou TRE (arts. 45 a 52), com plano de auditoria em 14 itens, lista de objetos com base legal e anexos. 9 páginas, editável em Word."},
 {f:"guia-fiscalizacao-eleicoes-2026.pdf",t:"Guia completo das regras",w:"Para todos",d:"Resumo da Res. 23.673/2021 com quem pode pedir, o que pedir, prazos e boas práticas. 2 páginas.",c:1},
 {f:"modelo-requerimento-arquivos.pdf",t:"Requerimento de arquivos",w:"Entidade fiscalizadora",d:"Logs, RDV, imagens de BU, dados da totalização e relatórios, com caixas para marcar (arts. 45 a 50)."},
 {f:"modelo-pedido-verificacao-sistemas.pdf",t:"Verificação dos sistemas após a eleição",w:"Entidade fiscalizadora",d:"Estrutura com fatos, indícios, objeto e plano de trabalho exigidos pelos arts. 51 e 52."},
 {f:"modelo-pedido-lai.pdf",t:"Pedido pela Lei de Acesso à Informação",w:"Qualquer pessoa",d:"Para pedir informações ao TSE ou ao TRE do seu estado, com exemplos de perguntas objetivas.",c:1},
 {f:"modelo-pedido-cidadao-entidade.pdf",t:"Pedido a partido, OAB, MP ou Defensoria",w:"Eleitor",d:"Para levar fatos e documentos a uma entidade legitimada e pedir que ela protocole.",c:1}];
-document.getElementById("docs").innerHTML=docs.map(x=>'<div class="doc'+(x.c?" c":"")+'"><small>'+esc(x.w)+'</small><h3>'+esc(x.t)+'</h3><p style="margin:0">'+esc(x.d)+'</p><a class="btn" href="pdf/'+x.f+'">Baixar PDF</a></div>').join("");
+document.getElementById("docs").innerHTML=docs.map(x=>'<div class="doc'+(x.c?" c":"")+'"><small>'+esc(x.w)+'</small><h3>'+esc(x.t)+'</h3><p style="margin:0">'+esc(x.d)+'</p><a class="btn" href="pdf/'+x.f+'">Baixar PDF</a>'+(x.x?'<a class="btn ghost" href="pdf/'+x.x+'">Baixar Word (editável)</a>':'')+'</div>').join("");
 const L=[
 ["Resolução TSE nº 23.673/2021 (compilada)","Fiscalização e auditoria do sistema eletrônico de votação","https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021"],
 ["Resolução TSE nº 23.758/2026","Alterações de 2/3/2026: Defensoria Pública, teste de integridade com biometria","https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-758-de-2-de-marco-de-2026"],
