@@ -155,6 +155,11 @@ async function processar(b: any) {
   return [200, { ok: true, enviado: p.code }];
 }
 
+async function visita(ip: string) {
+  const { data } = await db.rpc("registrar_visita", { p_ip_hmac: await hmac("visita:" + (ip || crypto.randomUUID())) });
+  return [200, { total: Number(data) || 0 }];
+}
+
 Deno.serve(async (req) => {
   const h = cors(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: h });
@@ -162,7 +167,7 @@ Deno.serve(async (req) => {
   const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   try {
     const b = await req.json();
-    const [s, o] = b.acao === "confirmar" ? await confirmar(b) : b.acao === "processar" ? await processar(b) : await solicitar(b, ip);
+    const [s, o] = b.acao === "visita" ? await visita(ip) : b.acao === "confirmar" ? await confirmar(b) : b.acao === "processar" ? await processar(b) : await solicitar(b, ip);
     return json(o, s as number, h);
   } catch (e) {
     console.error(e);
