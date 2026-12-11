@@ -14,6 +14,8 @@ const LIMITE_CPF_DIA = 1;
 const LIMITE_IP_DIA = 5;
 const MAX_PDF = 3_000_000; // base64
 // Destinos aceitos para envio automático: Justiça Eleitoral, MP, Defensoria, OAB e entidades .org.br.
+// E-mails oficiais da lista de entidades do site (verificados em 11/12/2026).
+const DEST_LISTA = new Set(["comitecentral@pcdob.org.br", "contato@psd.org.br", "contato@uniaobrasil.org.br", "contatounidadepopular@gmail.com", "democrata@democrata.org.br", "diretorionacional@mdb.org.br", "falecom@missao.org.br", "juridico22pl@gmail.com", "juridico@podemos.org.br", "juridico@psdb.org.br", "legal.diretorios@novo.org.br", "nacional.pv@gmail.com", "nacional@avante70.org.br", "pcb@pcb.org.br", "pge-atendimento@mpf.mp.br", "pmn33@pmn.org.br", "portavozes@redesustentabilidade.org.br", "pp@pp.org.br", "prdnacional25.contato@gmail.com", "presidencia@cidadania23.org.br", "presidencia@psol50.org.br", "presidencia@pt.org.br", "protocolocfoab@oab.org.br", "psb@psbnacional.org.br", "pstunacional@gmail.com", "ptcnacionaldf@gmail.com", "sbc@sbc.org.br", "secretarianacional@pdt.org.br", "secretarianacional@republicanos10.org.br", "sorg@sorg.pco.org.br"]);
 const DEST_OK = [/@tse\.jus\.br$/i, /@tre-[a-z]{2}\.jus\.br$/i, /\.jus\.br$/i, /\.mp\.br$/i, /@mpf\.mp\.br$/i, /defensoria/i, /\.def\.br$/i, /oab/i, /\.org\.br$/i];
 
 const cors = (origin: string | null) => ({
@@ -76,7 +78,7 @@ async function solicitar(b: any, ip: string) {
   const pdf = String(b.pdf_b64 || "");
   if (!nome || !emailOk(email)) return [400, { erro: "Informe nome e e-mail válidos." }];
   if (!cpfValido(cpf)) return [400, { erro: "CPF inválido." }];
-  if (!emailOk(dest) || !DEST_OK.some((r) => r.test(dest))) return [400, { erro: "Este destino não aceita envio automático. Use o envio pelo seu próprio e-mail." }];
+  if (!emailOk(dest) || !(dest === email || DEST_LISTA.has(dest) || DEST_OK.some((r) => r.test(dest)))) return [400, { erro: "Este destino não aceita envio automático. Use o envio pelo seu próprio e-mail." }];
   if (!/^AUJ26-\d{8}-[0-9A-F]{8}$/.test(code) || !subject.includes(code)) return [400, { erro: "Comprovante inválido. Gere o pedido novamente." }];
   if (!pdf || pdf.length > MAX_PDF || !/^[A-Za-z0-9+/=]+$/.test(pdf)) return [400, { erro: "PDF ausente ou grande demais." }];
   if (!(await captchaOk(String(b.captcha || ""), ip))) return [400, { erro: "Confirme que você não é um robô." }];

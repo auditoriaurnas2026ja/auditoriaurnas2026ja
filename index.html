@@ -649,7 +649,7 @@ $("pdf").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("pdf")
 try{makePdf().save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
 $("plano").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("plano").textContent="PDF indisponível";return}
 try{makePdf("plano").save(cur.code+"-plano-auditoria.pdf")}catch(e){console.error(e);$("plano").textContent="Erro ao gerar"}});
-const API="",TS_KEY="";
+const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido",TS_KEY="";
 const CNT_API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido";
 if(CNT_API){let k="auj26-visita",hoje=new Date().toDateString(),ja=false;try{ja=localStorage.getItem(k)===hoje}catch(e){}
 fetch(CNT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"visita",repetida:ja})}).then(r=>r.json()).then(j=>{if(j.total>0){$("cntn").textContent=Number(j.total).toLocaleString("pt-BR");$("cntbar").style.width=Math.min(100,j.total/1500*100)+"%";$("cnt").hidden=false;try{localStorage.setItem(k,hoje)}catch(e){}}}).catch(()=>{})}
