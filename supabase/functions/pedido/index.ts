@@ -46,9 +46,14 @@ export function cpfValido(c: string): boolean {
   }
   return true;
 }
+const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+const htmlDe = (txt: string, link = "") => `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1a1a1a;max-width:600px">` +
+  escH(txt).split("\n").join("<br>").replace(escH(link || "\u0000"), link ? `<a href="${escH(link)}" style="display:inline-block;background:#00843d;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">Confirmar o envio</a><br><small style="color:#555">${escH(link)}</small>` : "") +
+  `<hr style="border:0;border-top:1px solid #ddd;margin:20px 0"><small style="color:#666">Auditoria Urnas 2026 Já · site independente, sem vínculo com o TSE · auditoriaurnas2026ja.com.br</small></div>`;
 const emailOk = (e: string) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(e) && e.length < 200;
 
-async function resend(payload: Record<string, unknown>) {
+async function resend(payload: Record<string, unknown>, link = "") {
+  if (payload.text && !payload.html) payload.html = htmlDe(String(payload.text), link);
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
@@ -105,7 +110,7 @@ async function solicitar(b: any, ip: string) {
   await resend({
     from: FROM, to: [email], subject: `Confirme o envio do seu pedido ${code}`,
     text: `Olá, ${nome}.\n\nRecebemos no site Auditoria Urnas 2026 Já um pedido em seu nome, com o comprovante ${code}, para envio a ${dest}.\n\nPara confirmar e enviar, abra este link em até 24 horas:\n${link}\n\nSe não foi você, ignore este e-mail: nada será enviado.\n\nO código ${code} é um comprovante do site, que é independente e não tem vínculo com o TSE. O número oficial é dado por quem recebe o pedido.`,
-  });
+  }, link);
   return [200, { ok: true, msg: `Enviamos um link de confirmação para ${email}. O pedido só sai depois que você confirmar.` }];
 }
 
