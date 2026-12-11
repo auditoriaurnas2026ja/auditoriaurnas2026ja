@@ -10,7 +10,7 @@ const FROM = env("FROM_EMAIL", "Cidadão Audita <cidadaoaudita@auditoriaurnas202
 const ORIGIN = env("ALLOWED_ORIGIN", SITE);
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 
-const LIMITE_CPF_DIA = 1;
+const LIMITE_CPF_DIA = 5;
 const LIMITE_IP_DIA = 10;
 const MAX_PDF = 3_000_000; // base64
 // Destinos aceitos para envio automático: Justiça Eleitoral, MP, Defensoria, OAB e entidades .org.br.
@@ -96,7 +96,7 @@ async function solicitar(b: any, ip: string) {
     .eq("cpf_hmac", cpf_hmac).eq("status", "pendente");
   const { count: nCpf } = await db.from("pedidos").select("id", { count: "exact", head: true })
     .eq("cpf_hmac", cpf_hmac).in("status", ["fila", "enviando", "enviado"]).gte("created_at", desde);
-  if ((nCpf ?? 0) >= LIMITE_CPF_DIA) return [429, { erro: cpf ? "Este CPF já enviou um pedido nas últimas 24 horas." : "Este e-mail já enviou um pedido nas últimas 24 horas." }];
+  if ((nCpf ?? 0) >= LIMITE_CPF_DIA) return [429, { erro: cpf ? "Este CPF já enviou 5 pedidos nas últimas 24 horas. Tente amanhã." : "Este e-mail já enviou 5 pedidos nas últimas 24 horas. Tente amanhã." }];
   if (ip_hmac) {
     const { count: nIp } = await db.from("pedidos").select("id", { count: "exact", head: true }).eq("ip_hmac", ip_hmac).gte("created_at", desde);
     if ((nIp ?? 0) >= LIMITE_IP_DIA) return [429, { erro: "Muitos pedidos desta conexão hoje. Tente amanhã." }];
