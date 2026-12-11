@@ -382,8 +382,24 @@ const MOT=[
 "Houve ocorrência registrada em ata na minha seção (urna substituída, atraso, falha)",
 "Quero conhecer os relatórios dos testes de integridade do meu estado",
 "Defendo mais transparência e auditoria independente do processo eleitoral",
-"Fiscal ou eleitor relatou ocorrência no dia da votação"];
-$("mot").innerHTML=MOT.map((m,i)=>'<label class="opt"><input type="checkbox" name="mot" value="'+i+'"> '+m+'</label>').join("");
+"Fiscal ou eleitor relatou ocorrência no dia da votação",
+"Quero o inventário de todos os equipamentos, softwares e materiais utilizados no processo eleitoral, com conferência dos lacres (cadeia de custódia)",
+"Quero os certificados de acreditação, ensaios e testes (INMETRO ou laboratório acreditado) de todos os equipamentos utilizados, com as normas ISO/ABNT aplicadas",
+"Publicação de eventual fórmula matemática apontada em análises sobre os resultados",
+"Disponibilização do código utilizado nessas análises",
+"Reprodução independente dos resultados",
+"Avaliação estatística da probabilidade de coincidência",
+"Auditoria dos Registros Digitais do Voto (RDV)",
+"Verificação da integridade dos softwares e dos registros de eventos (logs) das urnas",
+"Testes controlados por especialistas independentes"];
+const MOT_INV=6,MOT_INM=7,MOT_TEC=8;
+const INV_CAD=["Código individual de identificação","Número de série","Número do lacre","Localização original","Localização atual","Responsável pela guarda","Data de recebimento","Histórico de movimentações","Histórico de acessos","Registros de manutenção","Registros de abertura ou substituição de lacres","Condição física atual","Integridade digital","Divergências identificadas","Justificativas documentadas"];
+const INV_SW=[["Sistema operacional das urnas","Funcionamento dos equipamentos"],["Software de votação","Registro dos votos"],["Firmware","Controle interno dos equipamentos"],["GEDAI-UE","Preparação das urnas e mídias"],["Transportador","Transmissão dos arquivos eleitorais"],["Receptor de Arquivos de Urna","Recebimento dos resultados"],["SISTOT","Gerenciamento da totalização"],["Banco de dados da totalização","Armazenamento e processamento"],["VPP","Verificação pré e pós-eleição"],["SAVP","Apoio à auditoria da votação"],["Sistemas de assinatura digital","Autenticidade dos arquivos"],["Códigos-fonte e executáveis","Verificação de integridade e versões"]];
+const INV_EV=["Logs das urnas eletrônicas","Logs do GEDAI-UE","Logs do Transportador","Logs do Receptor de Arquivos de Urna","Logs do banco de dados da totalização","Boletins de Urna (BU)","Registro Digital do Voto (RDV)","Relatórios de boletins com pendências","Relatórios de substituição de urnas","Relatórios de totalização","Dados de votação por seção","Relatórios de comparecimento e abstenção","Hashes dos sistemas eleitorais","Registros de assinaturas digitais","Atas das seções eleitorais","Zerésimas","Extratos de carga","Relatórios de testes de integridade","Relatórios de auditorias anteriores"];
+const optM=i=>'<label class="opt"><input type="checkbox" name="mot" value="'+i+'"> '+MOT[i]+'</label>';
+$("mot").innerHTML='<label class="opt" style="font-weight:700"><input type="checkbox" id="motall"> Marcar todos</label>'+MOT.slice(0,MOT_TEC).map((m,i)=>optM(i)).join("")+'<p style="margin:12px 0 4px;font-weight:700">O que precisa ser investigado tecnicamente?</p>'+MOT.slice(MOT_TEC).map((m,i)=>optM(i+MOT_TEC)).join("");
+const motSync=()=>{const b=[...document.querySelectorAll("[name=mot]")],k=b.filter(x=>x.checked).length;$("motall").checked=k===b.length;$("motall").indeterminate=k>0&&k<b.length};
+$("motall").addEventListener("change",e=>{document.querySelectorAll("[name=mot]").forEach(x=>x.checked=e.target.checked)});
 const OBJ=[
 ["Arquivos de log das urnas","Analisar registros de eventos","art. 46; art. 52, II",1],
 ["Registro Digital do Voto (RDV), em arquivo único por seção","Recontar os votos registrados","art. 46 e par. único",1],
@@ -418,12 +434,12 @@ f.querySelector(".tre").hidden=$("tsedest").value!=="";f.querySelector(".plano")
 const save=()=>{try{const o={};ids.forEach(i=>o[i]=$(i).value);["perfil","dest","pede","mot","s52","obj","anx"].forEach(n=>o[n]=val(n));o.fx=fatosVal();localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});["perfil","dest","pede","mot","s52","obj","anx"].forEach(n=>{if(o[n])f.querySelectorAll('[name='+n+']').forEach(x=>x.checked=o[n].includes(x.value))})}}catch(e){}
 {let fx=[];try{fx=(JSON.parse(localStorage.getItem(KEY)||"{}").fx)||[]}catch(e){}(fx.length?fx:[null,null]).forEach(r=>addFato(r))}
-sync();f.addEventListener("change",()=>{sync();save()});f.addEventListener("input",save);
+sync();motSync();f.addEventListener("change",()=>{sync();motSync();save()});f.addEventListener("input",save);
 const hex=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0").repeat(8)}};
 const p2=n=>String(n).padStart(2,"0");
 let cur=null;
 f.addEventListener("submit",async ev=>{ev.preventDefault();
-const g=i=>$(i).value.trim(),perfil=val("perfil")[0],dest=val("dest")[0],pede=val("pede"),mot=val("mot").map(i=>MOT[+i]);
+const g=i=>$(i).value.trim(),perfil=val("perfil")[0],dest=val("dest")[0],pede=val("pede"),motI=val("mot").map(Number),mot=motI.map(i=>MOT[i]),inv=motI.includes(MOT_INV),inm=motI.includes(MOT_INM),tec=motI.filter(i=>i>=MOT_TEC).map(i=>MOT[i]);
 if(g("outro"))mot.push(g("outro"));
 let to=dest==="ent"?g("demail"):($("tsedest").value||g("treemail"));
 const errs=[];if(!g("nome"))errs.push("nome");if(!/\S+@\S+\.\S+/.test(g("email")))errs.push("seu e-mail");if(!g("uf"))errs.push("UF");if(!g("mun"))errs.push("município");
@@ -435,6 +451,9 @@ const quem=perfil==="entidade"?g("ent")+(g("cnpj")?", CNPJ "+g("cnpj"):"")+", en
 const itens=[];
 if(pede.includes("arq"))itens.push("Fornecimento dos arquivos referentes a "+loc+", nos termos dos arts. 45 a 50 da Res. TSE 23.673/2021: arquivos de log das urnas, Registro Digital do Voto (RDV) por seção, imagens dos boletins de urna, relatório de urnas substituídas e dados de votação por seção, do 1º e do 2º turno de 2026.");
 if(pede.includes("ver"))itens.push("Verificação dos sistemas eleitorais após a eleição (arts. 51 e 52 da Res. TSE 23.673/2021), conforme o plano de trabalho abaixo.");
+if(inv)itens.push("Fornecimento do inventário completo dos equipamentos, softwares, materiais, arquivos e evidências digitais utilizados nas Eleições 2026 em "+loc+", com a cadeia de custódia e a conferência dos lacres de cada item, conforme a SOLICITAÇÃO DE INVENTÁRIO abaixo (arts. 45 e 46 da Res. TSE 23.673/2021 e Lei 12.527/2011).");
+if(inm)itens.push("Fornecimento dos certificados de acreditação, relatórios de ensaio e de testes emitidos pelo INMETRO ou por laboratório acreditado para os equipamentos utilizados, com indicação das normas ISO/ABNT aplicadas; caso não existam, a informação expressa de sua inexistência e de qual procedimento de certificação foi adotado.");
+if(tec.length)itens.push("Esclarecimento e providências técnicas sobre os pontos listados em PONTOS A INVESTIGAR TECNICAMENTE.");
 if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os relatórios dos testes de integridade e de autenticidade realizados na UF "+g("uf")+" em 2026, e sobre os pedidos de arquivos já apresentados por entidades fiscalizadoras.");
 const plano=pede.includes("ver")?["PLANO DE TRABALHO (art. 51, §§ 2º e 3º)","Verificações: conferência da integridade e da assinatura digital dos sistemas da(s) urna(s) de "+loc+"; leitura dos arquivos de log; reimpressão do boletim de urna e comparação com o resultado publicado.","Forma de aferição: comparação dos resumos digitais (hashes) com os publicados na Cerimônia de Assinatura Digital e Lacração; confronto entre BU, RDV e totalização.","Objetivo: confirmar a correspondência entre os votos registrados e o resultado divulgado para as seções indicadas.","Equipe técnica: a ser indicada pela entidade fiscalizadora requerente."]:[];
 let A,body;
@@ -442,15 +461,19 @@ if(dest==="ent"){A="Pedido de atuação como entidade fiscalizadora - Eleições
 body=["A(o) "+(g("dnome")||g("tipo"))+",","",quem+", residente em "+g("mun")+"/"+g("uf")+", solicita que esta entidade, legitimada pelo art. 6º da Resolução TSE nº 23.673/2021, apresente à Justiça Eleitoral os pedidos abaixo, dentro dos prazos da norma: arquivos até 12/1/2027 (100 dias do 1º turno, art. 48) e verificação dos sistemas até 5 dias antes da data-limite de manutenção dos lacres (art. 51, § 1º).","","PEDIDOS:",...itens.map((x,i)=>(i+1)+". "+x)];}
 else{A="Requerimento - fiscalização e auditoria das Eleições 2026";
 body=["Ao "+(to==="protocolo@tse.jus.br"?"Tribunal Superior Eleitoral - Protocolo Administrativo":"Tribunal Regional Eleitoral - "+g("uf")),"",quem+", com base na Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011 (Lei de Acesso à Informação), requer:",...itens.map((x,i)=>(i+1)+". "+x),perfil==="eleitor"?"(Pedido apresentado por eleitor: recebe-se como manifestação e pedido de informação, nos termos da Lei 12.527/2011.)":""];}
-body.push("","MOTIVOS:",...mot.map(m=>"- "+m));
+body.push("","MOTIVOS:",...mot.filter(m=>!tec.includes(m)).map(m=>"- "+m));
+if(tec.length)body.push("","PONTOS A INVESTIGAR TECNICAMENTE:",...tec.map(m=>"- "+m));
+const invTxt=inv?["","SOLICITAÇÃO DE INVENTÁRIO","A) Cadeia de custódia - para cada urna, mídia, equipamento e material, informar: "+INV_CAD.join("; ")+".","B) Inventário de softwares - nome, versão, hash e assinatura digital de: "+INV_SW.map(x=>x[0]+" ("+x[1].toLowerCase()+")").join("; ")+".","C) Arquivos e evidências digitais (arts. 45 e 46): "+INV_EV.join("; ")+"."]:[];
 if(g("fatos"))body.push("","FATOS OBSERVADOS:",g("fatos"));
 if(plano.length)body.push("",...plano);
-body.push("","Contato: "+g("email")+(g("tel")?" | "+g("tel"):""),"Local e data: "+g("mun")+"/"+g("uf")+", "+stamp,"",g("nome"));
+const tail=["","Contato: "+g("email")+(g("tel")?" | "+g("tel"):""),"Local e data: "+g("mun")+"/"+g("uf")+", "+stamp,"",g("nome")];
+const textPdf=body.concat(inv?["","(Solicitação de inventário detalhada no anexo deste documento.)"]:[],tail).join("\n");body.push(...invTxt);
+body.push(...tail);
 const text=body.join("\n");
 const h=await hex(text+"|"+to+"|"+d.getTime());
 const code="AUJ26-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+h.slice(0,8).toUpperCase();
 const foot="\n\n---\nComprovante do site Auditoria Urnas 2026 Já: "+code+"\nGerado em "+stamp+". Impressão digital SHA-256 do pedido: "+h+"\nEste código comprova apenas que o pedido foi gerado no site, que é independente e não tem vínculo com o TSE. Não é protocolo oficial.";
-cur={code,h,stamp,to,cc:g("email"),subject:A+" ["+code+"]",text:text+foot,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
+cur={code,h,stamp,to,cc:g("email"),subject:A+" ["+code+"]",text:text+foot,textPdf:textPdf+foot,inv,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
 $("code").textContent=code;$("rmeta").textContent="Gerado em "+stamp+" · SHA-256 "+h.slice(0,16)+"…";
 $("to").textContent=to;$("txt").textContent=cur.subject+"\n\n"+cur.text;
 $("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.cc)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
@@ -472,7 +495,15 @@ head();
 doc.setFillColor(255,212,0);doc.rect(M,y,TW,22,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(11,42,111);
 doc.text("COMPROVANTE DO SITE - NÃO É PROTOCOLO DO TSE",M+4,y+6);doc.setFontSize(16);doc.text(cur.code,M+4,y+14);doc.setFontSize(8);doc.setFont("helvetica","normal");
 doc.text(doc.splitTextToSize("Gerado em "+cur.stamp+" | destino: "+cur.to+" | cópia: "+cur.cc,TW-8)[0],M+4,y+19);y+=28;
-txt(cur.subject,{b:1,s:12});txt(cur.text);
+txt(cur.subject,{b:1,s:12});txt(cur.textPdf||cur.text);
+if(cur.inv){doc.addPage();head();h1("SOLICITAÇÃO DE INVENTÁRIO");
+txt("Requer-se o inventário completo dos equipamentos, softwares, materiais, arquivos e evidências digitais utilizados nas Eleições 2026 no âmbito indicado no pedido, com a cadeia de custódia e a conferência dos lacres, com base nos arts. 45 e 46 da Res. TSE nº 23.673/2021 e na Lei nº 12.527/2011.");
+h2("A. Cadeia de custódia (para cada urna, mídia, equipamento e material)");
+tab(["Nº","Campo a informar"],INV_CAD.map((c,i)=>[String(i+1),c]),[14,160]);
+h2("B. Inventário de softwares (com nome, versão, hash e assinatura digital)");
+tab(["Sistema","Finalidade"],INV_SW,[87,87]);
+h2("C. Arquivos e evidências digitais (arts. 45 e 46)");
+tab(["Nº","Arquivo ou evidência","Fornecido?"],INV_EV.map((c,i)=>[String(i+1),c,"( ) sim  ( ) não"]),[14,120,40]);}
 const p=cur.p;
 if(p){doc.addPage();head();const ent=cur.perfil==="entidade";const ENT=ent?v("ent"):"[ENTIDADE FISCALIZADORA - a preencher pela entidade]";
 const trib=p.trib==="TRE"?"TRIBUNAL REGIONAL ELEITORAL DE "+(v("ufs")||v("uf")):"TRIBUNAL SUPERIOR ELEITORAL";
