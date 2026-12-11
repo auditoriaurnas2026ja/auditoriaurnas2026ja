@@ -178,9 +178,9 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 </fieldset>
 <fieldset><legend>3. O que pedir</legend>
 <div class="checks">
-<label class="opt"><input type="checkbox" name="pede" value="arq" checked> Arquivos da minha seção ou zona: logs, RDV, imagens de BU (arts. 45 e 46)</label>
-<label class="opt"><input type="checkbox" name="pede" value="ver"> Verificação dos sistemas após a eleição, com plano de trabalho (arts. 51 e 52)</label>
-<label class="opt"><input type="checkbox" name="pede" value="inf" checked> Informações e relatórios de auditoria do meu estado</label>
+<label class="opt"><input type="checkbox" name="pede" value="arq" checked> Arquivos da minha seção ou zona: logs, RDV, imagens de BU (arts. 45 e 46) <b style="color:#00843d">(recomendado)</b></label>
+<label class="opt"><input type="checkbox" name="pede" value="ver"> Verificação dos sistemas após a eleição, com plano de trabalho (arts. 51 e 52) <b style="color:#0b2a6f">(dados mais detalhados)</b></label>
+<label class="opt"><input type="checkbox" name="pede" value="inf" checked> Informações e relatórios de auditoria do meu estado <b style="color:#00843d">(recomendado)</b></label>
 </div>
 </fieldset>
 <fieldset class="plano" hidden><legend>3.1 Plano de Auditoria Técnica (art. 51)</legend>
@@ -241,9 +241,9 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <div id="out" class="out" hidden>
 <div class="receipt"><span>Comprovante do site · não é protocolo do TSE</span><b id="code"></b><small id="rmeta"></small></div>
 <ol class="steps">
-<li><b>Baixe o PDF</b> com o pedido e o comprovante. <button class="btn" type="button" id="pdf">Baixar PDF</button></li>
+<li><b>Baixe o PDF</b> com o pedido, o comprovante e o plano de auditoria. <button class="btn" type="button" id="pdf">Baixar PDF</button></li>
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
-<li id="autobox" hidden><b>Ou deixe o site enviar por você.</b> Mandamos um link de confirmação para o seu e-mail. Só depois que você confirmar, o pedido segue para <b>o destino acima</b>, com o PDF anexado, cópia para você e resposta direto para o seu e-mail. Exige CPF válido; limite de 1 pedido por CPF por dia. <div id="ts"></div><button class="btn" type="button" id="auto">Enviar automaticamente</button><p class="note" id="autost" role="status"></p></li>
+<li id="autobox" hidden><b>Ou deixe o site enviar por você.</b> Mandamos um link de confirmação para o seu e-mail. Só depois que você confirmar, o pedido segue para <b>o destino acima</b>, com o PDF anexado, cópia para você e resposta direto para o seu e-mail. O CPF é opcional. Limite: 1 pedido por dia por CPF ou, sem CPF, por e-mail. O PDF vai com o pedido e o plano de auditoria. <div id="ts"></div><button class="btn" type="button" id="auto">Enviar automaticamente</button><p class="note" id="autost" role="status"></p></li>
 <li><b>Plano de auditoria completo</b> (08 a 29/01/2027), com seus dados, equipe multidisciplinar por função, cronograma dia a dia e entregáveis. Anexe ao e-mail junto com o pedido. Se já tiver o organismo de auditoria, preencha abaixo; se não, o plano sai com texto padrão, sem campos em branco.<div class="form"><div class="grid"><label>Organismo de auditoria<input id="pl_org" placeholder="Opcional"></label><label>CNPJ e nº de acreditação<input id="pl_doc" placeholder="Opcional"></label><label>Auditor(a) líder<input id="pl_lid" placeholder="Opcional"></label><label>Contrato ou termo<input id="pl_ctr" placeholder="Opcional"></label></div><label>Nomes da equipe, um por linha, nesta ordem: auditor líder, segurança da informação, forense, criptografia, sistemas embarcados, software, estatístico, cientista de dados, metrologia, jurista, observador, secretaria<textarea id="pl_eq" rows="3" placeholder="Opcional"></textarea></label></div><p style="margin-top:10px"><button class="btn" type="button" id="plano">Baixar plano de auditoria</button></p></li>
 <li><b>Guarde a resposta.</b> Quem recebe gera o número oficial. Anote-o junto com o código acima.</li>
 </ol>
@@ -578,7 +578,7 @@ y+=8;need(40);txt("_____________________________________          ______________
 txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder"+(q("pl_lid")?" - "+q("pl_lid"):""),{center:1,s:9});
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já, sem vínculo com o TSE. Revise com assessoria jurídica e com o organismo executor antes de protocolar.",{i:1,s:8,c:[85,85,85]});};
 head();
-if(mode==="plano")buildPlano();else{
+if(mode==="plano")buildPlano();else{const comPlano=true;
 doc.setFillColor(255,212,0);doc.rect(M,y,TW,22,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(11,42,111);
 doc.text("COMPROVANTE DO SITE - NÃO É PROTOCOLO DO TSE",M+4,y+6);doc.setFontSize(16);doc.text(cur.code,M+4,y+14);doc.setFontSize(8);doc.setFont("helvetica","normal");
 doc.text(doc.splitTextToSize("Gerado em "+cur.stamp+" | destino: "+cur.to+" | cópia: "+cur.cc,TW-8)[0],M+4,y+19);y+=28;
@@ -642,7 +642,8 @@ doc.addPage();head();h1("PARTE III - OBJETOS SOLICITADOS");
 tab(["Objeto","Finalidade","Base"],p.obj.map(i=>OBJ[i].slice(0,3)),[74,55,45]);
 h1("PARTE IV - ANEXOS");
 tab(["Nº","Documento"],p.anx.map((i,k)=>[String(k+1),ANX[i]]),[14,160]);
-txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já (auditoriaurnas2026ja.com.br), sem vínculo com o TSE. Os fatos e dados foram informados por quem preencheu. Revise com assessoria jurídica antes de protocolar.",{i:1,s:8,c:[85,85,85]});}}
+txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já (auditoriaurnas2026ja.com.br), sem vínculo com o TSE. Os fatos e dados foram informados por quem preencheu. Revise com assessoria jurídica antes de protocolar.",{i:1,s:8,c:[85,85,85]});}
+if(comPlano){doc.addPage();head();buildPlano();}}
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);band();doc.setFontSize(7.5);doc.setTextColor(110);doc.setFont("helvetica","normal");doc.text("pág. "+i+" de "+n,W-M,290,{align:"right"})}
 return doc};
 $("pdf").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("pdf").textContent="PDF indisponível: use Copiar texto";return}
@@ -655,15 +656,20 @@ if(CNT_API){let k="auj26-visita",hoje=new Date().toDateString(),ja=false;try{ja=
 fetch(CNT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"visita",repetida:ja})}).then(r=>r.json()).then(j=>{if(j.total>0){$("cntn").textContent=Number(j.total).toLocaleString("pt-BR");$("cntbar").style.width=Math.min(100,j.total/1500*100)+"%";$("cnt").hidden=false;try{localStorage.setItem(k,hoje)}catch(e){}}}).catch(()=>{})}
 const cpfOk=c=>{const d=c.replace(/\D/g,"");if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;for(const n of [9,10]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);if(((s*10)%11)%10!==+d[n])return false}return true};
 if(API){$("autobox").hidden=false;if(TS_KEY){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.async=true;document.head.appendChild(sc);$("ts").innerHTML='<div class="cf-turnstile" data-sitekey="'+TS_KEY+'" data-language="pt-br"></div>'}}
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const acompanhar=(id,el,msg)=>{let n=0;const tick=async()=>{n++;try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",id})});const j=await r.json();
+const S={pendente:"⏳ Aguardando você clicar no link de confirmação enviado para o seu e-mail (veja também o spam).",fila:"📨 Confirmado. Na fila de envio, sai em instantes.",enviando:"📨 Enviando agora...",enviado:"✅ ENVIADO às "+(j.sent_at?hhmm(j.sent_at):"")+" para "+j.dest+", com cópia para o seu e-mail.",falhou:"❌ Não foi possível enviar. Use o envio pelo seu próprio e-mail.",expirado:"⌛ O link de confirmação expirou. Gere o pedido de novo."};
+el.innerHTML="<b>"+(S[j.status]||j.status)+"</b>"+(j.status==="pendente"&&msg?"<br>"+msg:"");if(["enviado","falhou","expirado"].includes(j.status))return}catch(e){}
+if(n<240)setTimeout(tick,n<20?10000:30000)};tick()};
 $("auto").addEventListener("click",async()=>{if(!cur||!API)return;const st=$("autost");
-if(!cpfOk(cur.v.cpf||"")){st.textContent="Para o envio automático, informe um CPF válido no item 1 e gere o pedido de novo.";return}
+if((cur.v.cpf||"").trim()&&!cpfOk(cur.v.cpf)){st.textContent="O CPF informado no item 1 é inválido. Corrija ou apague o CPF e gere o pedido de novo.";return}
 if(!window.jspdf){st.textContent="Não foi possível gerar o PDF neste navegador.";return}
 const cap=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||"";
 if(TS_KEY&&!cap){st.textContent="Marque a verificação \"não sou um robô\" acima.";return}
 $("auto").disabled=true;st.textContent="Enviando...";
 try{const pdf=makePdf().output("datauristring").split("base64,")[1];
 const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"solicitar",nome:cur.v.nome,email:cur.cc,cpf:cur.v.cpf,dest:cur.to,subject:cur.subject,text:cur.text,code:cur.code,pdf_b64:pdf,captcha:cap})});
-const j=await r.json().catch(()=>({}));st.textContent=j.msg||j.erro||"Não foi possível enviar agora. Use o envio pelo seu e-mail.";if(!r.ok)$("auto").disabled=false}
+const j=await r.json().catch(()=>({}));st.textContent=j.msg||j.erro||"Não foi possível enviar agora. Use o envio pelo seu e-mail.";if(!r.ok)$("auto").disabled=false;else if(j.id)acompanhar(j.id,st,j.msg)}
 catch(e){st.textContent="Sem conexão com o servidor. Use o envio pelo seu e-mail.";$("auto").disabled=false}});
 }
 </script>

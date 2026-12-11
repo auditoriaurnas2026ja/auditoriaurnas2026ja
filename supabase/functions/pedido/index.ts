@@ -82,18 +82,18 @@ async function solicitar(b: any, ip: string) {
   const code = String(b.code || "");
   const pdf = String(b.pdf_b64 || "");
   if (!nome || !emailOk(email)) return [400, { erro: "Informe nome e e-mail válidos." }];
-  if (!cpfValido(cpf)) return [400, { erro: "CPF inválido." }];
+  if (cpf && !cpfValido(cpf)) return [400, { erro: "CPF inválido. Corrija ou deixe o campo em branco." }];
   if (!emailOk(dest) || !(dest === email || DEST_LISTA.has(dest) || DEST_OK.some((r) => r.test(dest)))) return [400, { erro: "Este destino não aceita envio automático. Use o envio pelo seu próprio e-mail." }];
   if (!/^AUJ26-\d{8}-[0-9A-F]{8}$/.test(code) || !subject.includes(code)) return [400, { erro: "Comprovante inválido. Gere o pedido novamente." }];
   if (!pdf || pdf.length > MAX_PDF || !/^[A-Za-z0-9+/=]+$/.test(pdf)) return [400, { erro: "PDF ausente ou grande demais." }];
   if (!(await captchaOk(String(b.captcha || ""), ip))) return [400, { erro: "Confirme que você não é um robô." }];
 
-  const cpf_hmac = await hmac("cpf:" + cpf);
+  const cpf_hmac = cpf ? await hmac("cpf:" + cpf) : await hmac("email:" + email); // limite por CPF ou, sem CPF, por e-mail
   const ip_hmac = ip ? await hmac("ip:" + ip) : null;
   const desde = new Date(Date.now() - 864e5).toISOString();
   const { count: nCpf } = await db.from("pedidos").select("id", { count: "exact", head: true })
     .eq("cpf_hmac", cpf_hmac).in("status", ["pendente", "fila", "enviando", "enviado"]).gte("created_at", desde);
-  if ((nCpf ?? 0) >= LIMITE_CPF_DIA) return [429, { erro: "Este CPF já fez um pedido nas últimas 24 horas." }];
+  if ((nCpf ?? 0) >= LIMITE_CPF_DIA) return [429, { erro: cpf ? "Este CPF já fez um pedido nas últimas 24 horas." : "Este e-mail já fez um pedido nas últimas 24 horas." }];
   if (ip_hmac) {
     const { count: nIp } = await db.from("pedidos").select("id", { count: "exact", head: true }).eq("ip_hmac", ip_hmac).gte("created_at", desde);
     if ((nIp ?? 0) >= LIMITE_IP_DIA) return [429, { erro: "Muitos pedidos desta conexão hoje. Tente amanhã." }];
@@ -111,7 +111,7 @@ async function solicitar(b: any, ip: string) {
     from: FROM, to: [email], subject: `Confirme o envio do seu pedido ${code}`,
     text: `Olá, ${nome}.\n\nRecebemos no site Auditoria Urnas 2026 Já um pedido em seu nome, com o comprovante ${code}, para envio a ${dest}.\n\nPara confirmar e enviar, abra este link em até 24 horas:\n${link}\n\nSe não foi você, ignore este e-mail: nada será enviado.\n\nO código ${code} é um comprovante do site, que é independente e não tem vínculo com o TSE. O número oficial é dado por quem recebe o pedido.`,
   }, link);
-  return [200, { ok: true, msg: `Enviamos um link de confirmação para ${email}. O pedido só sai depois que você confirmar.` }];
+  return [200, { ok: true, id: data.id, msg: `Enviamos um link de confirmação para ${email}. O pedido só sai depois que você confirmar.` }];
 }
 
 async function confirmar(b: any) {
@@ -162,6 +162,14 @@ async function processar(b: any) {
   return [200, { ok: true, enviado: p.code }];
 }
 
+async function status(b: any) {
+  const id = String(b.id || "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return [400, { erro: "Pedido inválido." }];
+  const { data: p } = await db.from("pedidos").select("code,dest,status,confirmed_at,sent_at").eq("id", id).single();
+  if (!p) return [404, { erro: "Pedido não encontrado." }];
+  return [200, { ok: true, ...p }];
+}
+
 async function visita(ip: string) {
   const { data } = await db.rpc("registrar_visita", { p_ip_hmac: await hmac("visita:" + (ip || crypto.randomUUID())) });
   return [200, { total: Number(data) || 0 }];
@@ -174,7 +182,7 @@ Deno.serve(async (req) => {
   const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   try {
     const b = await req.json();
-    const [s, o] = b.acao === "visita" ? await visita(ip) : b.acao === "confirmar" ? await confirmar(b) : b.acao === "processar" ? await processar(b) : await solicitar(b, ip);
+    const [s, o] = b.acao === "visita" ? await visita(ip) : b.acao === "status" ? await status(b) : b.acao === "confirmar" ? await confirmar(b) : b.acao === "processar" ? await processar(b) : await solicitar(b, ip);
     return json(o, s as number, h);
   } catch (e) {
     console.error(e);

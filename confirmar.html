@@ -29,10 +29,15 @@ a{color:light-dark(#0b2a6f,#9db8ff)}
 <script>
 {const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido";
 const q=new URLSearchParams(location.search),st=document.getElementById("st");
-history.replaceState(null,"",location.pathname);
+const ID=q.get("id"),T=q.get("t");history.replaceState(null,"",location.pathname);
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const acomp=(id,msg)=>{let n=0;const tick=async()=>{n++;try{const j=await (await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",id})})).json();
+if(j.status==="enviado"){st.innerHTML="<b>✅ ENVIADO às "+(j.sent_at?hhmm(j.sent_at):"")+"</b> para "+j.dest+", com cópia para o seu e-mail. Comprovante do site: "+j.code+".";return}
+if(j.status==="falhou"){st.innerHTML="<b>❌ Não foi possível enviar.</b> Gere o pedido de novo e use o envio pelo seu próprio e-mail.";return}
+st.innerHTML="<b>📨 Na fila de envio...</b><br>"+(msg||"")}catch(e){}if(n<60)setTimeout(tick,10000)};setTimeout(tick,3000)};
 if(!API){st.textContent="O envio automático ainda não está ativo."}
-else if(!q.get("id")||!q.get("t")){st.textContent="Link incompleto. Abra o link exatamente como chegou no seu e-mail."}
-else fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"confirmar",id:q.get("id"),t:q.get("t")})})
-.then(r=>r.json()).then(j=>{st.textContent=j.msg||j.erro||"Não foi possível confirmar."}).catch(()=>{st.textContent="Sem conexão com o servidor. Tente de novo em instantes."})}
+else if(!ID||!T){st.textContent="Link incompleto. Abra o link exatamente como chegou no seu e-mail."}
+else fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"confirmar",id:ID,t:T})})
+.then(r=>r.json()).then(j=>{st.textContent=j.msg||j.erro||"Não foi possível confirmar.";if(j.ok)acomp(ID,j.msg)}).catch(()=>{st.textContent="Sem conexão com o servidor. Tente de novo em instantes."})}
 </script>
 </body></html>
