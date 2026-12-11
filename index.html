@@ -243,7 +243,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <li><b>Baixe o PDF</b> com o pedido e o comprovante. <button class="btn" type="button" id="pdf">Baixar PDF</button></li>
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
 <li id="autobox" hidden><b>Ou deixe o site enviar por você.</b> Mandamos um link de confirmação para o seu e-mail. Só depois que você confirmar, o pedido segue para <b>o destino acima</b>, com o PDF anexado, cópia para você e resposta direto para o seu e-mail. Exige CPF válido; limite de 1 pedido por CPF por dia. <div id="ts"></div><button class="btn" type="button" id="auto">Enviar automaticamente</button><p class="note" id="autost" role="status"></p></li>
-<li><b>Plano de auditoria completo</b> (08 a 29/01/2027), com seus dados, equipe multidisciplinar por função, cronograma dia a dia e entregáveis. Anexe ao e-mail junto com o pedido. <button class="btn" type="button" id="plano">Baixar plano de auditoria</button></li>
+<li><b>Plano de auditoria completo</b> (08 a 29/01/2027), com seus dados, equipe multidisciplinar por função, cronograma dia a dia e entregáveis. Anexe ao e-mail junto com o pedido. Se já tiver o organismo de auditoria, preencha abaixo; se não, o plano sai com texto padrão, sem campos em branco.<div class="form"><div class="grid"><label>Organismo de auditoria<input id="pl_org" placeholder="Opcional"></label><label>CNPJ e nº de acreditação<input id="pl_doc" placeholder="Opcional"></label><label>Auditor(a) líder<input id="pl_lid" placeholder="Opcional"></label><label>Contrato ou termo<input id="pl_ctr" placeholder="Opcional"></label></div><label>Nomes da equipe, um por linha, nesta ordem: auditor líder, segurança da informação, forense, criptografia, sistemas embarcados, software, estatístico, cientista de dados, metrologia, jurista, observador, secretaria<textarea id="pl_eq" rows="3" placeholder="Opcional"></textarea></label></div><p style="margin-top:10px"><button class="btn" type="button" id="plano">Baixar plano de auditoria</button></p></li>
 <li><b>Guarde a resposta.</b> Quem recebe gera o número oficial. Anote-o junto com o código acima.</li>
 </ol>
 <pre id="txt"></pre>
@@ -492,7 +492,8 @@ const tab=(head,body,widths)=>{const at=doc.autoTable||null;if(!at){body.forEach
 doc.autoTable({startY:y,head:[head],body,margin:{left:M,right:M,top:16},styles:{font:"helvetica",fontSize:8.5,cellPadding:1.6,lineColor:[155,184,165],lineWidth:.2,textColor:20,overflow:"linebreak"},headStyles:{fillColor:[230,243,234],textColor:20,fontStyle:"bold"},columnStyles:widths?Object.fromEntries(widths.map((w,i)=>[i,{cellWidth:w}])):{}});
 y=doc.lastAutoTable.finalY+5};
 const v=k=>(cur.v[k]||"").trim(),or=k=>v(k)||BL;
-const buildPlano=()=>{const ent=cur.perfil==="entidade",mi=cur.motI||[];
+const buildPlano=()=>{const ent=cur.perfil==="entidade",mi=cur.motI||[],BL="Não informado",q=i=>($(i)?$(i).value.trim():"");
+const O={org:q("pl_org")||"Organismo de inspeção acreditado pelo INMETRO (ABNT NBR ISO/IEC 17020), a ser selecionado pelo requerente após o deferimento",doc:q("pl_doc")||"Será informado ao tribunal antes do início dos trabalhos",lid:q("pl_lid")||"Profissional com certificação de auditor líder (ABNT NBR ISO 19011), indicado pelo organismo selecionado",ctr:q("pl_ctr")||"A ser firmado após o deferimento do plano"},NOMES=q("pl_eq").split("\n").map(x=>x.trim()),NM=i=>NOMES[i]||(i===0&&q("pl_lid"))||"Indicado pelo organismo selecionado";
 const loc=[v("munzon")||((v("mun")||BL)+"/"+(v("uf")||"__")+(v("zona")?", "+v("zona")+"ª zona":"")),v("secoes")||(v("secao")?"seção "+v("secao"):"")].filter(Boolean).join(", ");
 doc.setFillColor(11,42,111);doc.rect(M,y,TW,30,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(15);
 doc.text("PLANO DE AUDITORIA TÉCNICA INDEPENDENTE",M+5,y+10);doc.setFontSize(10.5);doc.text("Eleições Gerais de 2026 - execução de 08/01/2027 a 29/01/2027",M+5,y+17);
@@ -501,8 +502,8 @@ txt("Este plano complementa o requerimento de verificação dos sistemas eleitor
 h2("1. Identificação do solicitante");
 tab(["Campo","Informação"],[["Solicitante",v("nome")||BL],["Qualidade",ent?"Representante legal de "+(v("ent")||BL)+(v("cargo")?" ("+v("cargo")+")":""):"Eleitor(a)"],ent?["Entidade / CNPJ",(v("ent")||BL)+" / "+(v("cnpj")||BL)]:["CPF",v("cpf")||BL],["Título de eleitor",v("titulo")||"-"],["E-mail / telefone",(v("email")||BL)+(v("tel")?" | "+v("tel"):"")],["Domicílio eleitoral",(v("mun")||BL)+"/"+(v("uf")||"__")+(v("zona")?", "+v("zona")+"ª zona":"")+(v("secao")?", seção "+v("secao"):"")]],[50,124]);
 h2("2. Organismo executor");
-txt("A auditoria será executada por organismo de auditoria independente acreditado, a ser contratado, por exemplo: organismo de inspeção ou de certificação acreditado pelo INMETRO (ABNT NBR ISO/IEC 17020 ou 17021-1), laboratório de ensaio acreditado (ABNT NBR ISO/IEC 17025) ou missão de observação eleitoral internacional reconhecida. Até a data deste documento, nenhuma organização foi contratada.");
-tab(["Campo","Informação"],[["Organismo contratado",BL],["CNPJ / registro e nº de acreditação",BL],["Auditor líder",BL],["Contrato / termo de adesão",BL]],[60,114]);
+txt("A auditoria será executada por organismo de auditoria independente acreditado, a ser contratado, por exemplo: organismo de inspeção ou de certificação acreditado pelo INMETRO (ABNT NBR ISO/IEC 17020 ou 17021-1), laboratório de ensaio acreditado (ABNT NBR ISO/IEC 17025) ou missão de observação eleitoral internacional reconhecida."+(q("pl_org")?"":" Até a data deste documento, nenhuma organização foi contratada."));
+tab(["Campo","Informação"],[["Organismo executor",O.org],["CNPJ / registro e nº de acreditação",O.doc],["Auditor líder",O.lid],["Contrato / termo de adesão",O.ctr],["Coordenação pelo requerente",(v("nome")||BL)+(v("email")?" | "+v("email"):"")+(v("tel")?" | "+v("tel"):"")]],[60,114]);
 txt("Requisitos de independência: ausência de vínculo com partidos, candidatos, fornecedores dos sistemas eleitorais e com a Justiça Eleitoral; declaração individual de conflito de interesses e termo de confidencialidade assinados por todos os integrantes antes do início.");
 h2("3. Objetivo");
 txt("Verificar, com método reprodutível e evidências registradas, a integridade, a autenticidade e a rastreabilidade dos sistemas, equipamentos, arquivos e registros das Eleições 2026 no escopo abaixo, e a correspondência entre os votos registrados (RDV), os boletins de urna (BU) e a totalização divulgada.");
@@ -511,20 +512,20 @@ tab(["Item","Definição"],[["Turnos",v("turnos")||"1º turno (04/10/2026) e 2º
 h2("5. Normas e referências");
 ["Res. TSE nº 23.673/2021 (compilada), arts. 6º e 45 a 52; Res. TSE nº 23.751/2026, art. 272; Res. TSE nº 23.760/2026 (calendário);","Lei nº 12.527/2011 (acesso à informação) e Lei nº 13.709/2018 (proteção de dados);","ABNT NBR ISO 19011:2018 - diretrizes para auditoria de sistemas de gestão;","ABNT NBR ISO/IEC 17020 - organismos de inspeção; ABNT NBR ISO/IEC 17025 - laboratórios de ensaio;","ABNT NBR ISO/IEC 27001 e 27002 - segurança da informação;","ABNT NBR ISO/IEC 27037 - identificação, coleta e preservação de evidência digital;","ABNT NBR ISO 2859-1 - planos de amostragem por atributos."].forEach(t=>txt("- "+t));
 h2("6. Equipe multidisciplinar (funções e qualificações exigidas)");
-txt("Os nomes serão preenchidos após a contratação do organismo executor.",{i:1,s:9,c:[85,85,85]});
+txt("Integrantes não nominados serão indicados pelo organismo executor e comunicados ao tribunal antes do início dos trabalhos.",{i:1,s:9,c:[85,85,85]});
 tab(["Função","Qualificação exigida","Responsabilidades","Nome"],[
-["Auditor líder","Auditor líder ISO 19011 e ISO/IEC 27001; 10 anos em auditoria de TI","Coordena a equipe, aprova o plano, responde ao tribunal e assina o relatório",BL],
-["Auditor de segurança da informação","ISO/IEC 27001 Lead Auditor; CISSP, CISA ou equivalente","Controles de acesso, configuração dos servidores, trilhas de auditoria",BL],
-["Perito em forense computacional","Perito com prática em ISO/IEC 27037; registro profissional","Cadeia de custódia, imagens forenses, cálculo de hashes na entrega e devolução",BL],
-["Especialista em criptografia","Pós-graduação na área; experiência com ICP-Brasil","Validação de assinaturas digitais e chaves públicas oficiais",BL],
-["Engenheiro de sistemas embarcados","Engenharia elétrica/computação; firmware e hardware seguro","Inspeção física das urnas, lacres, firmware e versões",BL],
-["Engenheiro de software","Ciência da computação; revisão de código e compilação reprodutível","Comparação de executáveis, hashes e versões com os publicados",BL],
-["Estatístico","Bacharel em estatística com registro no CONRE","Plano amostral, sorteio, análise de coincidências e margens",BL],
-["Cientista de dados","Experiência em análise de dados eleitorais abertos","Reprodução independente dos resultados e de análises divulgadas",BL],
-["Especialista em metrologia e ensaios","Experiência em ISO/IEC 17025 e certificação INMETRO","Verificação de certificados, ensaios e conformidade dos equipamentos",BL],
-["Jurista eleitoral","Advogado(a) inscrito(a) na OAB, atuação em direito eleitoral","Fundamentação, prazos, atas e comunicação formal com o tribunal",BL],
-["Observador eleitoral","Experiência em missões de observação eleitoral","Observação independente dos procedimentos e registro em ata",BL],
-["Secretário(a) técnico(a)","Gestão documental","Registro de evidências, atas, controle de versões e arquivos",BL]],[34,48,64,28]);
+["Auditor líder","Auditor líder ISO 19011 e ISO/IEC 27001; 10 anos em auditoria de TI","Coordena a equipe, aprova o plano, responde ao tribunal e assina o relatório",NM(0)],
+["Auditor de segurança da informação","ISO/IEC 27001 Lead Auditor; CISSP, CISA ou equivalente","Controles de acesso, configuração dos servidores, trilhas de auditoria",NM(1)],
+["Perito em forense computacional","Perito com prática em ISO/IEC 27037; registro profissional","Cadeia de custódia, imagens forenses, cálculo de hashes na entrega e devolução",NM(2)],
+["Especialista em criptografia","Pós-graduação na área; experiência com ICP-Brasil","Validação de assinaturas digitais e chaves públicas oficiais",NM(3)],
+["Engenheiro de sistemas embarcados","Engenharia elétrica/computação; firmware e hardware seguro","Inspeção física das urnas, lacres, firmware e versões",NM(4)],
+["Engenheiro de software","Ciência da computação; revisão de código e compilação reprodutível","Comparação de executáveis, hashes e versões com os publicados",NM(5)],
+["Estatístico","Bacharel em estatística com registro no CONRE","Plano amostral, sorteio, análise de coincidências e margens",NM(6)],
+["Cientista de dados","Experiência em análise de dados eleitorais abertos","Reprodução independente dos resultados e de análises divulgadas",NM(7)],
+["Especialista em metrologia e ensaios","Experiência em ISO/IEC 17025 e certificação INMETRO","Verificação de certificados, ensaios e conformidade dos equipamentos",NM(8)],
+["Jurista eleitoral","Advogado(a) inscrito(a) na OAB, atuação em direito eleitoral","Fundamentação, prazos, atas e comunicação formal com o tribunal",NM(9)],
+["Observador eleitoral","Experiência em missões de observação eleitoral","Observação independente dos procedimentos e registro em ata",NM(10)],
+["Secretário(a) técnico(a)","Gestão documental","Registro de evidências, atas, controle de versões e arquivos",NM(11)]],[34,48,64,28]);
 h2("7. Metodologia por fase");
 const met=[["F0 Mobilização","Reunião de abertura com o tribunal, termos de confidencialidade e conflito de interesses, plano de comunicação, conferência do escopo e das mídias."],
 ["F1 Coleta e cadeia de custódia","Recebimento dos arquivos dos arts. 45 e 46, cálculo do hash SHA-256 de cada arquivo na entrega, imagens forenses de trabalho, inventário dos equipamentos e conferência dos lacres antes de 12/01/2027."],
@@ -565,7 +566,7 @@ h2("12. Premissas e riscos");
 h2("13. Confidencialidade, dados pessoais e evidências");
 txt("Dados pessoais serão tratados conforme a LGPD e usados apenas para a auditoria. Todas as evidências terão hash registrado, serão guardadas em mídia lacrada e devolvidas ou destruídas ao final, com ata.");
 y+=8;need(40);txt("_____________________________________          _____________________________________",{center:1});
-txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder - "+BL,{center:1,s:9});
+txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder"+(q("pl_lid")?" - "+q("pl_lid"):""),{center:1,s:9});
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já, sem vínculo com o TSE. Revise com assessoria jurídica e com o organismo executor antes de protocolar.",{i:1,s:8,c:[85,85,85]});};
 head();
 if(mode==="plano")buildPlano();else{
