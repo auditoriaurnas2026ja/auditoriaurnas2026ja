@@ -41,6 +41,7 @@ nav .brand{font-family:Archivo;font-weight:800;font-size:17px;margin-right:8px;d
 .tag{display:inline-block;background:#fff;color:#0b2a6f;font-weight:700;font-size:14px;border-radius:4px;padding:3px 10px;margin-bottom:14px}
 .stamp{background:var(--y);color:#0b2a6f;border-radius:10px;padding:18px 22px;min-width:250px;box-shadow:0 0 0 3px var(--y),0 0 0 6px #0b2a6f;transform:rotate(-1.5deg)}
 .social{background:#fff;color:#0b2a6f;border-radius:14px;padding:16px 20px;max-width:420px;box-shadow:0 6px 18px rgba(0,0,0,.18);border:3px solid var(--y)}.social p{margin:0 0 10px;font:800 21px/1.2 Archivo}.social .ic{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.social svg{width:40px;height:40px;display:block}.social small{display:block;margin-top:8px;font-weight:700;color:#00843d}
+.ferr{display:block;color:#b00020;font-size:13px;font-weight:600;margin-top:2px}.ferr.ok{color:#00843d}input.bad{border-color:#b00020!important;background:#fff5f5}
 .side{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
 .count{margin:0;font-size:16px;font-weight:600;background:rgba(0,0,0,.18);border-radius:8px;padding:8px 14px}
 .count p{margin:0}
@@ -155,18 +156,19 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 </div>
 <div class="grid">
 <label>Nome completo*<input id="nome" required></label>
-<label>E-mail*<input id="email" type="email" required></label>
-<label>CPF<input id="cpf" inputmode="numeric" placeholder="opcional"></label>
-<label>Telefone<input id="tel" inputmode="tel" placeholder="opcional"></label>
-<label>Título de eleitor<input id="titulo" inputmode="numeric" placeholder="opcional"></label>
+<label>E-mail*<input id="email" type="email" required autocomplete="email" placeholder="nome@exemplo.com"></label>
+<label>Confirme o e-mail*<input id="email2" type="email" required autocomplete="off" placeholder="digite de novo"></label>
+<label>CPF<input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00 (opcional)"></label>
+<label>Telefone<input id="tel" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000 (opcional)"></label>
+<label>Título de eleitor<input id="titulo" inputmode="numeric" maxlength="14" placeholder="0000 0000 0000 (opcional)"></label>
 <label>UF*<select id="uf" required></select></label>
 <label>Município*<input id="mun" required></label>
-<label>Zona<input id="zona" inputmode="numeric"></label>
-<label>Seção<input id="secao" inputmode="numeric"></label>
+<label>Zona<input id="zona" inputmode="numeric" maxlength="4" placeholder="ex.: 39"></label>
+<label>Seção<input id="secao" inputmode="numeric" maxlength="4" placeholder="ex.: 123"></label>
 </div>
 <div class="grid ent" hidden>
 <label>Nome da entidade*<input id="ent"></label>
-<label>CNPJ<input id="cnpj" inputmode="numeric"></label>
+<label>CNPJ<input id="cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
 <label>Inciso do art. 6º<input id="inc" placeholder="ex.: I (partido)"></label>
 <label>Endereço da sede<input id="endereco"></label>
 <label>Cargo do representante<input id="cargo" placeholder="Ex.: presidente estadual"></label>
@@ -437,7 +439,7 @@ r.querySelectorAll("input").forEach((x,i)=>x.value=v[i]||"");$("fatosrows").appe
 $("addfato").addEventListener("click",()=>{addFato();save()});
 const fatosVal=()=>[...document.querySelectorAll("#fatosrows .fx")].map(r=>[...r.querySelectorAll("input")].map(x=>x.value.trim())).filter(r=>r.some(Boolean));
 const f=$("f"),KEY="auj26-form";
-const ids=["nome","email","cpf","tel","titulo","uf","mun","zona","secao","ent","cnpj","inc","outro","fatos","tipo","dnome","demail","tsedest","treemail","endereco","cargo","trib","turnos","cargos","ufs","munzon","secoes","justif","pop","metodo","amostra","conf","equipe","ini","fim","rdias"];
+const ids=["nome","email","email2","cpf","tel","titulo","uf","mun","zona","secao","ent","cnpj","inc","outro","fatos","tipo","dnome","demail","tsedest","treemail","endereco","cargo","trib","turnos","cargos","ufs","munzon","secoes","justif","pop","metodo","amostra","conf","equipe","ini","fim","rdias"];
 const val=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
 const sync=()=>{const ent=val("perfil")[0]==="entidade",tse=val("dest")[0]==="tse";
 f.querySelector(".ent").hidden=!ent;f.querySelector(".d-ent").hidden=tse;f.querySelector(".d-tse").hidden=!tse;
@@ -446,6 +448,35 @@ const save=()=>{try{const o={};ids.forEach(i=>o[i]=$(i).value);["perfil","dest",
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});["perfil","dest","pede","mot","s52","obj","anx"].forEach(n=>{if(o[n])f.querySelectorAll('[name='+n+']').forEach(x=>x.checked=o[n].includes(x.value))})}}catch(e){}
 {let fx=[];try{fx=(JSON.parse(localStorage.getItem(KEY)||"{}").fx)||[]}catch(e){}(fx.length?fx:[null,null]).forEach(r=>addFato(r))}
 sync();motSync();entInfo(false);f.addEventListener("change",()=>{sync();motSync();save()});f.addEventListener("input",save);
+
+/* ---- máscaras e validação dos campos ---- */
+const dig=x=>x.replace(/\D/g,"");
+const cpfV=c=>{const d=dig(c);if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;for(const n of [9,10]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);if(((s*10)%11)%10!==+d[n])return false}return true};
+const cnpjV=c=>{const d=dig(c);if(d.length!==14||/^(\d)\1{13}$/.test(d))return false;const w=[6,5,4,3,2,9,8,7,6,5,4,3,2];for(const n of [12,13]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*w[i+13-n];const r=s%11<2?0:11-s%11;if(r!==+d[n])return false}return true};
+const tituloV=t=>{const d=dig(t);if(d.length!==12)return false;const uf=+d.slice(8,10);if(uf<1||uf>28)return false;const sm=uf===1||uf===2;
+let s=0;for(let i=0;i<8;i++)s+=+d[i]*(i+2);let d1=s%11;if(d1===10)d1=0;if(d1===0&&sm)d1=1;
+let d2=(+d[8]*7+ +d[9]*8+d1*9)%11;if(d2===10)d2=0;if(d2===0&&sm)d2=1;return d1===+d[10]&&d2===+d[11]};
+const emailV=e=>/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}(\.[a-z]{2})?$/i.test(e.trim());
+const TYPO={"hotmal.com":"hotmail.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","hotmail.co":"hotmail.com","hotmai.com":"hotmail.com","gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com","gamil.com":"gmail.com","gmail.com.br":"gmail.com","yaho.com":"yahoo.com","yahoo.con":"yahoo.com","outlok.com":"outlook.com","outlook.con":"outlook.com","hotmail.com.b":"hotmail.com.br","uol.com":"uol.com.br","bol.com":"bol.com.br"};
+const MASK={cpf:v=>{const d=dig(v).slice(0,11);return d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/,".$1-$2")},
+tel:v=>{const d=dig(v).slice(0,11);if(d.length<=2)return d.length?"("+d:"";if(d.length<=6)return "("+d.slice(0,2)+") "+d.slice(2);if(d.length<=10)return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7)},
+titulo:v=>dig(v).slice(0,12).replace(/(\d{4})(?=\d)/g,"$1 "),
+cnpj:v=>{const d=dig(v).slice(0,14);return d.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2")},
+zona:v=>dig(v).slice(0,4),secao:v=>dig(v).slice(0,4)};
+const CHK={cpf:v=>!v||cpfV(v)||"CPF inválido: confira os 11 números.",
+tel:v=>!v||[10,11].includes(dig(v).length)||"Telefone com DDD: 10 ou 11 números.",
+titulo:v=>!v||dig(v).length===12||"O título tem 12 números.",
+cnpj:v=>!v||cnpjV(v)||"CNPJ inválido: confira os 14 números.",
+zona:v=>!v||+v>0||"Use só o número da zona.",secao:v=>!v||+v>0||"Use só o número da seção.",
+email:v=>{if(!v)return "Informe o seu e-mail.";if(!emailV(v))return "E-mail incompleto ou com erro de digitação.";const dm=v.split("@")[1].toLowerCase();return TYPO[dm]?"Você quis dizer "+v.split("@")[0]+"@"+TYPO[dm]+"?":true},
+email2:v=>v.trim().toLowerCase()===$("email").value.trim().toLowerCase()||"Os dois e-mails estão diferentes.",
+demail:v=>!v||emailV(v)||"E-mail da entidade com erro.",treemail:v=>!v||emailV(v)||"E-mail do TRE com erro."};
+const fErr=id=>{const el=$(id);let m=el.parentNode.querySelector(".ferr");if(!m){m=document.createElement("small");m.className="ferr";el.insertAdjacentElement("afterend",m)}return m};
+const check=(id,show)=>{const el=$(id),r=CHK[id](el.value.trim());const ok=r===true;el.classList.toggle("bad",!ok&&show);const m=fErr(id);m.textContent=ok||!show?"":r;return ok};
+Object.keys(MASK).forEach(id=>$(id).addEventListener("input",()=>{const e=$(id),a=e.value,b=MASK[id](a);if(a!==b)e.value=b}));
+Object.keys(CHK).forEach(id=>{$(id).addEventListener("blur",()=>check(id,!!$(id).value.trim()||id==="email2"&&!!$("email").value));$(id).addEventListener("input",()=>{if($(id).classList.contains("bad"))check(id,true)})});
+$("titulo").addEventListener("blur",()=>{const v=$("titulo").value;if(dig(v).length===12&&!tituloV(v)){const m=fErr("titulo");m.textContent="Confira o número no e-Título: os dígitos finais não batem.";}});
+const camposOk=()=>{const ids=Object.keys(CHK).filter(id=>!$(id).closest("[hidden]"));const bad=ids.filter(id=>!check(id,true));if(bad.length){$(bad[0]).focus();}return bad};
 const hex=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0").repeat(8)}};
 const p2=n=>String(n).padStart(2,"0");
 let cur=null,acSeq=0;
@@ -455,6 +486,7 @@ if(g("outro"))mot.push(g("outro"));
 let to=dest==="ent"?g("demail"):($("tsedest").value||g("treemail"));
 const errs=[];if(!g("nome"))errs.push("nome");if(!/\S+@\S+\.\S+/.test(g("email")))errs.push("seu e-mail");if(!g("uf"))errs.push("UF");if(!g("mun"))errs.push("município");
 if(!/\S+@\S+\.\S+/.test(to))errs.push("e-mail de destino");if(perfil==="entidade"&&!g("ent"))errs.push("nome da entidade");if(!pede.length)errs.push("o que pedir");if(!mot.length)errs.push("ao menos um motivo");
+const fb=camposOk();if(fb.length&&!errs.length)errs.push("corrija os campos marcados em vermelho");
 $("err").textContent=errs.length?"Falta preencher: "+errs.join(", ")+".":"";if(errs.length)return;
 const d=new Date(),stamp=p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes());
 const loc="UF "+g("uf")+", município de "+g("mun")+(g("zona")?", "+g("zona")+"ª zona":"")+(g("secao")?", seção "+g("secao"):"");
