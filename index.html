@@ -148,7 +148,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <section class="band alt" id="pedido"><div class="wrap">
 <h2>Faça o seu pedido</h2>
 <p>Preencha uma vez e o site monta o pedido, o PDF e o e-mail prontos. <b>Seus dados ficam só no seu navegador</b>: este site não recebe nem guarda nada. Você envia do seu próprio e-mail, com cópia para você.</p>
-<form id="f" class="form" autocomplete="on">
+<form id="f" class="form" autocomplete="off">
 <fieldset><legend>1. Quem está pedindo</legend>
 <div class="row">
 <label class="opt"><input type="radio" name="perfil" value="eleitor" checked> Sou eleitor(a)</label>
@@ -445,9 +445,9 @@ const val=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
 const sync=()=>{const ent=val("perfil")[0]==="entidade",tse=val("dest")[0]==="tse";
 f.querySelector(".ent").hidden=!ent;f.querySelector(".d-ent").hidden=tse;f.querySelector(".d-tse").hidden=!tse;
 f.querySelector(".tre").hidden=$("tsedest").value!=="";f.querySelector(".plano").hidden=!val("pede").includes("ver");};
-const save=()=>{try{const o={};ids.forEach(i=>o[i]=$(i).value);["perfil","dest","pede","mot","s52","obj","anx"].forEach(n=>o[n]=val(n));o.fx=fatosVal();localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
-try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});["perfil","dest","pede","mot","s52","obj","anx"].forEach(n=>{if(o[n])f.querySelectorAll('[name='+n+']').forEach(x=>x.checked=o[n].includes(x.value))})}}catch(e){}
-{let fx=[];try{fx=(JSON.parse(localStorage.getItem(KEY)||"{}").fx)||[]}catch(e){}(fx.length?fx:[null,null]).forEach(r=>addFato(r))}
+const save=()=>{};// o formulário não fica guardado: ao atualizar a página ele volta vazio
+try{localStorage.removeItem(KEY)}catch(e){}f.reset();
+[null,null].forEach(r=>addFato(r));
 sync();motSync();entInfo(false);f.addEventListener("change",()=>{sync();motSync();save()});f.addEventListener("input",save);
 
 /* ---- máscaras e validação dos campos ---- */
