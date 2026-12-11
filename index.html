@@ -149,6 +149,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <h2>Faça o seu pedido</h2>
 <p>Preencha uma vez e o site monta o pedido, o PDF e o e-mail prontos. <b>Seus dados ficam só no seu navegador</b>: este site não recebe nem guarda nada. Você envia do seu próprio e-mail, com cópia para você.</p>
 <form id="f" class="form" autocomplete="off">
+<p style="margin:0 0 14px;padding:10px 12px;background:#e8f5ec;border-left:4px solid #00843d;border-radius:4px">💡 <b>Não precisa preencher tudo para gerar o pedido.</b> Basta preencher os campos com <b>*</b> (nome, e-mail, UF e município) e marcar ao menos um motivo. O resto é opcional: o que ficar em branco sai com um texto padrão no PDF.</p>
 <fieldset><legend>1. Quem está pedindo</legend>
 <div class="row">
 <label class="opt"><input type="radio" name="perfil" value="eleitor" checked> Sou eleitor(a)</label>
@@ -223,8 +224,8 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 </fieldset>
 <fieldset><legend>4. Para quem enviar</legend>
 <div class="row">
-<label class="opt"><input type="radio" name="dest" value="ent" checked> Cobrar uma entidade legitimada</label>
-<label class="opt"><input type="radio" name="dest" value="tse"> Enviar direto à Justiça Eleitoral</label>
+<label class="opt"><input type="radio" name="dest" value="tse" checked> Enviar direto à Justiça Eleitoral <b style="color:#00843d">(recomendado)</b></label>
+<label class="opt"><input type="radio" name="dest" value="ent"> Cobrar uma entidade legitimada</label>
 </div>
 <div class="grid d-ent">
 <label style="grid-column:1/-1">Entidade legitimada (art. 6º)<select id="tipo"></select></label>
