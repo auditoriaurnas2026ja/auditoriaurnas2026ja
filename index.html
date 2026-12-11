@@ -136,7 +136,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <p class="lead">Guia prático para pedir arquivos e auditoria das Eleições 2026, seguindo as regras do Tribunal Superior Eleitoral, com modelos prontos para baixar.</p>
 <a class="btn cta" href="#pedido">Fazer meu pedido agora</a>
 </div>
-<div class="side"><div class="stamp" role="status"><span>Prazo para pedir arquivos termina em</span><b id="cd">—</b><span>12 de janeiro de 2027<br>100 dias do 1º turno (Res. 23.673, art. 48)</span></div>
+<div class="side"><div class="stamp" role="status"><span>Prazo para pedir a auditoria termina em</span><b id="cd">—</b><span>7 de janeiro de 2027<br>verificação dos sistemas: 5 dias antes da data-limite dos lacres (Res. 23.673, art. 51, § 1º)</span><span style="margin-top:10px;padding-top:8px;border-top:2px solid #0b2a6f">Pedido de arquivos: até 12/1/2027, faltam <b id="cd2" style="display:inline;font-size:inherit">—</b> (art. 48)</span></div>
 <div class="count" id="cnt" hidden><p><b id="cntn"></b> acessos ao site · meta: 1.500</p><div class="bar"><i id="cntbar"></i></div></div></div>
 </div>
 <div class="tl" id="tl" aria-label="Linha do tempo do ciclo eleitoral 2026"></div>
@@ -283,7 +283,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <li><b>Reúna fatos e indícios.</b> O pedido precisa relatar fatos concretos, com indícios e circunstâncias. Sem isso, é indeferido de plano (art. 51).</li>
 <li><b>Defina o objeto.</b> Sistemas dos computadores da Justiça Eleitoral, das urnas (com logs e reimpressão do BU) ou dos servidores do TSE (art. 52).</li>
 <li><b>Escreva o plano de trabalho.</b> Diga o que será verificado, como será aferido e quais são os objetivos (art. 51, §§ 2º e 3º).</li>
-<li><b>Dirija ao tribunal competente</b> e protocole até 5 dias antes da data-limite do calendário para manutenção dos lacres (art. 51, § 1º). Pela data dos lacres divulgada, isso dá cerca de 7/1/2027; confirme no calendário oficial.</li>
+<li><b>Dirija ao tribunal competente</b> e protocole até 5 dias antes da data-limite do calendário para manutenção dos lacres (art. 51, § 1º). Com a data-limite dos lacres em 12/1/2027, o último dia é <b>7/1/2027</b>.</li>
 </ol></div>
 </div>
 </div></section>
@@ -331,13 +331,13 @@ const ev=[
 {d:D(2026,10,4),l:"4/10/2026",t:"1º turno, com teste de integridade",s:"Res. 23.760/2026",tl:1,tll:"4 e 25/10",tlt:"1º e 2º turnos"},
 {d:D(2026,10,25),l:"25/10/2026",t:"2º turno, com teste de integridade",s:"Res. 23.760/2026",tl:0},
 {d:D(2026,11,24),l:"24/11/2026",t:"Limite para publicar os relatórios individuais da auditoria de funcionamento",s:"Res. 23.673, art. 66, § 2º",tl:0},
-{d:D(2027,1,7),l:"cerca de 7/1/2027",t:"Limite estimado para pedir verificação dos sistemas",s:"Res. 23.673, art. 51, § 1º",tl:0},
+{d:D(2027,1,7),l:"7/1/2027",t:"Último dia para pedir a verificação dos sistemas (auditoria)",s:"Res. 23.673, art. 51, § 1º",tl:0},
 {d:D(2027,1,12),l:"12/1/2027",t:"Fim dos 100 dias: último dia para pedir arquivos; fim da manutenção dos lacres",s:"Res. 23.673, art. 48; Res. 23.751/2026, art. 272",tl:1},
 {d:D(2027,1,23),l:"23/1/2027",t:"Limite para o relatório consolidado do TSE",s:"Res. 23.673, art. 66, § 3º",tl:0}];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const days=(a,b)=>Math.round((b-a)/864e5);
-const end=D(2027,1,12);const left=days(today,end);
-document.getElementById("cd").textContent=left>1?left+" dias":left===1?"1 dia":left===0?"hoje":"encerrado";
+const end=D(2027,1,12);const fmt=n=>n>1?n+" dias":n===1?"1 dia":n===0?"hoje":"encerrado";
+document.getElementById("cd").textContent=fmt(days(today,D(2027,1,7)));document.getElementById("cd2").textContent=fmt(days(today,end));
 const A=D(2025,9,1),B=D(2027,2,15),pos=d=>Math.max(0,Math.min(100,days(A,d)/days(A,B)*100));
 let h='<div class="axis"></div><div class="open" style="left:'+pos(D(2026,10,25))+'%;width:'+(pos(end)-pos(D(2026,10,25)))+'%"></div>';
 const marks=ev.filter(e=>e.tl).map(e=>({p:pos(e.d),l:e.tll||e.l,t:e.tlt||e.t.split(/[,:;]/)[0].replace(/ \(.*\)/,"")}));
@@ -468,7 +468,7 @@ if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os
 const plano=pede.includes("ver")?["PLANO DE TRABALHO (art. 51, §§ 2º e 3º)","Verificações: conferência da integridade e da assinatura digital dos sistemas da(s) urna(s) de "+loc+"; leitura dos arquivos de log; reimpressão do boletim de urna e comparação com o resultado publicado.","Forma de aferição: comparação dos resumos digitais (hashes) com os publicados na Cerimônia de Assinatura Digital e Lacração; confronto entre BU, RDV e totalização.","Objetivo: confirmar a correspondência entre os votos registrados e o resultado divulgado para as seções indicadas.","Equipe técnica: a ser indicada pela entidade fiscalizadora requerente."]:[];
 let A,body;
 if(dest==="ent"){A="Pedido de atuação como entidade fiscalizadora - Eleições 2026";
-body=["A(o) "+(g("dnome")||g("tipo"))+",","",quem+", residente em "+g("mun")+"/"+g("uf")+", solicita que esta entidade, legitimada pelo art. 6º da Resolução TSE nº 23.673/2021, apresente à Justiça Eleitoral os pedidos abaixo, dentro dos prazos da norma: arquivos até 12/1/2027 (100 dias do 1º turno, art. 48) e verificação dos sistemas até 5 dias antes da data-limite de manutenção dos lacres (art. 51, § 1º).","","PEDIDOS:",...itens.map((x,i)=>(i+1)+". "+x)];}
+body=["A(o) "+(g("dnome")||g("tipo"))+",","",quem+", residente em "+g("mun")+"/"+g("uf")+", solicita que esta entidade, legitimada pelo art. 6º da Resolução TSE nº 23.673/2021, apresente à Justiça Eleitoral os pedidos abaixo, dentro dos prazos da norma: arquivos até 12/1/2027 (100 dias do 1º turno, art. 48) e verificação dos sistemas até 7/1/2027 (5 dias antes da data-limite de manutenção dos lacres, art. 51, § 1º).","","PEDIDOS:",...itens.map((x,i)=>(i+1)+". "+x)];}
 else{A="Requerimento - fiscalização e auditoria das Eleições 2026";
 body=["Ao "+(to==="protocolo@tse.jus.br"?"Tribunal Superior Eleitoral - Protocolo Administrativo":"Tribunal Regional Eleitoral - "+g("uf")),"",quem+", com base na Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011 (Lei de Acesso à Informação), requer:",...itens.map((x,i)=>(i+1)+". "+x),perfil==="eleitor"?"(Pedido apresentado por eleitor: recebe-se como manifestação e pedido de informação, nos termos da Lei 12.527/2011.)":""];}
 body.push("","MOTIVOS:",...mot.filter(m=>!tec.includes(m)).map(m=>"- "+m));
