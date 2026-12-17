@@ -127,7 +127,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <body>
 <nav aria-label="Seções"><div class="wrap">
 <a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
-<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
+<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="wrap">
@@ -305,12 +305,19 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <p class="src">Datas futuras marcadas com “cerca de” são cálculo a partir da norma; confira sempre a Resolução nº 23.760/2026 (calendário). Situação calculada pela data do seu aparelho.</p>
 </div></section>
 
-<section class="band" id="normas"><div class="wrap">
+<section class="band" id="contatos"><div class="wrap">
+<h2>Contatos de auditoria do TSE</h2>
+<p>Depois de enviar o pedido, você pode ligar ou escrever para estas unidades para confirmar o recebimento. Tenha em mãos o <b>comprovante do site</b> (código AUJ26-...) e o PDF com o plano de auditoria. O número oficial de protocolo é dado pelo TSE quando recebe o pedido.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Unidade</th><th>E-mail</th><th>Telefone</th></tr></thead><tbody><tr><td>Secretaria de Auditoria (SAU)</td><td><a href="mailto:auditoria@tse.jus.br">auditoria@tse.jus.br</a></td><td><a href="tel:+556130307307">(61) 3030-7307</a></td></tr><tr><td>Coordenadoria de Auditoria (COAUD)</td><td><a href="mailto:coaud@tse.jus.br">coaud@tse.jus.br</a></td><td><a href="tel:+556130307305">(61) 3030-7305</a></td></tr><tr><td>Seção de Auditoria de Tecnologia da Informação (SEAUT)</td><td><a href="mailto:seaut@tse.jus.br">seaut@tse.jus.br</a></td><td><a href="tel:+556130307293">(61) 3030-7293</a></td></tr><tr><td>Gabinete do Ministro Vice-Presidente (Min. André Mendonça): memoriais e assuntos jurídicos</td><td><a href="mailto:audiencia.gab.alm@tse.jus.br">audiencia.gab.alm@tse.jus.br</a></td><td><a href="tel:+556130307993">(61) 3030-7993 / 7992</a></td></tr><tr><td>Gabinete do Ministro Vice-Presidente: convites e assuntos administrativos</td><td><a href="mailto:gab.alm@tse.jus.br">gab.alm@tse.jus.br</a></td><td><a href="tel:+556130307993">(61) 3030-7993 / 7992</a></td></tr></tbody></table></div>
+<p class="src">Fonte: <a href="https://www.tse.jus.br/institucional/contatos-organograma">Contatos e organograma do TSE</a>, conferida em 17/12/2026. No envio automático e no e-mail pronto para o TSE, as quatro primeiras unidades recebem cópia do pedido.</p>
+</div></section>
+
+<section class="band alt" id="normas"><div class="wrap">
 <h2>Normas e fontes oficiais</h2>
 <div class="two" id="links"></div>
 </div></section>
 
-<section class="band alt" id="duvidas"><div class="wrap">
+<section class="band" id="duvidas"><div class="wrap">
 <h2>Dúvidas frequentes</h2>
 <details><summary>Este site é do TSE?</summary><p>Não. O Auditoria Urnas 2026 Já é um site independente e apartidário, não fala em nome da Justiça Eleitoral nem de nenhum partido. Todo o conteúdo remete ao texto oficial das resoluções.</p></details>
 <details><summary>Qual a diferença entre teste de integridade e verificação após a eleição?</summary><p>O teste de integridade é a auditoria de funcionamento feita no dia da votação, com urnas sorteadas, em sessão pública filmada (arts. 53 a 66). A verificação após a eleição é um pedido de uma entidade fiscalizadora, baseado em fatos e indícios, para examinar sistemas depois do pleito (arts. 51 e 52).</p></details>
@@ -520,11 +527,11 @@ const code="AUJ26-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+h.sli
 const foot="\n\n---\nComprovante do site Auditoria Urnas 2026 Já: "+code+"\nGerado em "+stamp+". Impressão digital SHA-256 do pedido: "+h+"\nEste código comprova apenas que o pedido foi gerado no site, que é independente e não tem vínculo com o TSE. Não é protocolo oficial.";
 cur={code,h,stamp,to,cc:g("email"),subject:A+" ["+code+"]",motI,text:text+foot,textPdf:textPdf+foot,inv,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
 $("code").textContent=code;$("rmeta").textContent="Gerado em "+stamp+" · SHA-256 "+h.slice(0,16)+"…";
-$("to").textContent=to;$("txt").textContent=cur.subject+"\n\n"+cur.text;
-$("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.cc)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
+$("to").textContent=to+(to==="protocolo@tse.jus.br"?", com cópia para as unidades de auditoria e o gabinete do vice-presidente do TSE (veja Contatos TSE)":"");$("txt").textContent=cur.subject+"\n\n"+cur.text;
+cur.ccAll=to==="protocolo@tse.jus.br"?[cur.cc,...CC_TSE].join(","):cur.cc;$("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.ccAll)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
 acSeq++;$("auto").disabled=false;$("autost").textContent="";$("out").hidden=false;$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
 $("novo").addEventListener("click",()=>{acSeq++;cur=null;try{localStorage.removeItem(KEY)}catch(e){}location.href=location.pathname+"?n="+Date.now()+"#pedido"});
-$("copy").addEventListener("click",async()=>{if(!cur)return;try{await navigator.clipboard.writeText("Para: "+cur.to+"\nCc: "+cur.cc+"\nAssunto: "+cur.subject+"\n\n"+cur.text);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="Selecione o texto abaixo"}});
+$("copy").addEventListener("click",async()=>{if(!cur)return;try{await navigator.clipboard.writeText("Para: "+cur.to+"\nCc: "+(cur.ccAll||cur.cc)+"\nAssunto: "+cur.subject+"\n\n"+cur.text);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="Selecione o texto abaixo"}});
 const makePdf=(mode)=>{
 const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=18,TW=W-2*M,BL="não informado";let y=0;
 const band=()=>{doc.setFillColor(0,132,61);doc.rect(0,0,W,9,"F");doc.setFillColor(255,212,0);doc.rect(0,9,W,2,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text("AUDITORIA URNAS 2026 JÁ - site independente, sem vínculo com o TSE | "+cur.code,M,6);doc.setTextColor(20)};const head=()=>{y=20};
@@ -688,6 +695,7 @@ $("pdf").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("pdf")
 try{makePdf().save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
 $("plano").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("plano").textContent="PDF indisponível";return}
 try{makePdf("plano").save(cur.code+"-plano-auditoria.pdf")}catch(e){console.error(e);$("plano").textContent="Erro ao gerar"}});
+const CC_TSE=["auditoria@tse.jus.br","coaud@tse.jus.br","seaut@tse.jus.br","audiencia.gab.alm@tse.jus.br"];
 const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido",TS_KEY="0x4AAAAAAGq0V1tGrhhHy30V";
 const CNT_API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido";
 if(CNT_API){let k="auj26-visita",hoje=new Date().toDateString(),ja=false;try{ja=localStorage.getItem(k)===hoje}catch(e){}

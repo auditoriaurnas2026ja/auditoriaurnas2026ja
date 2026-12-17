@@ -16,6 +16,9 @@ const MAX_PDF = 3_000_000; // base64
 // Destinos aceitos para envio automático: Justiça Eleitoral, MP, Defensoria, OAB e entidades .org.br.
 // E-mails oficiais da lista de entidades do site (verificados em 11/12/2026).
 const DEST_LISTA = new Set(["comitecentral@pcdob.org.br", "contato@psd.org.br", "contato@uniaobrasil.org.br", "contatounidadepopular@gmail.com", "democrata@democrata.org.br", "diretorionacional@mdb.org.br", "falecom@missao.org.br", "juridico22pl@gmail.com", "juridico@podemos.org.br", "juridico@psdb.org.br", "legal.diretorios@novo.org.br", "nacional.pv@gmail.com", "nacional@avante70.org.br", "pcb@pcb.org.br", "pge-atendimento@mpf.mp.br", "pmn33@pmn.org.br", "portavozes@redesustentabilidade.org.br", "pp@pp.org.br", "prdnacional25.contato@gmail.com", "presidencia@cidadania23.org.br", "presidencia@psol50.org.br", "presidencia@pt.org.br", "protocolocfoab@oab.org.br", "psb@psbnacional.org.br", "pstunacional@gmail.com", "ptcnacionaldf@gmail.com", "sbc@sbc.org.br", "secretarianacional@pdt.org.br", "secretarianacional@republicanos10.org.br", "sorg@sorg.pco.org.br"]);
+// Cópia para as unidades de auditoria e o gabinete do vice-presidente quando o destino é o Protocolo do TSE
+// (fonte: tse.jus.br/institucional/contatos-organograma, conferida em 17/12/2026).
+const CC_TSE = ["auditoria@tse.jus.br", "coaud@tse.jus.br", "seaut@tse.jus.br", "audiencia.gab.alm@tse.jus.br"];
 const DEST_OK = [/@tse\.jus\.br$/i, /@tre-[a-z]{2}\.jus\.br$/i, /\.jus\.br$/i, /\.mp\.br$/i, /@mpf\.mp\.br$/i, /defensoria/i, /\.def\.br$/i, /oab/i, /\.org\.br$/i];
 
 const cors = (origin: string | null) => ({
@@ -144,7 +147,7 @@ async function processar(b: any) {
   if (!p) return [200, { ok: true, fila: 0 }];
   try {
     await resend({
-      from: FROM, to: [p.dest], cc: [p.email], reply_to: p.email, subject: p.subject,
+      from: FROM, to: [p.dest], cc: p.dest === "protocolo@tse.jus.br" ? [p.email, ...CC_TSE] : [p.email], reply_to: p.email, subject: p.subject,
       text: p.body + `\n\n---\nEnviado por ${p.nome} (${p.email}) por meio do site independente Auditoria Urnas 2026 Já, após confirmação do próprio e-mail. Responda diretamente a ${p.email}.`,
       attachments: [{ filename: `${p.code}.pdf`, content: p.pdf_b64 }],
     });
