@@ -123,6 +123,11 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 .receipt{background:var(--y);color:#0b2a6f;border-radius:10px;padding:16px 20px;margin-bottom:20px;box-shadow:0 0 0 3px var(--y),0 0 0 6px #0b2a6f;display:inline-block}
 .receipt span,.receipt small{display:block;font-weight:600;font-size:14px}
 .receipt b{display:block;font:800 clamp(22px,4vw,34px)/1.1 Archivo;overflow-wrap:anywhere}
+.imprima{background:#0b2a6f;color:#fff;border:5px solid #ffd400;border-radius:12px;padding:20px 22px;margin-bottom:24px;font-size:17px}
+.imprima h3{color:#ffd400;font:800 clamp(22px,4.5vw,32px)/1.15 Archivo,sans-serif;margin:0 0 12px}
+.imprima ol{margin:0;padding-left:24px}.imprima li{margin:0 0 12px}.imprima p{margin:0}
+.imprima a:not(.btn){color:#ffd400;font-weight:700}.imprima .note{color:#fff}
+.imprima .btn{background:#ffd400;color:#0b2a6f;display:flex;width:fit-content;align-items:center}
 #txt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
 .cta{display:inline-flex;margin-top:18px;background:var(--y);color:#0b2a6f}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -154,7 +159,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <h2>Faça o seu pedido</h2>
 <p>Preencha uma vez e o site monta o pedido, o PDF e o e-mail prontos. Você escolhe como enviar: <b>do seu próprio e-mail</b> (seus dados ficam só no seu navegador) ou <b>pelo envio automático do site</b>, que só dispara depois que você confirma pelo e-mail. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
 <form id="f" class="form" autocomplete="off">
-<p style="margin:0 0 14px;padding:10px 12px;background:#e8f5ec;border-left:4px solid #00843d;border-radius:4px">💡 <b>Não precisa preencher tudo para gerar o pedido.</b> Basta preencher os campos com <b>*</b> (nome, e-mail, UF e município) e deixar <b>"Marcar todos"</b> marcado no item 2. O resto é opcional: o que ficar em branco sai com um texto padrão no PDF.</p>
+<p style="margin:0 0 14px;padding:10px 12px;background:#e8f5ec;border-left:4px solid #00843d;border-radius:4px">💡 <b>Só o nome e o e-mail são obrigatórios.</b> Todos os outros dados são opcionais: CPF, telefone, título de eleitor, UF, município, zona e seção. Deixe <b>"Marcar todos"</b> marcado no item 2 e gere o pedido. Se você não informar o local, o pedido vale para todo o país.</p>
 <fieldset><legend>1. Quem está pedindo</legend>
 <div class="row">
 <label class="opt"><input type="radio" name="perfil" value="eleitor" checked> Sou eleitor(a)</label>
@@ -167,10 +172,10 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <label>CPF<input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00 (opcional)"></label>
 <label>Telefone<input id="tel" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000 (opcional)"></label>
 <label>Título de eleitor<input id="titulo" inputmode="numeric" maxlength="14" placeholder="0000 0000 0000 (opcional)"></label>
-<label>UF*<select id="uf" required></select></label>
-<label>Município*<input id="mun" required></label>
-<label>Zona<input id="zona" inputmode="numeric" maxlength="4" placeholder="ex.: 39"></label>
-<label>Seção<input id="secao" inputmode="numeric" maxlength="4" placeholder="ex.: 123"></label>
+<label>UF<select id="uf"></select></label>
+<label>Município<input id="mun" placeholder="opcional"></label>
+<label>Zona<input id="zona" inputmode="numeric" maxlength="4" placeholder="ex.: 39 (opcional)"></label>
+<label>Seção<input id="secao" inputmode="numeric" maxlength="4" placeholder="ex.: 123 (opcional)"></label>
 </div>
 <div class="grid ent" hidden>
 <label>Nome da entidade*<input id="ent"></label>
@@ -249,6 +254,15 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 </form>
 <div id="out" class="out" hidden>
 <div class="receipt"><span>Comprovante do site · não é protocolo do TSE</span><b id="code"></b><small id="rmeta"></small></div>
+<div class="imprima" id="imprima" hidden>
+<h3>🖨️ Imprima tudo e protocole no TRE ou no cartório eleitoral da sua cidade!</h3>
+<ol>
+<li><b>Imprima 2 vias e assine.</b> O PDF traz todos os seus dados, o pedido e o plano de auditoria, com uma folha de rosto para o protocolo. <button class="btn" type="button" id="pdfimp">Baixar PDF para imprimir</button><p class="note" id="pdfimpst" role="status"></p></li>
+<li><b>Leve ao lugar certo.</b> Mora na capital? Vá ao <b>TRE</b>. Mora em outra cidade? Vá ao <b>cartório eleitoral</b>, porque o TRE só tem sede na capital. <a href="https://www.tse.jus.br/servicos-eleitorais/local-de-votacao-zonas-eleitorais" target="_blank" rel="noopener">Encontrar meu cartório</a><span id="imptre"></span></li>
+<li><b>Peça o carimbo e o número do protocolo na sua via.</b> Esse número, sim, é o oficial.</li>
+</ol>
+<p><b>⏰ Prazos:</b> até <b>7/1/2027</b> para a verificação dos sistemas e até <b>12/1/2027</b> para os arquivos. <span id="imprec">A Justiça Eleitoral está em recesso até 6/1, com plantão em horário reduzido. </span><b>Ligue antes de ir</b> para confirmar o horário e se o local recebe o documento em papel.</p>
+</div>
 <ol class="steps">
 <li><b>Baixe o PDF</b> com o pedido, o comprovante e o plano de auditoria. <button class="btn" type="button" id="pdf">Baixar PDF</button><p class="note" id="pdfst" role="status"></p></li>
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
@@ -420,7 +434,7 @@ document.getElementById("links").innerHTML=[L.slice(0,half),L.slice(half)].map(c
 {
 const $=id=>document.getElementById(id);
 const UF="AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO ZZ".split(" ");
-$("uf").innerHTML='<option value="">Escolha</option>'+UF.map(u=>'<option>'+u+'</option>').join("");
+$("uf").innerHTML='<option value="">Escolha (opcional)</option>'+UF.map(u=>'<option>'+u+'</option>').join("");
 const MOT=[
 "Quero conferir o boletim de urna da minha seção com o resultado publicado",
 "Quero acesso aos logs e ao Registro Digital do Voto (RDV) da minha seção ou zona",
@@ -543,16 +557,20 @@ const camposOk=()=>{const ids=Object.keys(CHK).filter(id=>!$(id).closest("[hidde
 const hex=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0").repeat(8)}};
 const p2=n=>String(n).padStart(2,"0");
 let cur=null,acSeq=0;
+// UF e município são opcionais: junta só o que foi informado
+const lugar=(mun,uf)=>[mun,uf].filter(Boolean).join("/");
+const domic=(mun,uf,zona,secao)=>[lugar(mun,uf),zona?zona+"ª zona":"",secao?"seção "+secao:""].filter(Boolean).join(", ");
 f.addEventListener("submit",async ev=>{ev.preventDefault();
 const g=i=>$(i).value.trim(),perfil=val("perfil")[0],dest=val("dest")[0],pede=val("pede"),motI=$("motall").checked?MOT.map((m,i)=>i):[],mot=motI.map(i=>MOT[i]),inv=motI.includes(MOT_INV),inm=motI.includes(MOT_INM),tec=motI.filter(i=>i>=MOT_TEC).map(i=>MOT[i]);
 if(g("outro"))mot.push(g("outro"));
 let to=dest==="ent"?g("demail"):($("tsedest").value||g("treemail"));
-const errs=[];if(!g("nome"))errs.push("nome");if(!/\S+@\S+\.\S+/.test(g("email")))errs.push("seu e-mail");if(!g("uf"))errs.push("UF");if(!g("mun"))errs.push("município");
+const errs=[];if(!g("nome"))errs.push("nome");if(!/\S+@\S+\.\S+/.test(g("email")))errs.push("seu e-mail");
 if(!/\S+@\S+\.\S+/.test(to))errs.push("e-mail de destino");if(perfil==="entidade"&&!g("ent"))errs.push("nome da entidade");if(!pede.length)errs.push("o que pedir");if(!mot.length)errs.push('marcar "Marcar todos" no item 2');
 const fb=camposOk();if(fb.length&&!errs.length)errs.push("corrija os campos marcados em vermelho");
 $("err").textContent=errs.length?"Falta preencher: "+errs.join(", ")+".":"";if(errs.length)return;
 const d=new Date(),stamp=p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes());
-const loc="UF "+g("uf")+", município de "+g("mun")+(g("zona")?", "+g("zona")+"ª zona":"")+(g("secao")?", seção "+g("secao"):"");
+const ufTre=((to.match(/@tre-([a-z]{2})\.jus\.br$/i)||[])[1]||"").toUpperCase(),uf=g("uf")||ufTre,lug=lugar(g("mun"),g("uf"));
+const loc=[uf?"UF "+uf:"",g("mun")?"município de "+g("mun"):"",g("zona")?g("zona")+"ª zona":"",g("secao")?"seção "+g("secao"):""].filter(Boolean).join(", ")||"todo o território nacional";
 const quem=perfil==="entidade"?g("ent")+(g("cnpj")?", CNPJ "+g("cnpj"):"")+", entidade fiscalizadora (art. 6º"+(g("inc")?", inciso "+g("inc"):"")+", da Res. TSE 23.673/2021), representada por "+g("nome"):g("nome")+(g("cpf")?", CPF "+g("cpf"):"")+(g("titulo")?", título de eleitor "+g("titulo"):"")+", eleitor(a)";
 const itens=[];
 if(pede.includes("arq"))itens.push("Fornecimento dos arquivos referentes a "+loc+", nos termos dos arts. 45 a 50 da Res. TSE 23.673/2021: arquivos de log das urnas, Registro Digital do Voto (RDV) por seção, imagens dos boletins de urna, relatório de urnas substituídas e dados de votação por seção, do 1º e do 2º turno de 2026.");
@@ -561,29 +579,31 @@ if(inv)itens.push("Fornecimento do inventário completo dos equipamentos, softwa
 if(inm)itens.push("Fornecimento dos certificados de acreditação, relatórios de ensaio e de testes emitidos pelo INMETRO ou por laboratório acreditado para os equipamentos utilizados, com indicação das normas ISO/ABNT aplicadas; caso não existam, a informação expressa de sua inexistência e de qual procedimento de certificação foi adotado.");
 if(tec.length)itens.push("Esclarecimento e providências técnicas sobre os pontos listados em PONTOS A INVESTIGAR TECNICAMENTE.");
 if(motI.length)itens.push("Apuração e resposta individualizada sobre os levantamentos técnicos relacionados no Plano de Auditoria (mídias de resultado, ajustes de relógio, certificados da AC URNA, logs e testes de integridade e autenticidade), com a preservação das urnas, mídias e registros citados. Documentos disponíveis em "+LEV_URL+".");
-if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os relatórios dos testes de integridade e de autenticidade realizados na UF "+g("uf")+" em 2026, e sobre os pedidos de arquivos já apresentados por entidades fiscalizadoras.");
+if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os relatórios dos testes de integridade e de autenticidade realizados "+(uf?"na UF "+uf:"em todas as UFs")+" em 2026, e sobre os pedidos de arquivos já apresentados por entidades fiscalizadoras.");
 const plano=pede.includes("ver")?["PLANO DE TRABALHO (art. 51, §§ 2º e 3º)","Verificações: conferência da integridade e da assinatura digital dos sistemas da(s) urna(s) de "+loc+"; leitura dos arquivos de log; reimpressão do boletim de urna e comparação com o resultado publicado.","Forma de aferição: comparação dos resumos digitais (hashes) com os publicados na Cerimônia de Assinatura Digital e Lacração; confronto entre BU, RDV e totalização.","Objetivo: confirmar a correspondência entre os votos registrados e o resultado divulgado para as seções indicadas.","Equipe técnica: a ser indicada pela entidade fiscalizadora requerente."]:[];
 let A,body;
 if(dest==="ent"){A="Pedido de atuação como entidade fiscalizadora - Eleições 2026";
-body=["A(o) "+(g("dnome")||g("tipo"))+",","",quem+", residente em "+g("mun")+"/"+g("uf")+", solicita que esta entidade, legitimada pelo art. 6º da Resolução TSE nº 23.673/2021, apresente à Justiça Eleitoral os pedidos abaixo, dentro dos prazos da norma: arquivos até 12/1/2027 (100 dias do 1º turno, art. 48) e verificação dos sistemas até 7/1/2027 (5 dias antes da data-limite de manutenção dos lacres, art. 51, § 1º).","","PEDIDOS:",...itens.map((x,i)=>(i+1)+". "+x)];}
+body=["A(o) "+(g("dnome")||g("tipo"))+",","",quem+(lug?", residente em "+lug:"")+", solicita que esta entidade, legitimada pelo art. 6º da Resolução TSE nº 23.673/2021, apresente à Justiça Eleitoral os pedidos abaixo, dentro dos prazos da norma: arquivos até 12/1/2027 (100 dias do 1º turno, art. 48) e verificação dos sistemas até 7/1/2027 (5 dias antes da data-limite de manutenção dos lacres, art. 51, § 1º).","","PEDIDOS:",...itens.map((x,i)=>(i+1)+". "+x)];}
 else{A="Requerimento - fiscalização e auditoria das Eleições 2026";
-body=["Ao "+(to==="protocolo@tse.jus.br"?"Tribunal Superior Eleitoral - Protocolo Administrativo":"Tribunal Regional Eleitoral - "+g("uf")),"",quem+", com base na Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011 (Lei de Acesso à Informação), requer:",...itens.map((x,i)=>(i+1)+". "+x),perfil==="eleitor"?"(Pedido apresentado por eleitor: recebe-se como manifestação e pedido de informação, nos termos da Lei 12.527/2011.)":""];}
+body=["Ao "+(to==="protocolo@tse.jus.br"?"Tribunal Superior Eleitoral - Protocolo Administrativo":"Tribunal Regional Eleitoral"+(uf?" - "+uf:"")),"",quem+", com base na Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011 (Lei de Acesso à Informação), requer:",...itens.map((x,i)=>(i+1)+". "+x),perfil==="eleitor"?"(Pedido apresentado por eleitor: recebe-se como manifestação e pedido de informação, nos termos da Lei 12.527/2011.)":""];}
 body.push("","MOTIVOS:",...mot.filter(m=>!tec.includes(m)).map(m=>"- "+m));
 if(tec.length)body.push("","PONTOS A INVESTIGAR TECNICAMENTE:",...tec.map(m=>"- "+m));
 const invTxt=inv?["","SOLICITAÇÃO DE INVENTÁRIO","A) Cadeia de custódia - para cada urna, mídia, equipamento e material, informar: "+INV_CAD.join("; ")+".","B) Inventário de softwares - nome, versão, hash e assinatura digital de: "+INV_SW.map(x=>x[0]+" ("+x[1].toLowerCase()+")").join("; ")+".","C) Arquivos e evidências digitais (arts. 45 e 46): "+INV_EV.join("; ")+"."]:[];
 if(g("fatos"))body.push("","FATOS OBSERVADOS:",g("fatos"));
 if(plano.length)body.push("",...plano);
-const tail=["","Contato: "+g("email")+(g("tel")?" | "+g("tel"):""),"Local e data: "+g("mun")+"/"+g("uf")+", "+stamp,"",g("nome")];
+const tail=["","Contato: "+g("email")+(g("tel")?" | "+g("tel"):""),(lug?"Local e data: "+lug+", ":"Data: ")+stamp,"",g("nome")];
 const textPdf=body.concat(inv?["","(Solicitação de inventário detalhada no anexo deste documento.)"]:[],tail).join("\n");body.push(...invTxt);
 body.push(...tail);
 const text=body.join("\n");
 const h=await hex(text+"|"+to+"|"+d.getTime());
 const code="AUJ26-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+h.slice(0,8).toUpperCase();
 const foot="\n\n---\nComprovante do site Auditoria Urnas 2026 Já: "+code+"\nGerado em "+stamp+". Impressão digital SHA-256 do pedido: "+h+"\nEste código comprova apenas que o pedido foi gerado no site, que é independente e não tem vínculo com o TSE. Não é protocolo oficial.";
-cur={code,h,stamp,to,cc:g("email"),subject:A+" ["+code+"]",motI,text:text+foot,textPdf:textPdf+foot,inv,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
+cur={code,h,stamp,to,ufTre,cc:g("email"),subject:A+" ["+code+"]",motI,text:text+foot,textPdf:textPdf+foot,inv,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
 $("code").textContent=code;$("rmeta").textContent="Gerado em "+stamp+" · SHA-256 "+h.slice(0,16)+"…";
 $("to").textContent=to+(to==="protocolo@tse.jus.br"?", com cópia para as unidades de auditoria e o gabinete do vice-presidente do TSE (veja Contatos TSE)":"");$("txt").textContent=cur.subject+"\n\n"+cur.text;
 cur.ccAll=to==="protocolo@tse.jus.br"?[cur.cc,...CC_TSE].join(","):cur.cc;$("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.ccAll)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
+$("imprima").hidden=dest==="ent";$("imprec").hidden=d>=new Date(2027,0,7);$("pdfimpst").textContent="";
+$("imptre").innerHTML=uf&&uf!=="ZZ"?' · <a href="https://www.tre-'+uf.toLowerCase()+'.jus.br/" target="_blank" rel="noopener">Site do TRE-'+uf+'</a>':"";
 acSeq++;$("auto").disabled=false;$("autost").textContent="";$("out").hidden=false;$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
 $("novo").addEventListener("click",()=>{acSeq++;cur=null;try{localStorage.removeItem(KEY)}catch(e){}location.href=location.pathname+"?n="+Date.now()+"#pedido"});
 $("copy").addEventListener("click",async()=>{if(!cur)return;try{await navigator.clipboard.writeText("Para: "+cur.to+"\nCc: "+(cur.ccAll||cur.cc)+"\nAssunto: "+cur.subject+"\n\n"+cur.text);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="Selecione o texto abaixo"}});
@@ -602,13 +622,13 @@ const DF={secoes:"Seções da amostra a ser sorteada publicamente",turnos:"1º t
 const v=k=>(cur.v[k]||"").trim()||DF[k]||"",or=k=>v(k)||BL;
 const buildPlano=()=>{const ent=cur.perfil==="entidade",mi=cur.motI||[],BL="Não informado",q=i=>($(i)?$(i).value.trim():"");
 const O={org:q("pl_org")||"Organismo de inspeção acreditado pelo INMETRO (ABNT NBR ISO/IEC 17020), a ser selecionado pelo requerente após o deferimento",doc:q("pl_doc")||"Será informado ao tribunal antes do início dos trabalhos",lid:q("pl_lid")||"Profissional com certificação de auditor líder (ABNT NBR ISO 19011), indicado pelo organismo selecionado",ctr:q("pl_ctr")||"A ser firmado após o deferimento do plano"},NOMES=q("pl_eq").split("\n").map(x=>x.trim()),NM=i=>NOMES[i]||(i===0&&q("pl_lid"))||"Indicado pelo organismo selecionado";
-const loc=[v("munzon")||((v("mun")||BL)+"/"+(v("uf")||"__")+(v("zona")?", "+v("zona")+"ª zona":"")),v("secoes")||(v("secao")?"seção "+v("secao"):"")].filter(Boolean).join(", ");
+const loc=[v("munzon")||domic(v("mun"),v("uf")||cur.ufTre,v("zona"))||"Todo o território nacional",(cur.v.secoes||"").trim()||(v("secao")?"seção "+v("secao"):"seções da amostra a ser sorteada publicamente")].join(", ");
 doc.setFillColor(11,42,111);doc.rect(M,y,TW,30,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(15);
 doc.text("PLANO DE AUDITORIA TÉCNICA INDEPENDENTE",M+5,y+10);doc.setFontSize(10.5);doc.text("Eleições Gerais de 2026 - execução de 08/01/2027 a 29/01/2027",M+5,y+17);
 doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("Referência: "+cur.code+" | elaborado em "+cur.stamp+" | versão 1.0",M+5,y+24);doc.setTextColor(20);y+=36;
 txt("Este plano complementa o requerimento de verificação dos sistemas eleitorais (arts. 45 a 52 da Res. TSE nº 23.673/2021). Sua execução depende do deferimento pelo tribunal e da preservação dos equipamentos, mídias e lacres até a conclusão dos trabalhos.",{i:1,s:9,c:[85,85,85]});
 h2("1. Identificação do solicitante");
-tab(["Campo","Informação"],[["Solicitante",v("nome")||BL],["Qualidade",ent?"Representante legal de "+(v("ent")||BL)+(v("cargo")?" ("+v("cargo")+")":""):"Eleitor(a)"],ent?["Entidade / CNPJ",(v("ent")||BL)+" / "+(v("cnpj")||BL)]:["CPF",v("cpf")||BL],["Título de eleitor",v("titulo")||"-"],["E-mail / telefone",(v("email")||BL)+(v("tel")?" | "+v("tel"):"")],["Domicílio eleitoral",(v("mun")||BL)+"/"+(v("uf")||"__")+(v("zona")?", "+v("zona")+"ª zona":"")+(v("secao")?", seção "+v("secao"):"")]],[50,124]);
+tab(["Campo","Informação"],[["Solicitante",v("nome")||BL],["Qualidade",ent?"Representante legal de "+(v("ent")||BL)+(v("cargo")?" ("+v("cargo")+")":""):"Eleitor(a)"],ent?["Entidade / CNPJ",(v("ent")||BL)+" / "+(v("cnpj")||BL)]:["CPF",v("cpf")||BL],["Título de eleitor",v("titulo")||"-"],["E-mail / telefone",(v("email")||BL)+(v("tel")?" | "+v("tel"):"")],["Domicílio eleitoral",domic(v("mun"),v("uf"),v("zona"),v("secao"))||BL]],[50,124]);
 h2("2. Organismo executor");
 txt("A auditoria será executada por organismo de auditoria independente acreditado, a ser contratado, por exemplo: organismo de inspeção ou de certificação acreditado pelo INMETRO (ABNT NBR ISO/IEC 17020 ou 17021-1), laboratório de ensaio acreditado (ABNT NBR ISO/IEC 17025) ou missão de observação eleitoral internacional reconhecida."+(q("pl_org")?"":" Até a data deste documento, nenhuma organização foi contratada."));
 tab(["Campo","Informação"],[["Organismo executor",O.org],["CNPJ / registro e nº de acreditação",O.doc],["Auditor líder",O.lid],["Contrato / termo de adesão",O.ctr],["Coordenação pelo requerente",(v("nome")||BL)+(v("email")?" | "+v("email"):"")+(v("tel")?" | "+v("tel"):"")]],[60,114]);
@@ -681,8 +701,19 @@ txt("Dados pessoais serão tratados conforme a LGPD e usados apenas para a audit
 y+=8;need(40);txt("_____________________________________          _____________________________________",{center:1});
 txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder"+(q("pl_lid")?" - "+q("pl_lid"):""),{center:1,s:9});
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já, sem vínculo com o TSE. Revise com assessoria jurídica e com o organismo executor antes de protocolar.",{i:1,s:8,c:[85,85,85]});};
+const buildRosto=()=>{const uf=v("uf")||cur.ufTre,tse=/@tse\.jus\.br$/i.test(cur.to);
+txt("FOLHA DE ROSTO PARA PROTOCOLO",{b:1,s:16,c:[11,42,111]});
+txt("À Justiça Eleitoral"+(uf?" - "+uf:"")+"\nTribunal Regional Eleitoral ou Cartório da Zona Eleitoral",{b:1,s:11.5});y+=3;
+txt((cur.perfil==="entidade"?v("ent")+(v("cnpj")?", CNPJ nº "+v("cnpj"):"")+", representada por ":"")+v("nome")+(v("cpf")?", CPF nº "+v("cpf"):"")+(v("titulo")?", título de eleitor nº "+v("titulo"):"")+", e-mail "+v("email")+(v("tel")?", telefone "+v("tel"):"")+", apresenta o documento anexo, sobre a fiscalização e a auditoria das Eleições 2026, com base no direito de petição (art. 5º, XXXIV, da Constituição), na Lei nº 12.527/2011 e na Resolução TSE nº 23.673/2021, e pede:",{s:11});
+["1. o recebimento e o registro deste documento, com o número de protocolo anotado na via do(a) requerente;","2. a análise dos pedidos que forem de competência desta unidade (art. 47 da Resolução TSE nº 23.673/2021);",tse?"3. o encaminhamento ao Tribunal Superior Eleitoral, a quem o pedido anexo é dirigido, do que for de competência dele;":"3. o encaminhamento à unidade competente do que não for de atribuição desta;","4. a resposta pelo e-mail informado acima."].forEach(t=>txt(t,{s:11}));
+y+=4;txt((lugar(v("mun"),v("uf"))?lugar(v("mun"),v("uf"))+", ":"")+"____/____/______",{s:11});y+=14;
+txt("_____________________________________________",{center:1});txt(v("nome"),{center:1,s:11});y+=8;
+need(62);doc.setDrawColor(11,42,111);doc.setLineWidth(.6);doc.rect(M,y,TW,56);y+=8;
+doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("PARA USO DA JUSTIÇA ELEITORAL (carimbo e assinatura)",M+5,y);doc.setFont("helvetica","normal");
+["Nº do protocolo: ________________________________________","Recebido em: ____/____/______   às ____:____","Unidade: _______________________________________________","Nome de quem recebeu: ___________________________________"].forEach((t,i)=>doc.text(t,M+5,y+11+i*10));
+doc.setLineWidth(.2);y+=54;doc.addPage();head()};
 head();
-if(mode==="plano")buildPlano();else{const comPlano=true;
+if(mode==="plano")buildPlano();else{const comPlano=true;if(mode==="imprimir")buildRosto();
 doc.setFillColor(255,212,0);doc.rect(M,y,TW,22,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(11,42,111);
 doc.text("COMPROVANTE DO SITE - NÃO É PROTOCOLO DO TSE",M+4,y+6);doc.setFontSize(16);doc.text(cur.code,M+4,y+14);doc.setFontSize(8);doc.setFont("helvetica","normal");
 doc.text(doc.splitTextToSize("Gerado em "+cur.stamp+" | destino: "+cur.to+" | cópia: "+cur.cc,TW-8)[0],M+4,y+19);y+=28;
@@ -697,36 +728,36 @@ h2("C. Arquivos e evidências digitais (arts. 45 e 46)");
 tab(["Nº","Arquivo ou evidência","Fornecido?"],INV_EV.map((c,i)=>[String(i+1),c,"( ) sim  ( ) não"]),[14,120,40]);}
 const p=cur.p;
 if(p){doc.addPage();head();const ent=cur.perfil==="entidade";const ENT=v("ent");
-const trib=p.trib==="TRE"?"TRIBUNAL REGIONAL ELEITORAL DE "+(v("ufs")||v("uf")):"TRIBUNAL SUPERIOR ELEITORAL";
+const trib=p.trib==="TRE"?"TRIBUNAL REGIONAL ELEITORAL"+((v("ufs")||v("uf")||cur.ufTre)?" DE "+(v("ufs")||v("uf")||cur.ufTre):""):"TRIBUNAL SUPERIOR ELEITORAL";
 txt("REQUERIMENTO DE VERIFICAÇÃO DOS SISTEMAS ELEITORAIS APÓS A ELEIÇÃO",{b:1,s:14,c:[11,42,111]});
 txt("com Plano de Auditoria Técnica - Eleições Gerais de 2026 - arts. 6º e 45 a 52 da Res. TSE nº 23.673/2021",{b:1,s:10,c:[0,132,61]});
 h1("PARTE I - REQUERIMENTO");
 txt("EXCELENTÍSSIMO(A) SENHOR(A) PRESIDENTE DO "+trib,{b:1});
 if(ent)txt(ENT+", inscrita no CNPJ sob o nº "+or("cnpj")+", com sede em "+or("endereco")+", entidade fiscalizadora nos termos do art. 6º, inciso "+or("inc")+", da Resolução TSE nº 23.673/2021, neste ato representada por "+v("nome")+", "+or("cargo")+(v("cpf")?", CPF nº "+v("cpf"):"")+", com e-mail "+v("email")+(v("tel")?" e telefone "+v("tel"):"")+", vem, respeitosamente, com fundamento nos arts. 45 a 52 da Resolução TSE nº 23.673/2021, apresentar REQUERIMENTO DE VERIFICAÇÃO DOS SISTEMAS ELEITORAIS APÓS A ELEIÇÃO, ACOMPANHADO DE PLANO DE AUDITORIA TÉCNICA, pelos fatos e fundamentos a seguir.");
-else txt(v("nome")+", eleitor(a)"+(v("cpf")?", CPF nº "+v("cpf"):"")+(v("titulo")?", título de eleitor nº "+v("titulo"):"")+", residente em "+v("mun")+"/"+v("uf")+", com e-mail "+v("email")+(v("tel")?" e telefone "+v("tel"):"")+", vem, respeitosamente, com fundamento nos arts. 45 a 52 da Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011, apresentar REQUERIMENTO DE VERIFICAÇÃO DOS SISTEMAS ELEITORAIS APÓS A ELEIÇÃO, ACOMPANHADO DE PLANO DE AUDITORIA TÉCNICA, pelos fatos e fundamentos a seguir.");
+else txt(v("nome")+", eleitor(a)"+(v("cpf")?", CPF nº "+v("cpf"):"")+(v("titulo")?", título de eleitor nº "+v("titulo"):"")+(lugar(v("mun"),v("uf"))?", residente em "+lugar(v("mun"),v("uf")):"")+", com e-mail "+v("email")+(v("tel")?" e telefone "+v("tel"):"")+", vem, respeitosamente, com fundamento nos arts. 45 a 52 da Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011, apresentar REQUERIMENTO DE VERIFICAÇÃO DOS SISTEMAS ELEITORAIS APÓS A ELEIÇÃO, ACOMPANHADO DE PLANO DE AUDITORIA TÉCNICA, pelos fatos e fundamentos a seguir.");
 h2("I. Da legitimidade");
 txt(ent?"A requerente integra o rol de entidades fiscalizadoras do art. 6º da Resolução TSE nº 23.673/2021, estando legitimada a requerer a verificação dos sistemas após a eleição (arts. 51 e 52) e o fornecimento dos arquivos dos arts. 45 e 46.":"O(A) requerente é eleitor(a) e exerce o direito de petição (art. 5º, XXXIV, da Constituição) e de acesso à informação (Lei nº 12.527/2011). Como o art. 6º da Resolução TSE nº 23.673/2021 reserva o pedido formal de verificação às entidades fiscalizadoras, requer, caso o tribunal entenda necessária essa legitimação, que o presente seja recebido como manifestação e pedido de informação e encaminhado ao Ministério Público Eleitoral e às entidades fiscalizadoras, para as providências cabíveis.");
 h2("II. Dos fatos, indícios e circunstâncias (art. 51)");
-tab(["Nº","Data/hora","Local","Fato observado","Prova"],(p.fatos.length?p.fatos:[["Período eleitoral de 2026",(v("mun")||"")+"/"+(v("uf")||""),"Conforme os motivos e pontos técnicos do pedido","Documentos oficiais a serem fornecidos (arts. 45 e 46)"]]).map((r,i)=>[String(i+1),...r.map(x=>x||BL)]),[9,24,38,62,41]);
+tab(["Nº","Data/hora","Local","Fato observado","Prova"],(p.fatos.length?p.fatos:[["Período eleitoral de 2026",lugar(v("mun"),v("uf"))||"Todo o território nacional","Conforme os motivos e pontos técnicos do pedido","Documentos oficiais a serem fornecidos (arts. 45 e 46)"]]).map((r,i)=>[String(i+1),...r.map(x=>x||BL)]),[9,24,38,62,41]);
 txt("Circunstâncias: "+(v("fatos")||BL));
 h2("III. Dos fundamentos");
 ["Art. 6º: legitimidade das entidades fiscalizadoras.","Arts. 45 e 46: arquivos que podem ser solicitados após a preparação das urnas e após a totalização, inclusive logs, RDV, imagens de BU e dados da totalização.","Art. 47: endereçamento à zona, ao TRE ou ao TSE, conforme a abrangência.","Art. 48: prazo de até 100 dias do 1º turno para solicitar os arquivos, com preservação pelo mesmo período.","Arts. 49 e 50: atendimento em até 5 dias úteis, contados da entrega das mídias.","Art. 51: verificação após a eleição mediante fatos e indícios, com plano de trabalho (§§ 2º e 3º), no prazo do § 1º.","Art. 52: verificação dos sistemas nos equipamentos da Justiça Eleitoral, nas urnas (inclusive logs e reimpressão do BU) e nos servidores do TSE."].forEach(t=>txt("- "+t));
 h2("IV. Dos pedidos");
 ["a) o recebimento e a autuação deste requerimento, com o Plano de Auditoria Técnica e os anexos;","b) o deferimento da verificação dos sistemas após a eleição, na forma do art. 52, inciso(s) "+(p.s52.join(", ")||"I, II e III")+", nos termos do Plano anexo;","c) o fornecimento dos arquivos relacionados na Parte III, com base nos arts. 45 e 46, no prazo do art. 49, colocando-se a requerente à disposição para entregar as mídias (art. 50);","d) a preservação dos equipamentos, mídias, lacres e registros abrangidos até a conclusão da verificação, ainda que após a data-limite de manutenção dos lacres;","e) o acesso aos hashes e assinaturas digitais publicados na Cerimônia de Assinatura Digital e Lacração;","f) a designação de data, local e responsáveis técnicos, com intimação prévia da requerente e de sua equipe;","g) a lavratura de ata circunstanciada de todos os procedimentos, com cópia à requerente;","h) a apuração e a resposta individualizada sobre os levantamentos técnicos do item 8 do Plano de Auditoria Técnica Independente anexo, com indicação do fundamento legal de eventual negativa."].forEach(t=>txt(t));
-txt("Nestes termos, pede deferimento.");txt((v("mun")||BL)+"/"+(v("uf")||"__")+", "+cur.stamp.slice(0,10)+".");y+=10;
+txt("Nestes termos, pede deferimento.");txt((lugar(v("mun"),v("uf"))?lugar(v("mun"),v("uf"))+", ":"")+cur.stamp.slice(0,10)+".");y+=10;
 txt("_____________________________________________",{center:1});txt((ent?v("nome")+" - "+or("cargo")+" - "+v("ent"):v("nome")+" - eleitor(a)"),{center:1});
 doc.addPage();head();h1("PARTE II - PLANO DE AUDITORIA TÉCNICA");
 txt("Plano de trabalho exigido pelo art. 51, §§ 2º e 3º. A estrutura em 14 itens é recomendação técnica, não lista integral de exigências do TSE.",{i:1,s:9,c:[85,85,85]});
 h2(ent?"01. Identificação da entidade fiscalizadora":"01. Identificação do(a) requerente");
 if(ent)tab(["Campo","Informação"],[["Entidade",v("ent")],["Inciso do art. 6º",or("inc")],["CNPJ",or("cnpj")],["Representante legal",v("nome")+" ("+or("cargo")+")"],["Contato oficial",v("email")+(v("tel")?" | "+v("tel"):"")]],[55,119]);
-else tab(["Campo","Informação"],[["Requerente",v("nome")+", eleitor(a)"],["CPF",or("cpf")],["Título de eleitor",or("titulo")],["Domicílio eleitoral",v("mun")+"/"+v("uf")+(v("zona")?", "+v("zona")+"ª zona":"")+(v("secao")?", seção "+v("secao"):"")],["Contato",v("email")+(v("tel")?" | "+v("tel"):"")]],[55,119]);
+else tab(["Campo","Informação"],[["Requerente",v("nome")+", eleitor(a)"],["CPF",or("cpf")],["Título de eleitor",or("titulo")],["Domicílio eleitoral",domic(v("mun"),v("uf"),v("zona"),v("secao"))||BL],["Contato",v("email")+(v("tel")?" | "+v("tel"):"")]],[55,119]);
 h2("02. Fundamentação legal");txt("Res. TSE nº 23.673/2021 (compilada), arts. 6º e 45 a 52; Res. TSE nº 23.751/2026, art. 272 (manutenção dos lacres); Res. TSE nº 23.760/2026 (calendário eleitoral).");
 h2("03. Justificativa técnica e evidências preliminares");txt(v("justif")||BL);
 h2("04. Objetivo geral e objetivos específicos");
 txt("Objetivo geral: verificar, nos sistemas, equipamentos e arquivos do escopo, a integridade, a autenticidade e a correspondência entre os votos registrados, os boletins de urna e a totalização.");
 ["OE1: conferir se os hashes dos sistemas instalados correspondem aos publicados na Cerimônia de Assinatura Digital e Lacração;","OE2: verificar a validade das assinaturas digitais dos arquivos de BU, RDV e log;","OE3: confrontar a contagem dos votos do RDV com o BU de cada seção da amostra;","OE4: confrontar os BUs com os dados da totalização;","OE5: analisar os arquivos de log das urnas da amostra quanto à sequência de eventos;","OE6: esclarecer os levantamentos técnicos relacionados no item 8 do Plano de Auditoria Técnica Independente anexo."].forEach(t=>txt("- "+t));
 h2("05. Escopo e abrangência territorial");
-tab(["Item","Definição"],[["Turno(s)",or("turnos")],["Cargos",or("cargos")],["UF(s)",v("ufs")||v("uf")||BL],["Municípios e zonas",v("munzon")||(v("mun")?v("mun")+(v("zona")?", "+v("zona")+"ª zona":""):BL)],["Seções e urnas",v("secoes")||v("secao")||BL],["Sistemas (art. 52)",p.s52.length?"inciso(s) "+p.s52.join(", "):BL]],[55,119]);
+tab(["Item","Definição"],[["Turno(s)",or("turnos")],["Cargos",or("cargos")],["UF(s)",v("ufs")||v("uf")||cur.ufTre||(v("mun")?BL:"Todas")],["Municípios e zonas",v("munzon")||domic(v("mun"),"",v("zona"))||"Todos os da abrangência"],["Seções e urnas",v("secoes")||v("secao")||BL],["Sistemas (art. 52)",p.s52.length?"inciso(s) "+p.s52.join(", "):BL]],[55,119]);
 h2("06. Metodologia de auditoria");
 tab(["Procedimento","Como será aferido"],[["Integridade dos sistemas","Cálculo dos hashes dos arquivos instalados e comparação com os publicados"],["Autenticidade","Validação das assinaturas digitais de BU, RDV e logs com as chaves públicas oficiais"],["Recontagem por RDV","Totalização independente de cada RDV e comparação com o BU da seção"],["BU x totalização","Comparação de cada BU com os dados publicados por seção"],["Análise de logs","Leitura dos eventos de carga, abertura, votação, encerramento e substituição"],["Inspeção física","Conferência de número de série, lacres e registros de guarda das urnas da amostra"]],[55,119]);
 h2("07. Plano de amostragem e justificativa estatística");
@@ -762,6 +793,7 @@ if(INAPP){try{const file=new File([doc.output("blob")],nome,{type:"application/p
 s.innerHTML='<b>O arquivo não apareceu?</b> O navegador do Instagram e do Facebook costuma bloquear o download. Use <b>"Enviar automaticamente"</b>, no passo 3: depois que você confirmar, a cópia chega no seu e-mail <b>com o PDF anexado</b>, já com o plano de auditoria. Ou abra o site no navegador do celular e gere o pedido de novo.'}
 doc.save(nome)};
 $("pdf").addEventListener("click",()=>{if(cur)baixar(undefined,cur.code+".pdf","pdfst")});
+$("pdfimp").addEventListener("click",()=>{if(cur)baixar("imprimir",cur.code+"-para-imprimir.pdf","pdfimpst")});
 $("plano").addEventListener("click",()=>{if(cur)baixar("plano",cur.code+"-plano-auditoria.pdf","planost")});
 const CC_TSE=["auditoria@tse.jus.br","coaud@tse.jus.br","seaut@tse.jus.br","audiencia.gab.alm@tse.jus.br"];
 const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido",TS_KEY="0x4AAAAAAGq0V1tGrhhHy30V";
