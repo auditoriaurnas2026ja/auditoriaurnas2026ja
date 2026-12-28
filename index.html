@@ -129,6 +129,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
 <a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
 </div></nav>
+<div id="inapp" hidden style="background:#fff7cc;border-bottom:3px solid #f2c200;color:#0b2a6f;padding:12px 18px"><div style="max-width:1080px;margin:auto"><b>📱 Você está dentro do Instagram ou do Facebook.</b> Aqui o botão de baixar PDF pode não funcionar. Abra o site no navegador do celular <b>antes de preencher</b>. <span id="inappios" hidden>Toque nos <b>três pontinhos (•••)</b> no alto da tela e escolha <b>"Abrir no navegador externo"</b>.</span> <a class="btn" id="inappgo" hidden href="#" style="display:flex;width:fit-content;align-items:center;margin-top:10px">Abrir no navegador</a></div></div>
 
 <header class="hero band" id="inicio"><div class="wrap">
 <div class="top">
@@ -245,10 +246,10 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <div id="out" class="out" hidden>
 <div class="receipt"><span>Comprovante do site · não é protocolo do TSE</span><b id="code"></b><small id="rmeta"></small></div>
 <ol class="steps">
-<li><b>Baixe o PDF</b> com o pedido, o comprovante e o plano de auditoria. <button class="btn" type="button" id="pdf">Baixar PDF</button></li>
+<li><b>Baixe o PDF</b> com o pedido, o comprovante e o plano de auditoria. <button class="btn" type="button" id="pdf">Baixar PDF</button><p class="note" id="pdfst" role="status"></p></li>
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
 <li id="autobox" hidden><b>Ou deixe o site enviar por você.</b> Mandamos um link de confirmação para o seu e-mail. Só depois que você confirmar, o pedido segue para <b>o destino acima</b>, com o PDF anexado, cópia para você e resposta direto para o seu e-mail. O CPF é opcional. Limite: 5 pedidos por dia por CPF ou, sem CPF, por e-mail. O PDF vai com o pedido e o plano de auditoria. <p style="margin:8px 0;padding:8px 10px;background:#fff7cc;border-left:4px solid #f2c200;border-radius:4px"><b>⚠️ Não recebeu o e-mail de confirmação?</b> Olhe a caixa de <b>Spam</b> ou <b>Lixo eletrônico</b> e marque como "não é spam". Pode levar alguns minutos para chegar.</p><div id="ts"></div><button class="btn" type="button" id="auto">Enviar automaticamente</button><p class="note" id="autost" role="status"></p></li>
-<li><b>Plano de auditoria completo</b> (08 a 29/01/2027), com seus dados, equipe multidisciplinar por função, cronograma dia a dia e entregáveis. Anexe ao e-mail junto com o pedido. Se já tiver o organismo de auditoria, preencha abaixo; se não, o plano sai com texto padrão, sem campos em branco.<div class="form"><div class="grid"><label>Organismo de auditoria<input id="pl_org" placeholder="Opcional"></label><label>CNPJ e nº de acreditação<input id="pl_doc" placeholder="Opcional"></label><label>Auditor(a) líder<input id="pl_lid" placeholder="Opcional"></label><label>Contrato ou termo<input id="pl_ctr" placeholder="Opcional"></label></div><label>Nomes da equipe, um por linha, nesta ordem: auditor líder, segurança da informação, forense, criptografia, sistemas embarcados, software, estatístico, cientista de dados, metrologia, jurista, observador, secretaria<textarea id="pl_eq" rows="3" placeholder="Opcional"></textarea></label></div><p style="margin-top:10px"><button class="btn" type="button" id="plano">Baixar plano de auditoria</button></p></li>
+<li><b>Plano de auditoria completo</b> (08 a 29/01/2027), com seus dados, equipe multidisciplinar por função, cronograma dia a dia e entregáveis. Anexe ao e-mail junto com o pedido. Se já tiver o organismo de auditoria, preencha abaixo; se não, o plano sai com texto padrão, sem campos em branco.<div class="form"><div class="grid"><label>Organismo de auditoria<input id="pl_org" placeholder="Opcional"></label><label>CNPJ e nº de acreditação<input id="pl_doc" placeholder="Opcional"></label><label>Auditor(a) líder<input id="pl_lid" placeholder="Opcional"></label><label>Contrato ou termo<input id="pl_ctr" placeholder="Opcional"></label></div><label>Nomes da equipe, um por linha, nesta ordem: auditor líder, segurança da informação, forense, criptografia, sistemas embarcados, software, estatístico, cientista de dados, metrologia, jurista, observador, secretaria<textarea id="pl_eq" rows="3" placeholder="Opcional"></textarea></label></div><p style="margin-top:10px"><button class="btn" type="button" id="plano">Baixar plano de auditoria</button></p><p class="note" id="planost" role="status"></p></li>
 <li><b>Quer fazer outro pedido?</b> <button class="btn ghost" type="button" id="novo">Fazer novo pedido</button> <small class="note">Limpa o formulário. Um pedido ainda não confirmado por e-mail é substituído pelo novo.</small></li>
 <li><b>Guarde a resposta.</b> Quem recebe gera o número oficial. Anote-o junto com o código acima.</li>
 </ol>
@@ -691,10 +692,18 @@ txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 J
 if(comPlano){doc.addPage();head();buildPlano();}}
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);band();doc.setFontSize(7.5);doc.setTextColor(110);doc.setFont("helvetica","normal");doc.text("pág. "+i+" de "+n,W-M,290,{align:"right"})}
 return doc};
-$("pdf").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("pdf").textContent="PDF indisponível: use Copiar texto";return}
-try{makePdf().save(cur.code+".pdf")}catch(e){$("pdf").textContent="Use Copiar texto"}});
-$("plano").addEventListener("click",()=>{if(!cur)return;if(!window.jspdf){$("plano").textContent="PDF indisponível";return}
-try{makePdf("plano").save(cur.code+"-plano-auditoria.pdf")}catch(e){console.error(e);$("plano").textContent="Erro ao gerar"}});
+/* ---- navegador interno do Instagram/Facebook: não salva arquivo gerado na página (blob:) ---- */
+const UA=navigator.userAgent,INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(UA),ANDROID=/Android/i.test(UA);
+const intent=u=>{const x=new URL(u,location.href);return "intent://"+x.host+x.pathname+x.search+x.hash.replace("#","%23")+"#Intent;scheme="+x.protocol.slice(0,-1)+";action=android.intent.action.VIEW;S.browser_fallback_url="+encodeURIComponent(x.href)+";end"};
+if(INAPP){$("inapp").hidden=false;if(ANDROID){const go=$("inappgo");go.href=intent(location.pathname);go.hidden=false;document.querySelectorAll('#docs a[href^="pdf/"]').forEach(a=>{a.href=intent(a.getAttribute("href"))})}else $("inappios").hidden=false}
+const baixar=async(mode,nome,st)=>{const s=$(st);s.textContent="";
+if(!window.jspdf){s.textContent="Não foi possível carregar o gerador de PDF. Atualize a página e tente de novo, ou use Copiar texto.";return}
+let doc;try{doc=makePdf(mode)}catch(e){console.error(e);s.textContent="Não foi possível gerar o PDF. Use Copiar texto ou o envio automático.";return}
+if(INAPP){try{const file=new File([doc.output("blob")],nome,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
+s.innerHTML='<b>O arquivo não apareceu?</b> O navegador do Instagram e do Facebook costuma bloquear o download. Use <b>"Enviar automaticamente"</b>, no passo 3: depois que você confirmar, a cópia chega no seu e-mail <b>com o PDF anexado</b>, já com o plano de auditoria. Ou abra o site no navegador do celular e gere o pedido de novo.'}
+doc.save(nome)};
+$("pdf").addEventListener("click",()=>{if(cur)baixar(undefined,cur.code+".pdf","pdfst")});
+$("plano").addEventListener("click",()=>{if(cur)baixar("plano",cur.code+"-plano-auditoria.pdf","planost")});
 const CC_TSE=["auditoria@tse.jus.br","coaud@tse.jus.br","seaut@tse.jus.br","audiencia.gab.alm@tse.jus.br"];
 const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido",TS_KEY="0x4AAAAAAGq0V1tGrhhHy30V";
 const CNT_API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido";
