@@ -136,7 +136,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <body>
 <nav aria-label="Seções"><div class="wrap">
 <a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
-<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos em PDF</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
+<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos</a><a href="#levantamentos">Levantamentos</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
 </div></nav>
 <div id="inapp" hidden style="background:#fff7cc;border-bottom:3px solid #f2c200;color:#0b2a6f;padding:12px 18px"><div style="max-width:1080px;margin:auto"><b>📱 Você está dentro do Instagram ou do Facebook.</b> Aqui o botão de baixar PDF pode não funcionar. Abra o site no navegador do celular <b>antes de preencher</b>. <span id="inappios" hidden>Toque nos <b>três pontinhos (•••)</b> no alto da tela e escolha <b>"Abrir no navegador externo"</b>.</span> <a class="btn" id="inappgo" hidden href="#" style="display:flex;width:fit-content;align-items:center;margin-top:10px">Abrir no navegador</a></div></div>
 
@@ -318,25 +318,32 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <div class="docs" id="docs"></div>
 </div></section>
 
-<section class="band alt" id="prazos"><div class="wrap">
+<section class="band alt" id="levantamentos"><div class="wrap">
+<h2>Levantamentos e documentos para baixar</h2>
+<p>O plano de auditoria gerado pelo formulário pede a apuração dos pontos levantados nestes documentos. Baixe, leia e guarde junto com o seu pedido.</p>
+<p class="note"><b>Leia com atenção:</b> os estudos são de terceiros e este site não refez as contas. Eles apontam dúvidas técnicas a esclarecer. Os próprios autores dizem que os achados não provam, sozinhos, fraude nem alteração de votos.</p>
+<div id="lev"></div>
+</div></section>
+
+<section class="band" id="prazos"><div class="wrap">
 <h2>Prazos das Eleições 2026</h2>
 <div class="scroll"><table class="stack" id="tab"><thead><tr><th>Data</th><th>O que acontece</th><th>Base</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
 <p class="src">Datas futuras marcadas com “cerca de” são cálculo a partir da norma; confira sempre a Resolução nº 23.760/2026 (calendário). Situação calculada pela data do seu aparelho.</p>
 </div></section>
 
-<section class="band" id="contatos"><div class="wrap">
+<section class="band alt" id="contatos"><div class="wrap">
 <h2>Contatos de auditoria do TSE</h2>
 <p>Depois de enviar o pedido, você pode ligar ou escrever para estas unidades para confirmar o recebimento. Tenha em mãos o <b>comprovante do site</b> (código AUJ26-...) e o PDF com o plano de auditoria. O número oficial de protocolo é dado pelo TSE quando recebe o pedido.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Unidade</th><th>E-mail</th><th>Telefone</th></tr></thead><tbody><tr><td>Secretaria de Auditoria (SAU)</td><td><a href="mailto:auditoria@tse.jus.br">auditoria@tse.jus.br</a></td><td><a href="tel:+556130307307">(61) 3030-7307</a></td></tr><tr><td>Coordenadoria de Auditoria (COAUD)</td><td><a href="mailto:coaud@tse.jus.br">coaud@tse.jus.br</a></td><td><a href="tel:+556130307305">(61) 3030-7305</a></td></tr><tr><td>Seção de Auditoria de Tecnologia da Informação (SEAUT)</td><td><a href="mailto:seaut@tse.jus.br">seaut@tse.jus.br</a></td><td><a href="tel:+556130307293">(61) 3030-7293</a></td></tr><tr><td>Gabinete do Ministro Vice-Presidente (Min. André Mendonça): memoriais e assuntos jurídicos</td><td><a href="mailto:audiencia.gab.alm@tse.jus.br">audiencia.gab.alm@tse.jus.br</a></td><td><a href="tel:+556130307993">(61) 3030-7993 / 7992</a></td></tr><tr><td>Gabinete do Ministro Vice-Presidente: convites e assuntos administrativos</td><td><a href="mailto:gab.alm@tse.jus.br">gab.alm@tse.jus.br</a></td><td><a href="tel:+556130307993">(61) 3030-7993 / 7992</a></td></tr></tbody></table></div>
 <p class="src">Fonte: <a href="https://www.tse.jus.br/institucional/contatos-organograma">Contatos e organograma do TSE</a>, conferida em 17/12/2026. No envio automático e no e-mail pronto para o TSE, as quatro primeiras unidades recebem cópia do pedido.</p>
 </div></section>
 
-<section class="band alt" id="normas"><div class="wrap">
+<section class="band" id="normas"><div class="wrap">
 <h2>Normas e fontes oficiais</h2>
 <div class="two" id="links"></div>
 </div></section>
 
-<section class="band" id="duvidas"><div class="wrap">
+<section class="band alt" id="duvidas"><div class="wrap">
 <h2>Dúvidas frequentes</h2>
 <details><summary>Este site é do TSE?</summary><p>Não. O Auditoria Urnas 2026 Já é um site independente e apartidário, não fala em nome da Justiça Eleitoral nem de nenhum partido. Todo o conteúdo remete ao texto oficial das resoluções.</p></details>
 <details><summary>Qual a diferença entre teste de integridade e verificação após a eleição?</summary><p>O teste de integridade é a auditoria de funcionamento feita no dia da votação, com urnas sorteadas, em sessão pública filmada (arts. 53 a 66). A verificação após a eleição é um pedido de uma entidade fiscalizadora, baseado em fatos e indícios, para examinar sistemas depois do pleito (arts. 51 e 52).</p></details>
@@ -379,13 +386,32 @@ document.getElementById("tl").innerHTML=h;
 document.getElementById("tab").tBodies[0].innerHTML=ev.map(e=>{const k=days(today,e.d);const past=k<0;
 return '<tr class="'+(past?"past":k<=45?"soon":"")+'"><td class="d">'+esc(e.l)+'</td><td>'+esc(e.t)+'</td><td>'+esc(e.s)+'</td><td><span class="st '+(past?"p":"o")+'">'+(past?"passou":k===0?"hoje":"faltam "+k+" dias")+'</span></td></tr>'}).join("");
 const docs=[
-{f:"modelo-requerimento-plano-auditoria-tse.pdf",x:"modelo-requerimento-plano-auditoria-tse.docx",t:"Requerimento + Plano de Auditoria Técnica",w:"Entidade fiscalizadora · completo",d:"Pedido formal de verificação pós-eleição ao TSE ou TRE (arts. 45 a 52), com plano de auditoria em 14 itens, lista de objetos com base legal e anexos. 9 páginas, editável em Word."},
+{f:"modelo-requerimento-plano-auditoria-tse.pdf",x:"modelo-requerimento-plano-auditoria-tse.docx",t:"Requerimento + Plano de Auditoria Técnica",w:"Entidade fiscalizadora · completo",d:"Pedido formal de verificação pós-eleição ao TSE ou TRE (arts. 45 a 52), com plano de auditoria em 14 itens, lista de objetos com base legal, levantamentos a apurar e anexos. 11 páginas, editável em Word."},
 {f:"guia-fiscalizacao-eleicoes-2026.pdf",t:"Guia completo das regras",w:"Para todos",d:"Resumo da Res. 23.673/2021 com quem pode pedir, o que pedir, prazos e boas práticas. 2 páginas.",c:1},
 {f:"modelo-requerimento-arquivos.pdf",t:"Requerimento de arquivos",w:"Entidade fiscalizadora",d:"Logs, RDV, imagens de BU, dados da totalização e relatórios, com caixas para marcar (arts. 45 a 50)."},
 {f:"modelo-pedido-verificacao-sistemas.pdf",t:"Verificação dos sistemas após a eleição",w:"Entidade fiscalizadora",d:"Estrutura com fatos, indícios, objeto e plano de trabalho exigidos pelos arts. 51 e 52."},
 {f:"modelo-pedido-lai.pdf",t:"Pedido pela Lei de Acesso à Informação",w:"Qualquer pessoa",d:"Para pedir informações ao TSE ou ao TRE do seu estado, com exemplos de perguntas objetivas.",c:1},
 {f:"modelo-pedido-cidadao-entidade.pdf",t:"Pedido a partido, OAB, MP ou Defensoria",w:"Eleitor",d:"Para levar fatos e documentos a uma entidade legitimada e pedir que ela protocole.",c:1}];
 document.getElementById("docs").innerHTML=docs.map(x=>'<div class="doc'+(x.c?" c":"")+'"><small>'+esc(x.w)+'</small><h3>'+esc(x.t)+'</h3><p style="margin:0">'+esc(x.d)+'</p><a class="btn" href="pdf/'+x.f+'">Baixar PDF</a>'+(x.x?'<a class="btn ghost" href="pdf/'+x.x+'">Baixar Word (editável)</a>':'')+'</div>').join("");
+const OIE="https://adilmarchagas-lab.github.io/auditoria-eleicoes-2026/",TSP="https://www.tre-sp.jus.br/";
+const LV=[["Estudos independentes",[
+["Mídias de resultado: resumo dos achados","Estudo independente · 6 páginas","Mensagens sobre a MR nos dois turnos, horários, fases da urna, registros faltantes e relógios.","pdf/levantamentos/auditoria-midias-de-resultado-consolidado.pdf"],
+["Mensagens nos logs de urna","OIE · 5 páginas","Recontagem das duas mensagens por turno, modelo de urna e estado.",OIE+"reproducao-mr-v1/documentos/Relatorio_MR_2026_vertical.pdf"],
+["Relatório integrado sobre a mídia de resultado","OIE · V7 18N.7 R2 · 12 páginas","Método, contagem nacional, horários, revisão de 96 casos e oito seções com diferença no log.",OIE+"reproducao-mr-v1/documentos/V7_18N7_RELATORIO_INTEGRADO_OIE_MR_R2.pdf"],
+["Identificadores de mídia nos dois turnos","OIE · V7 · 13 páginas","286 identificadores que aparecem nos dois turnos e os casos de ajuste de relógio.",OIE+"reproducao-mr-v1/identificadores-r1/OIE_V7_RELATORIO_MR_ID_DOIS_TURNOS_R1.pdf"],
+["Relatório técnico nacional V7","OIE · edição pública candidata · 316 páginas","Certificados, assinaturas e cadeia de confiança da AC URNA nos dois turnos.",OIE+"consulta-r1/V7_RELATORIO_EDICAO_PUBLICA_CANDIDATA_R1.pdf"],
+["Certificados emitidos após o vencimento da AC URNA","Estudo independente · 5 páginas","Lista das 54 urnas e pedido de esclarecimentos ao TSE.","pdf/levantamentos/certificados-emitidos-apos-vencimento-ac-urna.pdf"],
+["Análise da justificativa do TSE sobre a AC URNA","Estudo independente · 1 página","Comparação entre a checagem do TSE e a norma de certificação.","pdf/levantamentos/analise-justificativa-tse-ac-urna.pdf"],
+["Conferência das 51 urnas de São Paulo","Estudo independente · 4 páginas","Urnas dos testes do 2º turno: modelos, certificados, mensagens e boletins.","pdf/levantamentos/conferencia-51-urnas-sp-2-turno.pdf"]]],
+["Documentos oficiais",[
+["Resolução TSE nº 23.673/2021 (compilada)","TSE · 45 páginas · cópia de 22/12/2026","Regras de fiscalização e auditoria do sistema eletrônico de votação.","pdf/levantamentos/resolucao-tse-23673-2021-compilada.pdf"],
+["Log dos aplicativos do ecossistema da urna","TSE · setembro de 2026 · 27 páginas","Como ler os logs, com exemplos de mensagens e regras de autenticação.","pdf/levantamentos/tse-log-do-ecossistema-da-urna.pdf"],
+["Urnas selecionadas para os testes em SP","TRE-SP · 2º turno · 3 páginas","Lista das 51 urnas dos testes de integridade e de autenticidade, com reservas.","pdf/levantamentos/lista-urnas-selecionadas-testes-sp-2-turno.pdf"],
+["Ata do teste de integridade, Centro Cultural","TRE-SP · 25/10/2026","Ocorrências e resultado das 30 urnas testadas, na página do tribunal.",TSP+"eleicoes/eleicoes-2026/arquivos/ata-do-teste-de-integridade-2o-turno-2026",1],
+["Teste de integridade: 1º turno","TRE-SP · notícia de 04/10/2026","O tribunal informa que o teste de 33 urnas confirmou o funcionamento.",TSP+"comunicacao/noticias/2026/Outubro/eleicoes-2026-teste-de-integridade-confirma-pleno-funcionamento-das-urnas-eletronicas",1],
+["Teste de integridade: 2º turno","TRE-SP · notícia de 25/10/2026","O tribunal informa que o teste terminou sem divergências.",TSP+"comunicacao/noticias/2026/Outubro/teste-de-integridade-das-urnas-no-2o-turno-e-concluido-sem-divergencias-em-sao-paulo",1],
+["Teste de autenticidade: 2º turno","TRE-SP · notícia de 25/10/2026","Como foi o teste e a relação das dez urnas verificadas.",TSP+"comunicacao/noticias/2026/Outubro/urnas-passam-por-teste-de-autenticidade-no-2o-turno-das-eleicoes-2026-em-sao-paulo",1]]]];
+document.getElementById("lev").innerHTML=LV.map((g,i)=>'<h3 style="margin:28px 0 12px">'+g[0]+'</h3><div class="docs">'+g[1].map(x=>'<div class="doc'+(i?" c":"")+'"><small>'+esc(x[1])+'</small><h3>'+esc(x[0])+'</h3><p style="margin:0">'+esc(x[2])+'</p><a class="btn'+(x[4]?" ghost":"")+'" href="'+esc(x[3])+'"'+(x[3].startsWith("http")?' target="_blank" rel="noopener"':"")+'>'+(x[4]?"Abrir no site do TRE-SP":"Baixar PDF")+'</a></div>').join("")+'</div>').join("");
 const L=[
 ["Resolução TSE nº 23.673/2021 (compilada)","Fiscalização e auditoria do sistema eletrônico de votação","https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021"],
 ["Resolução TSE nº 23.758/2026","Alterações de 2/3/2026: Defensoria Pública, teste de integridade com biometria","https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-758-de-2-de-marco-de-2026"],
@@ -424,7 +450,27 @@ const MOT=[
 "Avaliação estatística da probabilidade de coincidência",
 "Auditoria dos Registros Digitais do Voto (RDV)",
 "Verificação da integridade dos softwares e dos registros de eventos (logs) das urnas",
-"Testes controlados por especialistas independentes"];
+"Testes controlados por especialistas independentes",
+"Esclarecimento das mensagens \"Problema ao desmontar a MR\" e \"Falha ao desmontar mídia de resultado\" nos logs das urnas",
+"Histórico e identificação das mídias de resultado (MR) cujo identificador aparece nos dois turnos",
+"Autorizações e atas dos ajustes de data e hora feitos nas urnas",
+"Esclarecimento sobre os certificados de urna com data posterior ao vencimento da AC URNA, em 18/07/2026",
+"Explicação das diferenças entre os registros do log e o comparecimento em oito seções",
+"Documentos completos dos testes de integridade e de autenticidade, com as ocorrências registradas em ata",
+"Preservação das urnas, mídias e registros citados nos levantamentos até a resposta final"];
+/* Levantamentos: [tema, o que foi apontado, o que se pede, base]. São pedidos de apuração, nunca afirmação de fraude. */
+const LEV_URL="https://auditoriaurnas2026ja.com.br/#levantamentos";
+const LEV_NOTA="Os levantamentos abaixo foram feitos por terceiros a partir de arquivos públicos e não foram conferidos pelo(a) requerente. São apresentados como indícios a esclarecer. Os próprios estudos ressalvam que os achados não demonstram, por si sós, fraude, alteração de votos ou erro na totalização.";
+const LEV=[
+["Mensagens sobre a mídia de resultado (MR)","\"Problema ao desmontar a MR\" em 497.702 de 499.178 seções com log no 2º turno e em 1 de 499.176 no 1º turno. \"Falha ao desmontar mídia de resultado\" em 212 seções do 2º turno, 206 delas com urna UE2015.","Informar a causa de cada mensagem, a rotina e a versão do software que a emitem, por que ela se concentra no 2º turno, seu efeito operacional e os testes feitos. Confrontar log, BU e RDV nas seções da amostra.","Res. 23.673, arts. 46, III e IV, e 52, II"],
+["Identificadores de MR nos dois turnos","286 identificadores de MR aparecem em registros dos dois períodos, 285 deles com ao menos um horário de geração em comum. O estudo não comprova reutilização física da mídia.","Explicar o que o identificador representa e se ele pode se repetir. Fornecer o histórico das 286 mídias (geração, finalidade, distribuição, lacre, formatação) e dizer como a vedação de reuso se aplica às mídias auxiliares.","Res. 23.751, arts. 107, par. único, e 108"],
+["Ajustes de data e hora","19 identificadores têm início do aplicativo de ajuste (ADH) nos dois períodos. Dois casos ocorreram nos dois dias de votação: MT, zona 3, seção 47 (urna 02317296), e SP, zona 180, seção 26 (urna 02327885).","Fornecer as autorizações, notificações e atas de cada ajuste, com o motivo, o responsável técnico e a referência horária usada.","Res. 23.751, art. 114"],
+["Certificados da AC URNA","O certificado da AC URNA venceu em 18/07/2026. O estudo encontrou 54 certificados de urna com início de validade entre 20/07 e 19/10/2026, assinados com a chave dessa autoridade, em 98 registros de seção.","Apresentar o ato que autorizou o uso da chave após o vencimento, o Parecer CTTI nº 388, a relação de certificados emitidos depois de 18/07/2026, os registros de uso da chave e o histórico das 54 urnas.","DPC da AC URNA, itens 5.6 e 6.3.2; Lei 12.527"],
+["Log e comparecimento em oito seções","Em oito seções (BA, MA, RJ, RN, RS e SP), o log tem 106 mensagens de voto computado a menos que o comparecimento. BU, RDV e boletim publicado conferem entre si; a diferença não significa votos perdidos.","Explicar a diferença em cada seção e fornecer os logs originais completos, inclusive os arquivados e os de urnas substituídas.","Res. 23.673, art. 46, IV e VI"],
+["Teste de integridade em São Paulo (2º turno)","O TRE-SP informou que o teste das 33 urnas terminou sem divergências. A ata do Centro Cultural registra ocorrências, entre elas \"falso positivo\" da biometria em 8 das 30 urnas e uma urna com 150 cédulas, quando a média adequada seria 250.","Fornecer os relatórios da empresa de auditoria, as atas dos dois locais, os registros em vídeo e a explicação técnica das ocorrências. Não se pedem BU, RDV nem logs dessas urnas, vedados pelo art. 66-J.","Res. 23.673, arts. 66, 66-H, 70 e 72"],
+["Teste de autenticidade em São Paulo (2º turno)","Na urna 2328921 (Ribeirão Pires, zona 183, seção 59), uma das dez do teste, o log registra o erro 49 do programa GAP às 07:23:48, antes da abertura da votação. BU e RDV da seção conferem.","Fornecer a ata do teste, os hashes e assinaturas conferidos e a explicação do erro 49 e do procedimento adotado.","Res. 23.673, arts. 46, IV, 52, II, e 75 e seguintes"],
+["Leitura e autenticidade dos logs","O documento técnico do TSE sobre os logs explica que cada linha recebe um código de autenticação (MAC) encadeado, calculado com chave secreta.","Fornecer o dicionário completo de mensagens e um meio oficial de conferir os códigos de autenticação e as assinaturas dos logs da amostra.","Res. 23.673, arts. 46, IV, e 52, II"],
+["Preservação","As urnas e mídias citadas podem ser liberadas após a data-limite de manutenção dos lacres (12/01/2027).","Manter lacrados e preservados as urnas, mídias, logs e materiais dos testes citados acima até a resposta final a este pedido.","Res. 23.673, arts. 48, 51 e 72, § 4º"]];
 const MOT_INV=6,MOT_INM=7,MOT_TEC=8;
 const INV_CAD=["Código individual de identificação","Número de série","Número do lacre","Localização original","Localização atual","Responsável pela guarda","Data de recebimento","Histórico de movimentações","Histórico de acessos","Registros de manutenção","Registros de abertura ou substituição de lacres","Condição física atual","Integridade digital","Divergências identificadas","Justificativas documentadas"];
 const INV_SW=[["Sistema operacional das urnas","Funcionamento dos equipamentos"],["Software de votação","Registro dos votos"],["Firmware","Controle interno dos equipamentos"],["GEDAI-UE","Preparação das urnas e mídias"],["Transportador","Transmissão dos arquivos eleitorais"],["Receptor de Arquivos de Urna","Recebimento dos resultados"],["SISTOT","Gerenciamento da totalização"],["Banco de dados da totalização","Armazenamento e processamento"],["VPP","Verificação pré e pós-eleição"],["SAVP","Apoio à auditoria da votação"],["Sistemas de assinatura digital","Autenticidade dos arquivos"],["Códigos-fonte e executáveis","Verificação de integridade e versões"]];
@@ -455,7 +501,12 @@ const OBJ=[
 ["Inventário das urnas (número de série por seção)","Verificar identificação e rastreabilidade","sem previsão expressa",0],
 ["Inspeção dos lacres físicos das urnas da amostra","Verificar integridade física","sem previsão expressa",0],
 ["Registros de armazenamento e guarda","Avaliar a preservação dos equipamentos","sem previsão expressa",0],
-["Acesso ao código-fonte dos sistemas","Avaliar os programas","arts. 9 a 12 (antes da eleição); depois, sujeito a análise",0]];
+["Acesso ao código-fonte dos sistemas","Avaliar os programas","arts. 9 a 12 (antes da eleição); depois, sujeito a análise",0],
+["Histórico das mídias de resultado (geração, finalidade, distribuição, lacre e formatação)","Esclarecer os identificadores que aparecem nos dois turnos","Res. 23.751, arts. 107 e 108",1],
+["Autorizações, notificações e atas dos ajustes de data e hora das urnas","Verificar a regularidade dos ajustes","Res. 23.751, art. 114",1],
+["Atos e registros de uso da chave da AC URNA após 18/07/2026","Esclarecer os certificados emitidos após o vencimento","sem previsão expressa",1],
+["Relatórios, atas e vídeos dos testes de integridade e de autenticidade","Conhecer as ocorrências e seu tratamento","arts. 66, 66-H, 70 e 72",1],
+["Dicionário de mensagens e meio de conferência dos logs","Interpretar e autenticar os registros","sem previsão expressa",1]];
 const ANX=["Ofício assinado pelo representante legal","CNPJ e atos constitutivos da entidade","Comprovação dos poderes do representante","Currículos e qualificações da equipe auditora","Relatórios técnicos preliminares","Evidências dos fatos (atas, BUs, fotos, vídeos, relatórios de fiscais)"];
 $("objs").innerHTML=OBJ.map((o,i)=>'<label class="opt"><input type="checkbox" name="obj" value="'+i+'"'+(o[3]?" checked":"")+'> <span>'+o[0]+' <span class="note" style="margin:0">('+o[2]+')</span></span></label>').join("");
 $("anx").innerHTML=ANX.map((a,i)=>'<label class="opt"><input type="checkbox" name="anx" value="'+i+'"'+(i<3?" checked":"")+'> '+a+'</label>').join("");
@@ -527,6 +578,7 @@ if(pede.includes("ver"))itens.push("Verificação dos sistemas eleitorais após 
 if(inv)itens.push("Fornecimento do inventário completo dos equipamentos, softwares, materiais, arquivos e evidências digitais utilizados nas Eleições 2026 em "+loc+", com a cadeia de custódia e a conferência dos lacres de cada item, conforme a SOLICITAÇÃO DE INVENTÁRIO abaixo (arts. 45 e 46 da Res. TSE 23.673/2021 e Lei 12.527/2011).");
 if(inm)itens.push("Fornecimento dos certificados de acreditação, relatórios de ensaio e de testes emitidos pelo INMETRO ou por laboratório acreditado para os equipamentos utilizados, com indicação das normas ISO/ABNT aplicadas; caso não existam, a informação expressa de sua inexistência e de qual procedimento de certificação foi adotado.");
 if(tec.length)itens.push("Esclarecimento e providências técnicas sobre os pontos listados em PONTOS A INVESTIGAR TECNICAMENTE.");
+if(motI.length)itens.push("Apuração e resposta individualizada sobre os levantamentos técnicos relacionados no Plano de Auditoria (mídias de resultado, ajustes de relógio, certificados da AC URNA, logs e testes de integridade e autenticidade), com a preservação das urnas, mídias e registros citados. Documentos disponíveis em "+LEV_URL+".");
 if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os relatórios dos testes de integridade e de autenticidade realizados "+(uf?"na UF "+uf:"em todas as UFs")+" em 2026, e sobre os pedidos de arquivos já apresentados por entidades fiscalizadoras.");
 const plano=pede.includes("ver")?["PLANO DE TRABALHO (art. 51, §§ 2º e 3º)","Verificações: conferência da integridade e da assinatura digital dos sistemas da(s) urna(s) de "+loc+"; leitura dos arquivos de log; reimpressão do boletim de urna e comparação com o resultado publicado.","Forma de aferição: comparação dos resumos digitais (hashes) com os publicados na Cerimônia de Assinatura Digital e Lacração; confronto entre BU, RDV e totalização.","Objetivo: confirmar a correspondência entre os votos registrados e o resultado divulgado para as seções indicadas.","Equipe técnica: a ser indicada pela entidade fiscalizadora requerente."]:[];
 let A,body;
@@ -563,8 +615,8 @@ const txt=(t,o)=>{o=o||{};doc.setFont("helvetica",o.b?"bold":(o.i?"italic":"norm
 for(const l of doc.splitTextToSize(t,TW)){need(5);doc.text(l,o.center?W/2:M,y,o.center?{align:"center"}:undefined);y+=(o.s||10)*.5}y+=1.5;doc.setTextColor(20)};
 const h1=t=>{need(16);y+=3;txt(t,{b:1,s:14,c:[11,42,111]})};
 const h2=t=>{need(12);y+=2;txt(t,{b:1,s:11.5,c:[0,132,61]})};
-const tab=(head,body,widths)=>{const at=doc.autoTable||null;if(!at){body.forEach(r=>txt(r.join(" | ")));return}
-doc.autoTable({startY:y,head:[head],body,margin:{left:M,right:M,top:16},styles:{font:"helvetica",fontSize:8.5,cellPadding:1.6,lineColor:[155,184,165],lineWidth:.2,textColor:20,overflow:"linebreak"},headStyles:{fillColor:[230,243,234],textColor:20,fontStyle:"bold"},columnStyles:widths?Object.fromEntries(widths.map((w,i)=>[i,{cellWidth:w}])):{}});
+const tab=(head,body,widths,inteira)=>{const at=doc.autoTable||null;if(!at){body.forEach(r=>txt(r.join(" | ")));return}
+doc.autoTable({startY:y,head:[head],body,rowPageBreak:inteira?"avoid":"auto",margin:{left:M,right:M,top:16},styles:{font:"helvetica",fontSize:8.5,cellPadding:1.6,lineColor:[155,184,165],lineWidth:.2,textColor:20,overflow:"linebreak"},headStyles:{fillColor:[230,243,234],textColor:20,fontStyle:"bold"},columnStyles:widths?Object.fromEntries(widths.map((w,i)=>[i,{cellWidth:w}])):{}});
 y=doc.lastAutoTable.finalY+5};
 const DF={secoes:"Seções da amostra a ser sorteada publicamente",turnos:"1º turno (04/10/2026) e 2º turno (25/10/2026)",cargos:"Todos os cargos em disputa no escopo territorial",pop:"Total de seções do escopo, conforme dados oficiais",metodo:"Amostragem aleatória estratificada por zona, com sorteio público",amostra:"Calculado para 95% de confiança e 5% de margem, mais as seções com fatos relatados",conf:"95% / 5%",ini:"08/01/2027",fim:"29/01/2027",rdias:"0 (entrega em 29/01/2027)",justif:"Conforme os motivos, os pontos técnicos e os fatos descritos no pedido, que justificam a verificação para confirmar a integridade e a correspondência entre votos registrados, boletins de urna e totalização.",fatos:"Conforme os motivos e os pontos a investigar tecnicamente descritos no pedido.",equipe:"Equipe multidisciplinar conforme o item 6 do Plano de Auditoria Técnica Independente anexo."};
 const v=k=>(cur.v[k]||"").trim()||DF[k]||"",or=k=>v(k)||BL;
@@ -608,14 +660,18 @@ const met=[["F0 Mobilização","Reunião de abertura com o tribunal, termos de c
 ["F1 Coleta e cadeia de custódia","Recebimento dos arquivos dos arts. 45 e 46, cálculo do hash SHA-256 de cada arquivo na entrega, imagens forenses de trabalho, inventário dos equipamentos e conferência dos lacres antes de 12/01/2027."],
 ["F2 Integridade dos softwares","Comparação dos hashes dos sistemas instalados com os publicados na Cerimônia de Assinatura Digital e Lacração; validação das assinaturas digitais de BU, RDV e logs."],
 ["F3 Recontagem","Totalização independente de cada RDV da amostra, confronto RDV x BU x dados por seção x totalização."],
-["F4 Logs e eventos","Linha do tempo de cada urna da amostra (carga, zerésima, abertura, votação, encerramento, substituição) e confronto com as atas."],
+["F4 Logs e eventos","Linha do tempo de cada urna da amostra (carga, zerésima, abertura, votação, encerramento, substituição) e confronto com as atas. Verificação dos levantamentos do item 8."],
 ["F5 Estatística e reprodução","Análise estatística de padrões e da probabilidade de coincidência; reprodução independente de análises divulgadas, com publicação do código usado."],
 ["F6 Certificação e conformidade","Conferência dos certificados, ensaios e normas aplicáveis aos equipamentos (INMETRO, ISO/ABNT) ou registro de sua inexistência."],
 ["F7 Consolidação e relatório","Classificação das constatações, revisão por pares, relatório conclusivo e apresentação ao tribunal."]];
 tab(["Fase","Procedimentos"],met,[44,130]);
-h2("8. Plano de amostragem");
+h2("8. Levantamentos técnicos a verificar");
+if(mi.length){txt(LEV_NOTA);
+tab(["Nº","Levantamento","O que foi apontado","O que se pede apurar","Base"],LEV.map((r,i)=>["L"+(i+1),...r]),[9,29,53,55,28],true);
+txt("Para cada levantamento, o relatório conclusivo indicará: confirmado, não confirmado ou inconclusivo, com a evidência usada. Documentos de referência: "+LEV_URL)}else txt("Nenhum levantamento foi incluído neste pedido.");
+h2("9. Plano de amostragem");
 tab(["Parâmetro","Valor"],[["População",v("pop")||"Total de seções do escopo, conforme dados oficiais"],["Método",v("metodo")||"Amostragem aleatória estratificada por zona, com sorteio público"],["Tamanho",v("amostra")||"Calculado para 95% de confiança e 5% de margem, mais as seções com fatos relatados"],["Confiança e margem",v("conf")||"95% / 5%"],["Seções incluídas por fato",v("secoes")||v("secao")||"-"]],[50,124]);
-h2("9. Cronograma de execução (dias úteis)");
+h2("10. Cronograma de execução (dias úteis)");
 const CR=[["08/01 sex","F0","Reunião de abertura; termos assinados; entrega das mídias ao tribunal"],
 ["11/01 seg","F1","Recebimento dos arquivos; hash de entrada; inventário dos equipamentos"],
 ["12/01 ter","F1","Inspeção física e registro fotográfico dos lacres (data-limite dos lacres)"],
@@ -626,21 +682,21 @@ const CR=[["08/01 sex","F0","Reunião de abertura; termos assinados; entrega das
 ["19/01 ter","F3","Recontagem por RDV (lote 2); RDV x BU"],
 ["20/01 qua","F3","BU x dados por seção x totalização"],
 ["21/01 qui","F4","Linha do tempo dos logs das urnas da amostra"],
-["22/01 sex","F4","Logs do Transportador, Receptor e totalização; confronto com atas"],
+["22/01 sex","F4","Logs do Transportador, Receptor e totalização; confronto com atas; levantamentos do item 8"],
 ["25/01 seg","F5","Análise estatística e de coincidências"],
 ["26/01 ter","F5/F6","Reprodução independente; conferência de certificados e ensaios"],
 ["27/01 qua","F7","Consolidação das constatações; reunião técnica com o tribunal"],
 ["28/01 qui","F7","Revisão por pares; devolução das mídias com hash de saída"],
 ["29/01 sex","F7","Entrega do relatório conclusivo e reunião de encerramento"]];
 tab(["Data","Fase","Atividade"],CR,[24,16,134]);
-h2("10. Entregáveis");
+h2("11. Entregáveis");
 tab(["Entregável","Prazo"],[["Plano aprovado e termos assinados","08/01/2027"],["Ata de custódia e inventário com lacres","13/01/2027"],["Relatório parcial de integridade (F2)","15/01/2027"],["Relatório parcial de recontagem e logs (F3-F4)","22/01/2027"],["Relatório conclusivo, com evidências, hashes e código usado","29/01/2027"]],[120,54]);
-h2("11. Critérios de avaliação");
+h2("12. Critérios de avaliação");
 tab(["Verificação","Conforme","Não conforme"],[["Hash dos sistemas","Igual ao publicado","Diferente do publicado"],["Assinatura digital","Válida com a chave oficial","Inválida ou ausente"],["RDV x BU","Mesma contagem","Qualquer divergência"],["BU x totalização","Mesmos números por seção","Qualquer divergência"],["Logs","Eventos compatíveis com a ata","Eventos sem explicação"],["Lacres","Íntegros e com número conferido","Rompidos, trocados ou sem registro"],["Certificação","Documento válido e aplicável","Ausente ou inaplicável"]],[45,64,65]);
 txt("Cada constatação será classificada como conformidade, observação ou não conformidade, sempre com a evidência que a sustenta. A auditoria não presume irregularidade: registra o que for verificado.");
-h2("12. Premissas e riscos");
+h2("13. Premissas e riscos");
 ["Deferimento do pedido pelo tribunal e acesso aos equipamentos, arquivos e servidores nas datas previstas;","Preservação dos lacres e mídias após 12/01/2027, conforme pedido no requerimento;","Contratação do organismo executor e mobilização da equipe até 07/01/2027;","Atrasos no fornecimento dos arquivos deslocam o cronograma pelo mesmo número de dias."].forEach(t=>txt("- "+t));
-h2("13. Confidencialidade, dados pessoais e evidências");
+h2("14. Confidencialidade, dados pessoais e evidências");
 txt("Dados pessoais serão tratados conforme a LGPD e usados apenas para a auditoria. Todas as evidências terão hash registrado, serão guardadas em mídia lacrada e devolvidas ou destruídas ao final, com ata.");
 y+=8;need(40);txt("_____________________________________          _____________________________________",{center:1});
 txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder"+(q("pl_lid")?" - "+q("pl_lid"):""),{center:1,s:9});
@@ -687,7 +743,7 @@ txt("Circunstâncias: "+(v("fatos")||BL));
 h2("III. Dos fundamentos");
 ["Art. 6º: legitimidade das entidades fiscalizadoras.","Arts. 45 e 46: arquivos que podem ser solicitados após a preparação das urnas e após a totalização, inclusive logs, RDV, imagens de BU e dados da totalização.","Art. 47: endereçamento à zona, ao TRE ou ao TSE, conforme a abrangência.","Art. 48: prazo de até 100 dias do 1º turno para solicitar os arquivos, com preservação pelo mesmo período.","Arts. 49 e 50: atendimento em até 5 dias úteis, contados da entrega das mídias.","Art. 51: verificação após a eleição mediante fatos e indícios, com plano de trabalho (§§ 2º e 3º), no prazo do § 1º.","Art. 52: verificação dos sistemas nos equipamentos da Justiça Eleitoral, nas urnas (inclusive logs e reimpressão do BU) e nos servidores do TSE."].forEach(t=>txt("- "+t));
 h2("IV. Dos pedidos");
-["a) o recebimento e a autuação deste requerimento, com o Plano de Auditoria Técnica e os anexos;","b) o deferimento da verificação dos sistemas após a eleição, na forma do art. 52, inciso(s) "+(p.s52.join(", ")||"I, II e III")+", nos termos do Plano anexo;","c) o fornecimento dos arquivos relacionados na Parte III, com base nos arts. 45 e 46, no prazo do art. 49, colocando-se a requerente à disposição para entregar as mídias (art. 50);","d) a preservação dos equipamentos, mídias, lacres e registros abrangidos até a conclusão da verificação, ainda que após a data-limite de manutenção dos lacres;","e) o acesso aos hashes e assinaturas digitais publicados na Cerimônia de Assinatura Digital e Lacração;","f) a designação de data, local e responsáveis técnicos, com intimação prévia da requerente e de sua equipe;","g) a lavratura de ata circunstanciada de todos os procedimentos, com cópia à requerente."].forEach(t=>txt(t));
+["a) o recebimento e a autuação deste requerimento, com o Plano de Auditoria Técnica e os anexos;","b) o deferimento da verificação dos sistemas após a eleição, na forma do art. 52, inciso(s) "+(p.s52.join(", ")||"I, II e III")+", nos termos do Plano anexo;","c) o fornecimento dos arquivos relacionados na Parte III, com base nos arts. 45 e 46, no prazo do art. 49, colocando-se a requerente à disposição para entregar as mídias (art. 50);","d) a preservação dos equipamentos, mídias, lacres e registros abrangidos até a conclusão da verificação, ainda que após a data-limite de manutenção dos lacres;","e) o acesso aos hashes e assinaturas digitais publicados na Cerimônia de Assinatura Digital e Lacração;","f) a designação de data, local e responsáveis técnicos, com intimação prévia da requerente e de sua equipe;","g) a lavratura de ata circunstanciada de todos os procedimentos, com cópia à requerente;","h) a apuração e a resposta individualizada sobre os levantamentos técnicos do item 8 do Plano de Auditoria Técnica Independente anexo, com indicação do fundamento legal de eventual negativa."].forEach(t=>txt(t));
 txt("Nestes termos, pede deferimento.");txt((lugar(v("mun"),v("uf"))?lugar(v("mun"),v("uf"))+", ":"")+cur.stamp.slice(0,10)+".");y+=10;
 txt("_____________________________________________",{center:1});txt((ent?v("nome")+" - "+or("cargo")+" - "+v("ent"):v("nome")+" - eleitor(a)"),{center:1});
 doc.addPage();head();h1("PARTE II - PLANO DE AUDITORIA TÉCNICA");
@@ -699,7 +755,7 @@ h2("02. Fundamentação legal");txt("Res. TSE nº 23.673/2021 (compilada), arts.
 h2("03. Justificativa técnica e evidências preliminares");txt(v("justif")||BL);
 h2("04. Objetivo geral e objetivos específicos");
 txt("Objetivo geral: verificar, nos sistemas, equipamentos e arquivos do escopo, a integridade, a autenticidade e a correspondência entre os votos registrados, os boletins de urna e a totalização.");
-["OE1: conferir se os hashes dos sistemas instalados correspondem aos publicados na Cerimônia de Assinatura Digital e Lacração;","OE2: verificar a validade das assinaturas digitais dos arquivos de BU, RDV e log;","OE3: confrontar a contagem dos votos do RDV com o BU de cada seção da amostra;","OE4: confrontar os BUs com os dados da totalização;","OE5: analisar os arquivos de log das urnas da amostra quanto à sequência de eventos."].forEach(t=>txt("- "+t));
+["OE1: conferir se os hashes dos sistemas instalados correspondem aos publicados na Cerimônia de Assinatura Digital e Lacração;","OE2: verificar a validade das assinaturas digitais dos arquivos de BU, RDV e log;","OE3: confrontar a contagem dos votos do RDV com o BU de cada seção da amostra;","OE4: confrontar os BUs com os dados da totalização;","OE5: analisar os arquivos de log das urnas da amostra quanto à sequência de eventos;","OE6: esclarecer os levantamentos técnicos relacionados no item 8 do Plano de Auditoria Técnica Independente anexo."].forEach(t=>txt("- "+t));
 h2("05. Escopo e abrangência territorial");
 tab(["Item","Definição"],[["Turno(s)",or("turnos")],["Cargos",or("cargos")],["UF(s)",v("ufs")||v("uf")||cur.ufTre||(v("mun")?BL:"Todas")],["Municípios e zonas",v("munzon")||domic(v("mun"),"",v("zona"))||"Todos os da abrangência"],["Seções e urnas",v("secoes")||v("secao")||BL],["Sistemas (art. 52)",p.s52.length?"inciso(s) "+p.s52.join(", "):BL]],[55,119]);
 h2("06. Metodologia de auditoria");
@@ -729,7 +785,7 @@ return doc};
 /* ---- navegador interno do Instagram/Facebook: não salva arquivo gerado na página (blob:) ---- */
 const UA=navigator.userAgent,INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(UA),ANDROID=/Android/i.test(UA);
 const intent=u=>{const x=new URL(u,location.href);return "intent://"+x.host+x.pathname+x.search+x.hash.replace("#","%23")+"#Intent;scheme="+x.protocol.slice(0,-1)+";action=android.intent.action.VIEW;S.browser_fallback_url="+encodeURIComponent(x.href)+";end"};
-if(INAPP){$("inapp").hidden=false;if(ANDROID){const go=$("inappgo");go.href=intent(location.pathname);go.hidden=false;document.querySelectorAll('#docs a[href^="pdf/"]').forEach(a=>{a.href=intent(a.getAttribute("href"))})}else $("inappios").hidden=false}
+if(INAPP){$("inapp").hidden=false;if(ANDROID){const go=$("inappgo");go.href=intent(location.pathname);go.hidden=false;document.querySelectorAll('#docs a[href^="pdf/"],#lev a[href]').forEach(a=>{a.href=intent(a.getAttribute("href"))})}else $("inappios").hidden=false}
 const baixar=async(mode,nome,st)=>{const s=$(st);s.textContent="";
 if(!window.jspdf){s.textContent="Não foi possível carregar o gerador de PDF. Atualize a página e tente de novo, ou use Copiar texto.";return}
 let doc;try{doc=makePdf(mode)}catch(e){console.error(e);s.textContent="Não foi possível gerar o PDF. Use Copiar texto ou o envio automático.";return}
