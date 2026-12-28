@@ -123,6 +123,11 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 .receipt{background:var(--y);color:#0b2a6f;border-radius:10px;padding:16px 20px;margin-bottom:20px;box-shadow:0 0 0 3px var(--y),0 0 0 6px #0b2a6f;display:inline-block}
 .receipt span,.receipt small{display:block;font-weight:600;font-size:14px}
 .receipt b{display:block;font:800 clamp(22px,4vw,34px)/1.1 Archivo;overflow-wrap:anywhere}
+.imprima{background:#0b2a6f;color:#fff;border:5px solid #ffd400;border-radius:12px;padding:20px 22px;margin-bottom:24px;font-size:17px}
+.imprima h3{color:#ffd400;font:800 clamp(22px,4.5vw,32px)/1.15 Archivo,sans-serif;margin:0 0 12px}
+.imprima ol{margin:0;padding-left:24px}.imprima li{margin:0 0 12px}.imprima p{margin:0}
+.imprima a:not(.btn){color:#ffd400;font-weight:700}.imprima .note{color:#fff}
+.imprima .btn{background:#ffd400;color:#0b2a6f;display:flex;width:fit-content;align-items:center}
 #txt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
 .cta{display:inline-flex;margin-top:18px;background:var(--y);color:#0b2a6f}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -249,6 +254,15 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 </form>
 <div id="out" class="out" hidden>
 <div class="receipt"><span>Comprovante do site · não é protocolo do TSE</span><b id="code"></b><small id="rmeta"></small></div>
+<div class="imprima" id="imprima" hidden>
+<h3>🖨️ Imprima tudo e protocole no TRE ou no cartório eleitoral da sua cidade!</h3>
+<ol>
+<li><b>Imprima 2 vias e assine.</b> O PDF traz todos os seus dados, o pedido e o plano de auditoria, com uma folha de rosto para o protocolo. <button class="btn" type="button" id="pdfimp">Baixar PDF para imprimir</button><p class="note" id="pdfimpst" role="status"></p></li>
+<li><b>Leve ao lugar certo.</b> Mora na capital? Vá ao <b>TRE</b>. Mora em outra cidade? Vá ao <b>cartório eleitoral</b>, porque o TRE só tem sede na capital. <a href="https://www.tse.jus.br/servicos-eleitorais/local-de-votacao-zonas-eleitorais" target="_blank" rel="noopener">Encontrar meu cartório</a><span id="imptre"></span></li>
+<li><b>Peça o carimbo e o número do protocolo na sua via.</b> Esse número, sim, é o oficial.</li>
+</ol>
+<p><b>⏰ Prazos:</b> até <b>7/1/2027</b> para a verificação dos sistemas e até <b>12/1/2027</b> para os arquivos. <span id="imprec">A Justiça Eleitoral está em recesso até 6/1, com plantão em horário reduzido. </span><b>Ligue antes de ir</b> para confirmar o horário e se o local recebe o documento em papel.</p>
+</div>
 <ol class="steps">
 <li><b>Baixe o PDF</b> com o pedido, o comprovante e o plano de auditoria. <button class="btn" type="button" id="pdf">Baixar PDF</button><p class="note" id="pdfst" role="status"></p></li>
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
@@ -536,6 +550,8 @@ cur={code,h,stamp,to,ufTre,cc:g("email"),subject:A+" ["+code+"]",motI,text:text+
 $("code").textContent=code;$("rmeta").textContent="Gerado em "+stamp+" · SHA-256 "+h.slice(0,16)+"…";
 $("to").textContent=to+(to==="protocolo@tse.jus.br"?", com cópia para as unidades de auditoria e o gabinete do vice-presidente do TSE (veja Contatos TSE)":"");$("txt").textContent=cur.subject+"\n\n"+cur.text;
 cur.ccAll=to==="protocolo@tse.jus.br"?[cur.cc,...CC_TSE].join(","):cur.cc;$("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.ccAll)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
+$("imprima").hidden=dest==="ent";$("imprec").hidden=d>=new Date(2027,0,7);$("pdfimpst").textContent="";
+$("imptre").innerHTML=uf&&uf!=="ZZ"?' · <a href="https://www.tre-'+uf.toLowerCase()+'.jus.br/" target="_blank" rel="noopener">Site do TRE-'+uf+'</a>':"";
 acSeq++;$("auto").disabled=false;$("autost").textContent="";$("out").hidden=false;$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
 $("novo").addEventListener("click",()=>{acSeq++;cur=null;try{localStorage.removeItem(KEY)}catch(e){}location.href=location.pathname+"?n="+Date.now()+"#pedido"});
 $("copy").addEventListener("click",async()=>{if(!cur)return;try{await navigator.clipboard.writeText("Para: "+cur.to+"\nCc: "+(cur.ccAll||cur.cc)+"\nAssunto: "+cur.subject+"\n\n"+cur.text);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="Selecione o texto abaixo"}});
@@ -629,8 +645,19 @@ txt("Dados pessoais serão tratados conforme a LGPD e usados apenas para a audit
 y+=8;need(40);txt("_____________________________________          _____________________________________",{center:1});
 txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder"+(q("pl_lid")?" - "+q("pl_lid"):""),{center:1,s:9});
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já, sem vínculo com o TSE. Revise com assessoria jurídica e com o organismo executor antes de protocolar.",{i:1,s:8,c:[85,85,85]});};
+const buildRosto=()=>{const uf=v("uf")||cur.ufTre,tse=/@tse\.jus\.br$/i.test(cur.to);
+txt("FOLHA DE ROSTO PARA PROTOCOLO",{b:1,s:16,c:[11,42,111]});
+txt("À Justiça Eleitoral"+(uf?" - "+uf:"")+"\nTribunal Regional Eleitoral ou Cartório da Zona Eleitoral",{b:1,s:11.5});y+=3;
+txt((cur.perfil==="entidade"?v("ent")+(v("cnpj")?", CNPJ nº "+v("cnpj"):"")+", representada por ":"")+v("nome")+(v("cpf")?", CPF nº "+v("cpf"):"")+(v("titulo")?", título de eleitor nº "+v("titulo"):"")+", e-mail "+v("email")+(v("tel")?", telefone "+v("tel"):"")+", apresenta o documento anexo, sobre a fiscalização e a auditoria das Eleições 2026, com base no direito de petição (art. 5º, XXXIV, da Constituição), na Lei nº 12.527/2011 e na Resolução TSE nº 23.673/2021, e pede:",{s:11});
+["1. o recebimento e o registro deste documento, com o número de protocolo anotado na via do(a) requerente;","2. a análise dos pedidos que forem de competência desta unidade (art. 47 da Resolução TSE nº 23.673/2021);",tse?"3. o encaminhamento ao Tribunal Superior Eleitoral, a quem o pedido anexo é dirigido, do que for de competência dele;":"3. o encaminhamento à unidade competente do que não for de atribuição desta;","4. a resposta pelo e-mail informado acima."].forEach(t=>txt(t,{s:11}));
+y+=4;txt((lugar(v("mun"),v("uf"))?lugar(v("mun"),v("uf"))+", ":"")+"____/____/______",{s:11});y+=14;
+txt("_____________________________________________",{center:1});txt(v("nome"),{center:1,s:11});y+=8;
+need(62);doc.setDrawColor(11,42,111);doc.setLineWidth(.6);doc.rect(M,y,TW,56);y+=8;
+doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("PARA USO DA JUSTIÇA ELEITORAL (carimbo e assinatura)",M+5,y);doc.setFont("helvetica","normal");
+["Nº do protocolo: ________________________________________","Recebido em: ____/____/______   às ____:____","Unidade: _______________________________________________","Nome de quem recebeu: ___________________________________"].forEach((t,i)=>doc.text(t,M+5,y+11+i*10));
+doc.setLineWidth(.2);y+=54;doc.addPage();head()};
 head();
-if(mode==="plano")buildPlano();else{const comPlano=true;
+if(mode==="plano")buildPlano();else{const comPlano=true;if(mode==="imprimir")buildRosto();
 doc.setFillColor(255,212,0);doc.rect(M,y,TW,22,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(11,42,111);
 doc.text("COMPROVANTE DO SITE - NÃO É PROTOCOLO DO TSE",M+4,y+6);doc.setFontSize(16);doc.text(cur.code,M+4,y+14);doc.setFontSize(8);doc.setFont("helvetica","normal");
 doc.text(doc.splitTextToSize("Gerado em "+cur.stamp+" | destino: "+cur.to+" | cópia: "+cur.cc,TW-8)[0],M+4,y+19);y+=28;
@@ -710,6 +737,7 @@ if(INAPP){try{const file=new File([doc.output("blob")],nome,{type:"application/p
 s.innerHTML='<b>O arquivo não apareceu?</b> O navegador do Instagram e do Facebook costuma bloquear o download. Use <b>"Enviar automaticamente"</b>, no passo 3: depois que você confirmar, a cópia chega no seu e-mail <b>com o PDF anexado</b>, já com o plano de auditoria. Ou abra o site no navegador do celular e gere o pedido de novo.'}
 doc.save(nome)};
 $("pdf").addEventListener("click",()=>{if(cur)baixar(undefined,cur.code+".pdf","pdfst")});
+$("pdfimp").addEventListener("click",()=>{if(cur)baixar("imprimir",cur.code+"-para-imprimir.pdf","pdfimpst")});
 $("plano").addEventListener("click",()=>{if(cur)baixar("plano",cur.code+"-plano-auditoria.pdf","planost")});
 const CC_TSE=["auditoria@tse.jus.br","coaud@tse.jus.br","seaut@tse.jus.br","audiencia.gab.alm@tse.jus.br"];
 const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido",TS_KEY="0x4AAAAAAGq0V1tGrhhHy30V";
