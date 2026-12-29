@@ -108,6 +108,7 @@ legend{font:800 18px Archivo;padding:0 6px}
 .opt input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:#00843d}
 input,select,textarea{font:16px "Source Sans 3",system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+#qg input:not([required]),#qg select{background:#fff8dc;border-color:#e4cf7e}#qg input:not([required])::placeholder{color:#8a7322}#qg input:not([required]):focus,#qg select:focus{background:#fffdf4}
 .errbox{border:2px solid #00843d;border-radius:10px;padding:14px 16px;margin:16px 0;background:#f3faf5}.errbox>p:first-child{margin:0 0 6px}.errbox #erruflab{max-width:320px;margin:6px 0}
 .errnum{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px;background:#fff}.errnum th,.errnum td{border:1px solid #9bb8a5;padding:6px 8px;text-align:right}.errnum th{font-family:inherit;font-weight:600;font-size:15px;color:inherit}.errnum tr:first-child th{white-space:nowrap}.errnum th:first-child{text-align:left}.errnum caption{text-align:left;font-weight:700;padding-bottom:4px}
 .laibox{margin:14px 0 0;padding:12px 14px;background:#fff7cc;border:2px solid #f2c200;border-radius:10px;color:#0b2a6f;font-size:15px;line-height:1.45;max-width:560px}.laibox a{color:#0b2a6f;font-weight:700;white-space:nowrap}
@@ -169,7 +170,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <label class="opt"><input type="radio" name="perfil" value="eleitor" checked> Sou eleitor(a)</label>
 <label class="opt"><input type="radio" name="perfil" value="entidade"> Represento uma entidade fiscalizadora</label>
 </div>
-<div class="grid">
+<div class="grid" id="qg">
 <label>Nome completo*<input id="nome" required></label>
 <label>E-mail*<input id="email" type="email" required autocomplete="email" placeholder="nome@exemplo.com"></label>
 <label>Confirme o e-mail*<input id="email2" type="email" required autocomplete="off" placeholder="digite de novo"></label>
