@@ -108,6 +108,8 @@ legend{font:800 18px Archivo;padding:0 6px}
 .opt input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:#00843d}
 input,select,textarea{font:16px "Source Sans 3",system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.errbox{border:2px solid #00843d;border-radius:10px;padding:14px 16px;margin:16px 0;background:#f3faf5}.errbox>p:first-child{margin:0 0 6px}.errbox #erruflab{max-width:320px;margin:6px 0}
+.errnum{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px;background:#fff}.errnum th,.errnum td{border:1px solid #9bb8a5;padding:6px 8px;text-align:right}.errnum th{font-family:inherit;font-weight:600;font-size:15px;color:inherit}.errnum tr:first-child th{white-space:nowrap}.errnum th:first-child{text-align:left}.errnum caption{text-align:left;font-weight:700;padding-bottom:4px}
 .motl{list-style:none;margin:0;padding:0;font-size:16px}
 .motl li{position:relative;padding:5px 0 5px 28px}
 .motl li::before{content:"✓";position:absolute;left:4px;color:#00843d;font-weight:700}
@@ -187,6 +189,14 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 </fieldset>
 <fieldset><legend>2. Motivos</legend>
 <div class="checks" id="mot"></div>
+<div class="errbox" id="errbox" role="group" aria-labelledby="errtit">
+<p id="errtit"><b>Erros nas urnas que entram no pedido (AC URNA e MR)</b></p>
+<label class="opt"><input type="radio" name="erresc" value="todos" checked> <span>Incluir os erros de todos os estados <b style="color:#00843d">(recomendado)</b></span></label>
+<label class="opt"><input type="radio" name="erresc" value="uf"> <span>Incluir somente os erros do meu estado</span></label>
+<label id="erruflab" hidden>Qual é o seu estado?<select id="erruf"></select></label>
+<div id="errprev" aria-live="polite"></div>
+<p class="note" style="margin:8px 0 0">Os números já saem prontos no pedido e no anexo do PDF. Você não precisa digitar nada.</p>
+</div>
 <label>Outros motivos<input id="outro" placeholder="Descreva em uma frase"></label>
 <label>O que você observou (fatos, datas, locais e registros)<textarea id="fatos" rows="4" placeholder="Ex.: Na seção 123 da 45ª zona, a urna foi substituída às 10h, conforme ata da mesa."></textarea></label>
 </fieldset>
@@ -268,6 +278,7 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <li><b>Abra o e-mail pronto</b>, anexe o PDF e envie. Ele vai para <b id="to"></b>, com cópia para você. <a class="btn" id="mail" href="#">Abrir e-mail</a> <button class="btn ghost" type="button" id="copy">Copiar texto</button></li>
 <li id="autobox" hidden><b>Ou deixe o site enviar por você.</b> Mandamos um link de confirmação para o seu e-mail. Só depois que você confirmar, o pedido segue para <b>o destino acima</b>, com o PDF anexado, cópia para você e resposta direto para o seu e-mail. O CPF é opcional. Limite: 5 pedidos por dia por CPF ou, sem CPF, por e-mail. O PDF vai com o pedido e o plano de auditoria. <p style="margin:8px 0;padding:8px 10px;background:#fff7cc;border-left:4px solid #f2c200;border-radius:4px"><b>⚠️ Não recebeu o e-mail de confirmação?</b> Olhe a caixa de <b>Spam</b> ou <b>Lixo eletrônico</b> e marque como "não é spam". Pode levar alguns minutos para chegar.</p><div id="ts"></div><button class="btn" type="button" id="auto">Enviar automaticamente</button><p class="note" id="autost" role="status"></p></li>
 <li><b>Plano de auditoria completo</b> (08 a 29/01/2027), com seus dados, equipe multidisciplinar por função, cronograma dia a dia e entregáveis. Anexe ao e-mail junto com o pedido. Se já tiver o organismo de auditoria, preencha abaixo; se não, o plano sai com texto padrão, sem campos em branco.<div class="form"><div class="grid"><label>Organismo de auditoria<input id="pl_org" placeholder="Opcional"></label><label>CNPJ e nº de acreditação<input id="pl_doc" placeholder="Opcional"></label><label>Auditor(a) líder<input id="pl_lid" placeholder="Opcional"></label><label>Contrato ou termo<input id="pl_ctr" placeholder="Opcional"></label></div><label>Nomes da equipe, um por linha, nesta ordem: auditor líder, segurança da informação, forense, criptografia, sistemas embarcados, software, estatístico, cientista de dados, metrologia, jurista, observador, secretaria<textarea id="pl_eq" rows="3" placeholder="Opcional"></textarea></label></div><p style="margin-top:10px"><button class="btn" type="button" id="plano">Baixar plano de auditoria</button></p><p class="note" id="planost" role="status"></p></li>
+<li><b>Anexo: erros AC URNA e MR por estado e cidade.</b> O PDF do pedido já traz os números <span id="anxesc"></span>. Se quiser juntar também o levantamento completo, com todas as cidades, baixe aqui (75 páginas)<span id="anxpag"></span>. <a class="btn" id="anxerr" href="pdf/levantamentos/ac-urna-e-mr-por-estado-e-cidade-2026.pdf" target="_blank" rel="noopener">Baixar anexo</a></li>
 <li><b>Quer fazer outro pedido?</b> <button class="btn ghost" type="button" id="novo">Fazer novo pedido</button> <small class="note">Limpa o formulário. Um pedido ainda não confirmado por e-mail é substituído pelo novo.</small></li>
 <li><b>Guarde a resposta.</b> Quem recebe gera o número oficial. Anote-o junto com o código acima.</li>
 </ol>
@@ -395,6 +406,7 @@ const docs=[
 document.getElementById("docs").innerHTML=docs.map(x=>'<div class="doc'+(x.c?" c":"")+'"><small>'+esc(x.w)+'</small><h3>'+esc(x.t)+'</h3><p style="margin:0">'+esc(x.d)+'</p><a class="btn" href="pdf/'+x.f+'">Baixar PDF</a>'+(x.x?'<a class="btn ghost" href="pdf/'+x.x+'">Baixar Word (editável)</a>':'')+'</div>').join("");
 const OIE="https://adilmarchagas-lab.github.io/auditoria-eleicoes-2026/",TSP="https://www.tre-sp.jus.br/";
 const LV=[["Estudos independentes",[
+["AC URNA e MR por estado e cidade","Estudo independente · 75 páginas","Número de seções com AC URNA vencida e com a mensagem \"Problema ao desmontar a MR\", em cada estado, cidade e no exterior.","pdf/levantamentos/ac-urna-e-mr-por-estado-e-cidade-2026.pdf"],
 ["Mídias de resultado: resumo dos achados","Estudo independente · 6 páginas","Mensagens sobre a MR nos dois turnos, horários, fases da urna, registros faltantes e relógios.","pdf/levantamentos/auditoria-midias-de-resultado-consolidado.pdf"],
 ["Mensagens nos logs de urna","OIE · 5 páginas","Recontagem das duas mensagens por turno, modelo de urna e estado.",OIE+"reproducao-mr-v1/documentos/Relatorio_MR_2026_vertical.pdf"],
 ["Relatório integrado sobre a mídia de resultado","OIE · V7 18N.7 R2 · 12 páginas","Método, contagem nacional, horários, revisão de 96 casos e oito seções com diferença no log.",OIE+"reproducao-mr-v1/documentos/V7_18N7_RELATORIO_INTEGRADO_OIE_MR_R2.pdf"],
@@ -462,7 +474,7 @@ const MOT=[
 const LEV_URL="https://auditoriaurnas2026ja.com.br/#levantamentos";
 const LEV_NOTA="Os levantamentos abaixo foram feitos por terceiros a partir de arquivos públicos e não foram conferidos pelo(a) requerente. São apresentados como indícios a esclarecer. Os próprios estudos ressalvam que os achados não demonstram, por si sós, fraude, alteração de votos ou erro na totalização.";
 const LEV=[
-["Mensagens sobre a mídia de resultado (MR)","\"Problema ao desmontar a MR\" em 497.702 de 499.178 seções com log no 2º turno e em 1 de 499.176 no 1º turno. \"Falha ao desmontar mídia de resultado\" em 212 seções do 2º turno, 206 delas com urna UE2015.","Informar a causa de cada mensagem, a rotina e a versão do software que a emitem, por que ela se concentra no 2º turno, seu efeito operacional e os testes feitos. Confrontar log, BU e RDV nas seções da amostra.","Res. 23.673, arts. 46, III e IV, e 52, II"],
+["Mensagens sobre a mídia de resultado (MR)","\"Problema ao desmontar a MR\" em 497.702 de 499.178 seções com log no dia da votação do 2º turno e em 1 de 499.176 no 1º turno (o levantamento por estado, no anexo, conta 5 seções nos arquivos do 1º turno). \"Falha ao desmontar mídia de resultado\" em 212 seções do 2º turno, 206 delas com urna UE2015.","Informar a causa de cada mensagem, a rotina e a versão do software que a emitem, por que ela se concentra no 2º turno, seu efeito operacional e os testes feitos. Confrontar log, BU e RDV nas seções da amostra.","Res. 23.673, arts. 46, III e IV, e 52, II"],
 ["Identificadores de MR nos dois turnos","286 identificadores de MR aparecem em registros dos dois períodos, 285 deles com ao menos um horário de geração em comum. O estudo não comprova reutilização física da mídia.","Explicar o que o identificador representa e se ele pode se repetir. Fornecer o histórico das 286 mídias (geração, finalidade, distribuição, lacre, formatação) e dizer como a vedação de reuso se aplica às mídias auxiliares.","Res. 23.751, arts. 107, par. único, e 108"],
 ["Ajustes de data e hora","19 identificadores têm início do aplicativo de ajuste (ADH) nos dois períodos. Dois casos ocorreram nos dois dias de votação: MT, zona 3, seção 47 (urna 02317296), e SP, zona 180, seção 26 (urna 02327885).","Fornecer as autorizações, notificações e atas de cada ajuste, com o motivo, o responsável técnico e a referência horária usada.","Res. 23.751, art. 114"],
 ["Certificados da AC URNA","O certificado da AC URNA venceu em 18/07/2026. O estudo encontrou 54 certificados de urna com início de validade entre 20/07 e 19/10/2026, assinados com a chave dessa autoridade, em 98 registros de seção.","Apresentar o ato que autorizou o uso da chave após o vencimento, o Parecer CTTI nº 388, a relação de certificados emitidos depois de 18/07/2026, os registros de uso da chave e o histórico das 54 urnas.","DPC da AC URNA, itens 5.6 e 6.3.2; Lei 12.527"],
@@ -471,6 +483,15 @@ const LEV=[
 ["Teste de autenticidade em São Paulo (2º turno)","Na urna 2328921 (Ribeirão Pires, zona 183, seção 59), uma das dez do teste, o log registra o erro 49 do programa GAP às 07:23:48, antes da abertura da votação. BU e RDV da seção conferem.","Fornecer a ata do teste, os hashes e assinaturas conferidos e a explicação do erro 49 e do procedimento adotado.","Res. 23.673, arts. 46, IV, 52, II, e 75 e seguintes"],
 ["Leitura e autenticidade dos logs","O documento técnico do TSE sobre os logs explica que cada linha recebe um código de autenticação (MAC) encadeado, calculado com chave secreta.","Fornecer o dicionário completo de mensagens e um meio oficial de conferir os códigos de autenticação e as assinaturas dos logs da amostra.","Res. 23.673, arts. 46, IV, e 52, II"],
 ["Preservação","As urnas e mídias citadas podem ser liberadas após a data-limite de manutenção dos lacres (12/01/2027).","Manter lacrados e preservados as urnas, mídias, logs e materiais dos testes citados acima até a resposta final a este pedido.","Res. 23.673, arts. 48, 51 e 72, § 4º"]];
+/* Seções por estado: [nome, AC 1º, MR 1º, AC 2º, MR 2º (5 a 25/10), MR só em 25/10, página no PDF]. Fonte: ERR_PDF. */
+const ERR={AC:["Acre",0,0,0,2270,2259,2],AL:["Alagoas",1495,0,1495,7101,7081,3],AM:["Amazonas",2174,1,2174,8157,8107,5],AP:["Amapá",0,0,0,1914,1914,6],BA:["Bahia",7989,1,7989,35476,35463,7],CE:["Ceará",4283,0,4283,23765,23764,12],DF:["Distrito Federal",1373,0,1373,6969,6748,14],ES:["Espírito Santo",2482,0,2482,9843,9814,15],GO:["Goiás",2780,0,2780,15686,15570,16],MA:["Maranhão",3620,0,3620,18093,18072,19],MG:["Minas Gerais",9081,1,9081,52062,52041,22],MS:["Mato Grosso do Sul",1175,0,1175,7106,7096,31],MT:["Mato Grosso",1422,0,1422,8286,8284,32],PA:["Pará",4522,1,4522,20826,20800,34],PB:["Paraíba",2556,0,2556,10712,10688,36],PE:["Pernambuco",4555,0,4555,21417,21408,39],PI:["Piauí",2040,0,2040,10224,10200,41],PR:["Paraná",5869,0,5869,27141,26964,44],RJ:["Rio de Janeiro",8299,0,8299,37675,37610,49],RN:["Rio Grande do Norte",1477,0,1477,8115,8097,50],RO:["Rondônia",0,0,0,4698,4632,52],RR:["Roraima",0,0,0,1519,1519,53],RS:["Rio Grande do Sul",4608,0,4608,27547,27445,54],SC:["Santa Catarina",4069,1,4069,17325,17321,60],SE:["Sergipe",926,0,926,5923,5923,64],SP:["São Paulo",21871,0,21843,103654,103278,65],TO:["Tocantins",9,0,9,4384,4381,72],ZZ:["Exterior",1310,0,1310,1281,1223,74]};
+const ERR_BR=[1,2,3,4,5].map(k=>Object.keys(ERR).reduce((s,u)=>s+(u==="ZZ"?0:ERR[u][k]),0));
+const ERR_PDF="https://auditoriaurnas2026ja.com.br/pdf/levantamentos/ac-urna-e-mr-por-estado-e-cidade-2026.pdf";
+const ERR_NOTA="Cada número é a quantidade de seções, mesmo que a mensagem se repita. AC URNA: seções associadas à autoridade certificadora cujo certificado venceu em 18/07/2026; no 1º turno, o vínculo vem do catálogo de certificados e, no 2º, do modelo de urna informado no boletim; o certificado individual de cada urna tem prazo próprio. MR: seções com a mensagem \"Problema ao desmontar a MR\" no log; o 2º turno cobre de 5 a 25/10/2026, e a coluna 25/10 mostra só o dia da votação, já incluído no total. Levantamento de terceiros, não conferido pelo(a) requerente e apresentado como indício a esclarecer: os números não demonstram, por si sós, fraude nem alteração de votos.";
+const nBR=n=>String(n).replace(/\B(?=(\d{3})+$)/g,".");
+const errLin=(nome,a)=>nome+": AC URNA vencida em "+nBR(a[0])+" seções no 1º turno e "+nBR(a[2])+" no 2º; \"Problema ao desmontar a MR\" em "+nBR(a[1])+" no 1º turno e "+nBR(a[3])+" no 2º ("+nBR(a[4])+" em 25/10)";
+const errNome=u=>u==="ZZ"?"Exterior":ERR[u][0]+" ("+u+")",errVal=u=>ERR[u].slice(1,6);
+const errResumo=u=>u?[errLin(errNome(u),errVal(u))+"."]:[errLin("Brasil",ERR_BR)+".",errLin("Exterior",errVal("ZZ"))+"."];
 const MOT_INV=6,MOT_INM=7,MOT_TEC=8;
 const INV_CAD=["Código individual de identificação","Número de série","Número do lacre","Localização original","Localização atual","Responsável pela guarda","Data de recebimento","Histórico de movimentações","Histórico de acessos","Registros de manutenção","Registros de abertura ou substituição de lacres","Condição física atual","Integridade digital","Divergências identificadas","Justificativas documentadas"];
 const INV_SW=[["Sistema operacional das urnas","Funcionamento dos equipamentos"],["Software de votação","Registro dos votos"],["Firmware","Controle interno dos equipamentos"],["GEDAI-UE","Preparação das urnas e mídias"],["Transportador","Transmissão dos arquivos eleitorais"],["Receptor de Arquivos de Urna","Recebimento dos resultados"],["SISTOT","Gerenciamento da totalização"],["Banco de dados da totalização","Armazenamento e processamento"],["VPP","Verificação pré e pós-eleição"],["SAVP","Apoio à auditoria da votação"],["Sistemas de assinatura digital","Autenticidade dos arquivos"],["Códigos-fonte e executáveis","Verificação de integridade e versões"]];
@@ -485,6 +506,11 @@ if(!e){o.innerHTML=$("tipo").value?"Informe o nome e o e-mail da entidade escolh
 if(fill){$("dnome").value=e[1];$("demail").value=e[2]}
 o.innerHTML=(e[3]?"<b>Telefone:</b> "+e[3]+". ":"")+(e[2]?"<b>E-mail:</b> "+e[2]+". ":"<b>Este órgão não divulga e-mail.</b> Use o canal oficial e cole o texto do pedido, ou digite outro e-mail acima. ")+(e[4]?'<a href="'+e[4]+'" target="_blank" rel="noopener">Canal oficial</a>. ':"")+'<a href="'+e[5]+'" target="_blank" rel="noopener">Fonte</a>, verificada em 11/12/2026.'+(e[0].startsWith("Partidos")?" Dados do diretório nacional, conforme a página do partido no TSE.":"")};
 $("tipo").addEventListener("change",()=>entInfo(true));
+$("erruf").innerHTML='<option value="">Escolha o estado</option>'+Object.keys(ERR).map(u=>'<option value="'+u+'">'+errNome(u)+'</option>').join("");
+const errPrev=()=>{const so=val("erresc")[0]==="uf",u=$("erruf").value;$("erruflab").hidden=!so;
+if(so&&!u){$("errprev").innerHTML="";return}const a=so?errVal(u):ERR_BR;
+$("errprev").innerHTML='<table class="errnum"><caption>'+(so?errNome(u):"Brasil, com a lista dos 26 estados, DF e exterior")+'</caption><tr><th>Seções com</th><th>1º turno</th><th>2º turno</th></tr><tr><th>AC URNA vencida</th><td>'+nBR(a[0])+'</td><td>'+nBR(a[2])+'</td></tr><tr><th>Problema ao desmontar a MR</th><td>'+nBR(a[1])+'</td><td>'+nBR(a[3])+'</td></tr></table>'};
+$("uf").addEventListener("change",()=>{$("erruf").value=$("uf").value});$("erruf").addEventListener("change",()=>{$("uf").value=$("erruf").value});
 const OBJ=[
 ["Arquivos de log das urnas","Analisar registros de eventos","art. 46; art. 52, II",1],
 ["Registro Digital do Voto (RDV), em arquivo único por seção","Recontar os votos registrados","art. 46 e par. único",1],
@@ -520,7 +546,7 @@ const ids=["nome","email","email2","cpf","tel","titulo","uf","mun","zona","secao
 const val=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
 const sync=()=>{const ent=val("perfil")[0]==="entidade",tse=val("dest")[0]==="tse";
 f.querySelector(".ent").hidden=!ent;f.querySelector(".d-ent").hidden=tse;f.querySelector(".d-tse").hidden=!tse;
-f.querySelector(".tre").hidden=$("tsedest").value!=="";f.querySelector(".plano").hidden=!val("pede").includes("ver");};
+f.querySelector(".tre").hidden=$("tsedest").value!=="";f.querySelector(".plano").hidden=!val("pede").includes("ver");errPrev();};
 const save=()=>{};// o formulário não fica guardado: ao atualizar a página ele volta vazio
 try{localStorage.removeItem(KEY)}catch(e){}f.reset();
 [null,null].forEach(r=>addFato(r));
@@ -565,7 +591,7 @@ const g=i=>$(i).value.trim(),perfil=val("perfil")[0],dest=val("dest")[0],pede=va
 if(g("outro"))mot.push(g("outro"));
 let to=dest==="ent"?g("demail"):($("tsedest").value||g("treemail"));
 const errs=[];if(!g("nome"))errs.push("nome");if(!/\S+@\S+\.\S+/.test(g("email")))errs.push("seu e-mail");
-if(!/\S+@\S+\.\S+/.test(to))errs.push("e-mail de destino");if(perfil==="entidade"&&!g("ent"))errs.push("nome da entidade");if(!pede.length)errs.push("o que pedir");if(!mot.length)errs.push('marcar "Marcar todos" no item 2');
+if(!/\S+@\S+\.\S+/.test(to))errs.push("e-mail de destino");if(perfil==="entidade"&&!g("ent"))errs.push("nome da entidade");if(!pede.length)errs.push("o que pedir");const errUf=val("erresc")[0]==="uf"?$("erruf").value:"";if(val("erresc")[0]==="uf"&&!errUf)errs.push("o seu estado, no item 2");if(!mot.length)errs.push('marcar "Marcar todos" no item 2');
 const fb=camposOk();if(fb.length&&!errs.length)errs.push("corrija os campos marcados em vermelho");
 $("err").textContent=errs.length?"Falta preencher: "+errs.join(", ")+".":"";if(errs.length)return;
 const d=new Date(),stamp=p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes());
@@ -579,6 +605,7 @@ if(inv)itens.push("Fornecimento do inventário completo dos equipamentos, softwa
 if(inm)itens.push("Fornecimento dos certificados de acreditação, relatórios de ensaio e de testes emitidos pelo INMETRO ou por laboratório acreditado para os equipamentos utilizados, com indicação das normas ISO/ABNT aplicadas; caso não existam, a informação expressa de sua inexistência e de qual procedimento de certificação foi adotado.");
 if(tec.length)itens.push("Esclarecimento e providências técnicas sobre os pontos listados em PONTOS A INVESTIGAR TECNICAMENTE.");
 if(motI.length)itens.push("Apuração e resposta individualizada sobre os levantamentos técnicos relacionados no Plano de Auditoria (mídias de resultado, ajustes de relógio, certificados da AC URNA, logs e testes de integridade e autenticidade), com a preservação das urnas, mídias e registros citados. Documentos disponíveis em "+LEV_URL+".");
+itens.push("Apuração e resposta sobre as ocorrências de AC URNA vencida e da mensagem \"Problema ao desmontar a MR\" "+(errUf?(errUf==="ZZ"?"no exterior":"no estado: "+errNome(errUf)):"em todos os estados e no exterior")+", listadas abaixo e no anexo, com: a) a relação das seções e urnas atingidas; b) a causa de cada ocorrência e a rotina e a versão do software que a registram; c) o ato que autorizou o uso da AC URNA após 18/07/2026; d) o efeito sobre a gravação, a assinatura e a transmissão dos resultados; e) os testes e as providências adotados.");
 if(pede.includes("inf"))itens.push("Informação sobre onde estão publicados os relatórios dos testes de integridade e de autenticidade realizados "+(uf?"na UF "+uf:"em todas as UFs")+" em 2026, e sobre os pedidos de arquivos já apresentados por entidades fiscalizadoras.");
 const plano=pede.includes("ver")?["PLANO DE TRABALHO (art. 51, §§ 2º e 3º)","Verificações: conferência da integridade e da assinatura digital dos sistemas da(s) urna(s) de "+loc+"; leitura dos arquivos de log; reimpressão do boletim de urna e comparação com o resultado publicado.","Forma de aferição: comparação dos resumos digitais (hashes) com os publicados na Cerimônia de Assinatura Digital e Lacração; confronto entre BU, RDV e totalização.","Objetivo: confirmar a correspondência entre os votos registrados e o resultado divulgado para as seções indicadas.","Equipe técnica: a ser indicada pela entidade fiscalizadora requerente."]:[];
 let A,body;
@@ -588,20 +615,24 @@ else{A="Requerimento - fiscalização e auditoria das Eleições 2026";
 body=["Ao "+(to==="protocolo@tse.jus.br"?"Tribunal Superior Eleitoral - Protocolo Administrativo":"Tribunal Regional Eleitoral"+(uf?" - "+uf:"")),"",quem+", com base na Resolução TSE nº 23.673/2021 e na Lei nº 12.527/2011 (Lei de Acesso à Informação), requer:",...itens.map((x,i)=>(i+1)+". "+x),perfil==="eleitor"?"(Pedido apresentado por eleitor: recebe-se como manifestação e pedido de informação, nos termos da Lei 12.527/2011.)":""];}
 body.push("","MOTIVOS:",...mot.filter(m=>!tec.includes(m)).map(m=>"- "+m));
 if(tec.length)body.push("","PONTOS A INVESTIGAR TECNICAMENTE:",...tec.map(m=>"- "+m));
+const errTxt=["","OCORRÊNCIAS NAS URNAS (AC URNA E MR):",...errResumo(errUf).map(x=>"- "+x)];body.push(...errTxt);
+const errAnx=["Fonte: "+ERR_PDF+(errUf?" (página "+ERR[errUf][6]+")":""),"Observação: "+ERR_NOTA],errLista=errUf?[]:["Por estado:",...Object.keys(ERR).filter(u=>u!=="ZZ").map(u=>"- "+errLin(errNome(u),errVal(u)))];
 const invTxt=inv?["","SOLICITAÇÃO DE INVENTÁRIO","A) Cadeia de custódia - para cada urna, mídia, equipamento e material, informar: "+INV_CAD.join("; ")+".","B) Inventário de softwares - nome, versão, hash e assinatura digital de: "+INV_SW.map(x=>x[0]+" ("+x[1].toLowerCase()+")").join("; ")+".","C) Arquivos e evidências digitais (arts. 45 e 46): "+INV_EV.join("; ")+"."]:[];
 if(g("fatos"))body.push("","FATOS OBSERVADOS:",g("fatos"));
 if(plano.length)body.push("",...plano);
 const tail=["","Contato: "+g("email")+(g("tel")?" | "+g("tel"):""),(lug?"Local e data: "+lug+", ":"Data: ")+stamp,"",g("nome")];
-const textPdf=body.concat(inv?["","(Solicitação de inventário detalhada no anexo deste documento.)"]:[],tail).join("\n");body.push(...invTxt);
+const textPdf=body.concat(["(Quadro "+(errUf?"do estado":"por estado")+", fonte e observações no anexo ao final deste documento.)"],inv?["","(Solicitação de inventário detalhada no anexo deste documento.)"]:[],tail).join("\n");body.push(...errLista,...errAnx,...invTxt);
 body.push(...tail);
 const text=body.join("\n");
 const h=await hex(text+"|"+to+"|"+d.getTime());
 const code="AUJ26-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+h.slice(0,8).toUpperCase();
 const foot="\n\n---\nComprovante do site Auditoria Urnas 2026 Já: "+code+"\nGerado em "+stamp+". Impressão digital SHA-256 do pedido: "+h+"\nEste código comprova apenas que o pedido foi gerado no site, que é independente e não tem vínculo com o TSE. Não é protocolo oficial.";
-cur={code,h,stamp,to,ufTre,cc:g("email"),subject:A+" ["+code+"]",motI,text:text+foot,textPdf:textPdf+foot,inv,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
+cur={code,h,stamp,to,ufTre,cc:g("email"),subject:A+" ["+code+"]",motI,errUf,text:text+foot,textPdf:textPdf+foot,inv,perfil,v:Object.fromEntries(ids.map(i=>[i,$(i).value])),p:pede.includes("ver")?{trib:$("trib").value,s52:val("s52"),obj:val("obj").map(Number),anx:val("anx").map(Number),fatos:fatosVal()}:null};
 $("code").textContent=code;$("rmeta").textContent="Gerado em "+stamp+" · SHA-256 "+h.slice(0,16)+"…";
 $("to").textContent=to+(to==="protocolo@tse.jus.br"?", com cópia para as unidades de auditoria e o gabinete do vice-presidente do TSE (veja Contatos TSE)":"");$("txt").textContent=cur.subject+"\n\n"+cur.text;
 cur.ccAll=to==="protocolo@tse.jus.br"?[cur.cc,...CC_TSE].join(","):cur.cc;$("mail").href="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cur.ccAll)+"&subject="+encodeURIComponent(cur.subject)+"&body="+encodeURIComponent(cur.text.slice(0,1800)+(cur.text.length>1800?"\n\n(texto completo no PDF anexo)":""));
+$("anxesc").textContent=errUf?(errUf==="ZZ"?"do exterior":"do seu estado, "+errNome(errUf)):"de todos os estados";$("anxpag").textContent=errUf?(errUf==="ZZ"?", o exterior":", o seu estado")+" está na página "+ERR[errUf][6]:"";
+{const u="pdf/levantamentos/ac-urna-e-mr-por-estado-e-cidade-2026.pdf";$("anxerr").href=INAPP&&ANDROID?intent(u):u+(errUf?"#page="+ERR[errUf][6]:"")}
 $("imprima").hidden=dest==="ent";$("imprec").hidden=d>=new Date(2027,0,7);$("pdfimpst").textContent="";
 $("imptre").innerHTML=uf&&uf!=="ZZ"?' · <a href="https://www.tre-'+uf.toLowerCase()+'.jus.br/" target="_blank" rel="noopener">Site do TRE-'+uf+'</a>':"";
 acSeq++;$("auto").disabled=false;$("autost").textContent="";$("out").hidden=false;$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
@@ -668,7 +699,8 @@ tab(["Fase","Procedimentos"],met,[44,130]);
 h2("8. Levantamentos técnicos a verificar");
 if(mi.length){txt(LEV_NOTA);
 tab(["Nº","Levantamento","O que foi apontado","O que se pede apurar","Base"],LEV.map((r,i)=>["L"+(i+1),...r]),[9,29,53,55,28],true);
-txt("Para cada levantamento, o relatório conclusivo indicará: confirmado, não confirmado ou inconclusivo, com a evidência usada. Documentos de referência: "+LEV_URL)}else txt("Nenhum levantamento foi incluído neste pedido.");
+txt("Para cada levantamento, o relatório conclusivo indicará: confirmado, não confirmado ou inconclusivo, com a evidência usada. Documentos de referência: "+LEV_URL)}
+txt("Ocorrências de AC URNA e MR a apurar"+(cur.errUf?"":" em todos os estados")+":",{b:1});errResumo(cur.errUf).forEach(x=>txt("- "+x));txt("Quadro, fonte e observações no anexo ao final deste documento.");
 h2("9. Plano de amostragem");
 tab(["Parâmetro","Valor"],[["População",v("pop")||"Total de seções do escopo, conforme dados oficiais"],["Método",v("metodo")||"Amostragem aleatória estratificada por zona, com sorteio público"],["Tamanho",v("amostra")||"Calculado para 95% de confiança e 5% de margem, mais as seções com fatos relatados"],["Confiança e margem",v("conf")||"95% / 5%"],["Seções incluídas por fato",v("secoes")||v("secao")||"-"]],[50,124]);
 h2("10. Cronograma de execução (dias úteis)");
@@ -701,6 +733,11 @@ txt("Dados pessoais serão tratados conforme a LGPD e usados apenas para a audit
 y+=8;need(40);txt("_____________________________________          _____________________________________",{center:1});
 txt((v("nome")||BL)+" - solicitante                    Auditor(a) líder"+(q("pl_lid")?" - "+q("pl_lid"):""),{center:1,s:9});
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já, sem vínculo com o TSE. Revise com assessoria jurídica e com o organismo executor antes de protocolar.",{i:1,s:8,c:[85,85,85]});};
+const buildErros=()=>{const u=cur.errUf;doc.addPage();head();h1("ANEXO - OCORRÊNCIAS DE AC URNA E MR "+(u?(u==="ZZ"?"NO EXTERIOR":"NO ESTADO"):"POR ESTADO"));
+txt("Eleições Gerais de 2026. Número de seções"+(u?" - "+errNome(u):" em cada estado, no Distrito Federal e no exterior")+".",{b:1});
+const ln=(n,a)=>[n,...a.map(nBR)],bd=u?[ln(errNome(u),errVal(u))]:[...Object.keys(ERR).filter(k=>k!=="ZZ").map(k=>ln(errNome(k),errVal(k))),ln("Total Brasil",ERR_BR),ln("Exterior",errVal("ZZ"))];
+tab(["Estado ou área","AC URNA 1º turno","AC URNA 2º turno","MR 1º turno","MR 2º turno (5 a 25/10)","MR só em 25/10"],bd.map(r=>[r[0],r[1],r[3],r[2],r[4],r[5]]),[54,24,24,22,28,22]);
+txt(ERR_NOTA,{s:9});txt("Números por cidade: "+ERR_PDF+(u?" (a partir da página "+ERR[u][6]+")":""),{s:9})};
 const buildRosto=()=>{const uf=v("uf")||cur.ufTre,tse=/@tse\.jus\.br$/i.test(cur.to);
 txt("FOLHA DE ROSTO PARA PROTOCOLO",{b:1,s:16,c:[11,42,111]});
 txt("À Justiça Eleitoral"+(uf?" - "+uf:"")+"\nTribunal Regional Eleitoral ou Cartório da Zona Eleitoral",{b:1,s:11.5});y+=3;
@@ -713,7 +750,7 @@ doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("PARA USO DA JUSTI�
 ["Nº do protocolo: ________________________________________","Recebido em: ____/____/______   às ____:____","Unidade: _______________________________________________","Nome de quem recebeu: ___________________________________"].forEach((t,i)=>doc.text(t,M+5,y+11+i*10));
 doc.setLineWidth(.2);y+=54;doc.addPage();head()};
 head();
-if(mode==="plano")buildPlano();else{const comPlano=true;if(mode==="imprimir")buildRosto();
+if(mode==="plano"){buildPlano();buildErros()}else{const comPlano=true;if(mode==="imprimir")buildRosto();
 doc.setFillColor(255,212,0);doc.rect(M,y,TW,22,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(11,42,111);
 doc.text("COMPROVANTE DO SITE - NÃO É PROTOCOLO DO TSE",M+4,y+6);doc.setFontSize(16);doc.text(cur.code,M+4,y+14);doc.setFontSize(8);doc.setFont("helvetica","normal");
 doc.text(doc.splitTextToSize("Gerado em "+cur.stamp+" | destino: "+cur.to+" | cópia: "+cur.cc,TW-8)[0],M+4,y+19);y+=28;
@@ -779,7 +816,7 @@ tab(["Objeto","Finalidade","Base"],p.obj.map(i=>OBJ[i].slice(0,3)),[74,55,45]);
 h1("PARTE IV - ANEXOS");
 tab(["Nº","Documento"],p.anx.map((i,k)=>[String(k+1),ANX[i]]),[14,160]);
 txt("Documento gerado no navegador pelo site independente Auditoria Urnas 2026 Já (auditoriaurnas2026ja.com.br), sem vínculo com o TSE. Os fatos e dados foram informados por quem preencheu. Revise com assessoria jurídica antes de protocolar.",{i:1,s:8,c:[85,85,85]});}
-if(comPlano){doc.addPage();head();buildPlano();}}
+if(comPlano){doc.addPage();head();buildPlano();}buildErros();}
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);band();doc.setFontSize(7.5);doc.setTextColor(110);doc.setFont("helvetica","normal");doc.text("pág. "+i+" de "+n,W-M,290,{align:"right"})}
 return doc};
 /* ---- navegador interno do Instagram/Facebook: não salva arquivo gerado na página (blob:) ---- */
