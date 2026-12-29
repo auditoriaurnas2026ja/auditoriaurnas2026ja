@@ -136,13 +136,43 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 #txt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
 .cta{display:inline-flex;margin-top:18px;background:var(--y);color:#0b2a6f}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Denúncia internacional — identidade visual em azul mais escuro */
+.denbanner{background:linear-gradient(100deg,#0a1f52,#1b3a8f);border-bottom:4px solid var(--y);color:#fff;padding:14px max(5vw,16px)}
+.denbanner .wrap{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.denbanner .txt{max-width:70ch}
+.denbanner b{display:block;font:800 clamp(17px,2.4vw,23px) Archivo;letter-spacing:-.01em}
+.denbanner p{margin:3px 0 0;font-size:15px;opacity:.95}
+.denbanner .btn{background:var(--y);color:#0a1f52;margin:0;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+nav a.denlink{color:#ffd400;font-weight:700}
+.band.den{background:#0a1f52;color:#eef2fb}
+.band.den h2,.band.den h3{color:#fff}
+.band.den>.wrap>p{max-width:72ch}
+.band.den a{color:#ffd400}
+.band.den .note{color:#c3cde8}
+.band.den .tag{background:#ffd400;color:#0a1f52}
+.denpanel{background:#fff;color:#0f1a14;border-radius:12px;padding:20px 22px;margin:18px 0}
+.denpanel a{color:#0b2a6f}
+.denpanel label{color:#0f1a14}
+.denpanel input,.denpanel textarea{background:#fff;color:#0f1a14;border:1px solid #c3cde8}
+.denpanel input:focus-visible,.denpanel textarea:focus-visible{outline:3px solid #1b3a8f;outline-offset:1px}
+#dn_copy{background:#0a1f52;color:#fff}
+#dn_pdf{background:transparent;color:#0b2a6f;box-shadow:inset 0 0 0 2px #0b2a6f}
+#dn_pre{white-space:pre-wrap;background:#f5f7fc;color:#0f1a14;border:1px solid #c3cde8;border-radius:8px;padding:16px;font:13.5px/1.55 ui-monospace,monospace;max-height:420px;overflow:auto;margin-top:12px}
+.dendest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:14px}
+.dendest .d{background:#102a66;border:1px solid #2a468f;border-top:8px solid #ffd400;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.dendest .d b{font:700 17px Archivo;color:#fff}
+.dendest .d small{color:#c3cde8;font-size:14px;line-height:1.45}
+.dendest .d .btn{background:#ffd400;color:#0a1f52;margin-top:auto;align-self:flex-start}
+.denwarn{display:inline-block;background:#f2c200;color:#0a1f52;font-weight:700;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:4px}
+.denwarn.f{background:#c3cde8}
 </style>
 </head>
 <body>
 <nav aria-label="Seções"><div class="wrap">
 <a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
-<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos</a><a href="#levantamentos">Levantamentos</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
+<a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos</a><a href="#levantamentos">Levantamentos</a><a class="denlink" href="#denuncia">Denúncia internacional</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
 </div></nav>
+<div class="denbanner"><div class="wrap"><div class="txt"><b>🌐 Abra uma denúncia internacional</b><p>Peça, em inglês, canais claros de auditoria das Eleições 2026 a observadores e órgãos internacionais. Carta-modelo pronta, enviada do seu próprio e-mail.</p></div><a class="btn" href="#denuncia">Abrir a denúncia</a></div></div>
 <div id="inapp" hidden style="background:#fff7cc;border-bottom:3px solid #f2c200;color:#0b2a6f;padding:12px 18px"><div style="max-width:1080px;margin:auto"><b>📱 Você está dentro do Instagram ou do Facebook.</b> Aqui o botão de baixar PDF pode não funcionar. Abra o site no navegador do celular <b>antes de preencher</b>. <span id="inappios" hidden>Toque nos <b>três pontinhos (•••)</b> no alto da tela e escolha <b>"Abrir no navegador externo"</b>.</span> <a class="btn" id="inappgo" hidden href="#" style="display:flex;width:fit-content;align-items:center;margin-top:10px">Abrir no navegador</a></div></div>
 
 <header class="hero band" id="inicio"><div class="wrap">
@@ -338,6 +368,31 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 <p>O plano de auditoria gerado pelo formulário pede a apuração dos pontos levantados nestes documentos. Baixe, leia e guarde junto com o seu pedido.</p>
 <p class="note"><b>Leia com atenção:</b> os estudos são de terceiros e este site não refez as contas. Eles apontam dúvidas técnicas a esclarecer. Os próprios autores dizem que os achados não provam, sozinhos, fraude nem alteração de votos.</p>
 <div id="lev"></div>
+</div></section>
+
+<section class="band den" id="denuncia"><div class="wrap">
+<span class="tag">Internacional · carta em inglês</span>
+<h2>Denúncia internacional por transparência e canais de auditoria</h2>
+<p>Carta-modelo <b>em inglês</b> para você, eleitor(a), enviar <b>do seu próprio e-mail</b> a observadores e órgãos internacionais, pedindo canais mais claros e acessíveis para solicitar e obter auditoria independente das Eleições 2026. É um pedido legítimo de transparência: <b>não acusa fraude nem cita pessoas</b>.</p>
+<p class="note"><b>Base honesta:</b> apoia-se no comunicado <b>preliminar</b> do Centro Carter de 27/10/2026, que elogiou a eleição como “bem organizada e transparente” e, ao mesmo tempo, apontou que o sistema de queixas e recursos é complexo, com alto grau de judicialização e decisões contraditórias. O Centro Carter <b>não</b> afirmou que há fraude nem que faltam canais de auditoria. Fontes oficiais: <a href="https://www.cartercenter.org/news/carter-center-election-expert-mission-commends-brazils-democratic-presidential-runoff-election/" target="_blank" rel="noopener">comunicado em inglês</a> · <a href="https://www.cartercenter.org/news/a-missao-de-especialistas-eleitorais-do-carter-center-cumprimenta-a-eleicao-democratica-de-segundo-turno-presidencial-brasileiro/" target="_blank" rel="noopener">em português</a>.</p>
+
+<div class="denpanel">
+<h3>Monte a sua carta</h3>
+<p class="note" style="color:#4b5a51;margin-top:4px">Preencha o que quiser e copie ou baixe a carta pronta. O testemunho é opcional — é a sua confirmação, como eleitor(a), da dificuldade que você teve.</p>
+<div class="grid">
+<label>Seu nome completo<input id="dn_nome" placeholder="para assinar a carta"></label>
+<label>Cidade e estado<input id="dn_cid" placeholder="Ex.: Campinas, SP (opcional)"></label>
+<label>Seu e-mail<input id="dn_mail" type="email" placeholder="para aparecer na carta (opcional)"></label>
+</div>
+<label style="margin-top:12px">Seu testemunho (opcional)<textarea id="dn_test" rows="3" placeholder="Conte, de forma objetiva e verdadeira, que dificuldade você teve para obter informações ou pedir auditoria. Escreva só o que você pode confirmar."></textarea></label>
+<p style="margin:14px 0 0"><button class="btn big" type="button" id="dn_copy">Copiar carta em inglês</button> <button class="btn ghost" type="button" id="dn_pdf">Baixar carta (PDF)</button></p>
+<p class="note" id="dn_st" role="status" style="color:#4b5a51"></p>
+<pre id="dn_pre"></pre>
+</div>
+
+<h3>Para quem enviar</h3>
+<p class="note">Envie <b>do seu próprio e-mail</b>, sem disparo em massa. Alguns destinos não têm um canal próprio para este tema e podem não responder — isso está marcado com <span class="denwarn">pode ser ignorado</span>.</p>
+<div class="dendest" id="dn_dest"></div>
 </div></section>
 
 <section class="band" id="prazos"><div class="wrap">
@@ -860,6 +915,79 @@ try{const pdf=makePdf().output("datauristring").split("base64,")[1];
 const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"solicitar",nome:cur.v.nome,email:cur.cc,cpf:cur.v.cpf,dest:cur.to,subject:cur.subject,text:cur.text,code:cur.code,pdf_b64:pdf,captcha:cap})});
 const j=await r.json().catch(()=>({}));st.textContent=j.msg||j.erro||"Não foi possível enviar agora. Use o envio pelo seu e-mail.";if(!r.ok){$("auto").disabled=false;try{window.turnstile&&turnstile.reset()}catch(e){}}else if(j.id)acompanhar(j.id,st,j.msg)}
 catch(e){st.textContent="Sem conexão com o servidor. Use o envio pelo seu e-mail.";$("auto").disabled=false}});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>($(i)?$(i).value.trim():"");
+const EN="https://www.cartercenter.org/news/carter-center-election-expert-mission-commends-brazils-democratic-presidential-runoff-election/";
+const PT="https://www.cartercenter.org/news/a-missao-de-especialistas-eleitorais-do-carter-center-cumprimenta-a-eleicao-democratica-de-segundo-turno-presidencial-brasileiro/";
+const DEST=[
+["Carter Center","Missão de especialistas que observou a eleição de 2026. Use o formulário de contato oficial.","https://www.cartercenter.org/about/contact-us/","Abrir contato",""],
+["OEA — Observação Eleitoral (DECO)","A OEA teve missão de observação no Brasil em 2026. Departamento de Cooperação e Observação Eleitoral.","https://www.oas.org/en/spa/deco/ACERCA.ASP","Abrir página",""],
+["ONU — OHCHR (Procedimentos Especiais)","Envie informações às relatorias de direitos humanos da ONU (liberdade de expressão, independência do Judiciário).","https://www.ohchr.org/en/special-procedures-human-rights-council","Abrir página",""],
+["Comissão Interamericana — CIDH/OEA","Portal formal de petições. Exige esgotar as vias internas e trata de violação de direitos; serve como registro.","https://www.oas.org/ipsp/","Abrir portal","f"],
+["Casa Branca (EUA)","Só existe um formulário público. Não é canal próprio para queixa sobre eleição de outro país.","https://www.whitehouse.gov/contact/","Abrir formulário","w"],
+["Missão dos EUA no Brasil (embaixada e consulados)","Consulados cuidam de visto e de assistência ao cidadão; não recebem petição sobre auditoria eleitoral.","https://br.usembassy.gov/embassy-consulates/","Abrir página","w"]
+];
+const dest=$("dn_dest");
+if(dest)DEST.forEach(d=>{const c=document.createElement("div");c.className="d";
+const tag=d[4]==="w"?'<span class="denwarn">pode ser ignorado</span>':d[4]==="f"?'<span class="denwarn f">canal formal</span>':'';
+const a=document.createElement("a");a.className="btn";a.href=d[2];a.target="_blank";a.rel="noopener";a.textContent=d[3];
+const b=document.createElement("b");b.textContent=d[0];
+const s=document.createElement("small");s.innerHTML=tag+" "+d[1].replace(/</g,"&lt;");
+c.appendChild(b);c.appendChild(s);c.appendChild(a);dest.appendChild(c);});
+const letter=()=>{
+const nome=v("dn_nome")||"[YOUR FULL NAME]",cid=v("dn_cid"),mail=v("dn_mail"),test=v("dn_test");
+const dt=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
+const from=cid?"a Brazilian voter from "+cid:"a Brazilian voter";
+const L=[];
+L.push("Subject: Appeal for clearer transparency and independent audit channels in Brazil\u2019s 2026 elections");
+L.push("");
+L.push("To whom it may concern,");
+L.push("");
+L.push("I, "+nome+", "+from+", respectfully submit this appeal as a private citizen and a voter in Brazil\u2019s 2026 general elections.");
+L.push("");
+L.push("I am writing to raise a concern about the transparency and, above all, the clarity and accessibility of the channels available to citizens and to the entities legally entitled to oversight for requesting, following and obtaining an independent technical audit of Brazil\u2019s 2026 elections and the related public records.");
+L.push("");
+L.push("In its preliminary statement of 27 October 2026 on the presidential runoff, the Carter Center\u2019s Election Expert Mission described the process as \u201cwell-organized and transparent, with opportunities for scrutiny by political parties and voters.\u201d The same statement also observed that the complaints and appeals system is complex, with a high level of direct judicial involvement, and referred to multiple instances of inconsistent or contradictory decisions by the Superior Electoral Court (TSE), the Federal Supreme Court (STF) and other courts, adding that any evidence-based concerns should be pursued through established legal processes.");
+L.push("");
+L.push("This was a preliminary statement, not the mission\u2019s final report. The Carter Center did not allege fraud and did not state that audit channels are absent. I am not alleging fraud either.");
+L.push("");
+L.push("My concern is practical. For an ordinary voter, and even for the entities legally entitled to request them, the paths to request, track and actually obtain an independent audit of the vote \u2014 and the supporting records, such as event logs, the digital vote record (RDV), the ballot-box bulletins (BU) and technical reports \u2014 are not clear, accessible or consistently answered. I respectfully ask for clearer, publicly documented, accessible and timely mechanisms for transparency and independent auditing, so that any citizen can verify the integrity of the result.");
+if(test){L.push("");L.push("In my own experience as a voter: "+test);}
+L.push("");
+L.push("Therefore, within your mandate, I respectfully ask you to take note of this appeal and to encourage Brazil\u2019s electoral authorities to establish and publicize clear and accessible channels and structures through which citizens and accredited entities can request, follow and obtain independent audits of the elections and the related public records, with transparent criteria and deadlines.");
+L.push("");
+L.push("Thank you for your attention.");
+L.push("");
+L.push("Respectfully,");
+L.push(nome);
+L.push((cid?cid+", ":"")+dt);
+if(mail)L.push(mail);
+L.push("");
+L.push("Sources \u2014 Carter Center preliminary statement, 27 October 2026:");
+L.push("English: "+EN);
+L.push("Portugu\u00eas: "+PT);
+L.push("");
+L.push("This message is sent by an individual voter and is associated with the independent, non-partisan website Auditoria Urnas 2026 J\u00e1 (auditoriaurnas2026ja.com.br), which has no connection to the TSE or to any government body or political party.");
+return L.join("\n");
+};
+const pre=$("dn_pre"),st=$("dn_st");
+const upd=()=>{if(pre)pre.textContent=letter();};
+["dn_nome","dn_cid","dn_mail","dn_test"].forEach(i=>{const e=$(i);if(e)e.addEventListener("input",upd);});
+upd();
+const cp=$("dn_copy");if(cp)cp.addEventListener("click",()=>{const t=letter();
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{st.textContent="Carta copiada. Cole no seu e-mail e envie para um dos destinatários abaixo.";},()=>{st.textContent="Não foi possível copiar sozinho. Selecione o texto abaixo e copie manualmente.";});}
+else{st.textContent="Selecione o texto abaixo e copie manualmente.";}});
+const pb=$("dn_pdf");if(pb)pb.addEventListener("click",()=>{
+if(!window.jspdf){st.textContent="Não foi possível gerar o PDF. Use Copiar carta em inglês.";return;}
+const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=18,TW=W-2*M;let y=18;
+doc.setFillColor(10,31,82);doc.rect(0,0,W,9,"F");doc.setFillColor(255,212,0);doc.rect(0,9,W,2.5,"F");
+y=22;doc.setTextColor(20,20,20);doc.setFont("helvetica","normal");doc.setFontSize(11);
+letter().split("\n").forEach(ln=>{if(ln===""){y+=3.2;return;}doc.splitTextToSize(ln,TW).forEach(sr=>{if(y>284){doc.addPage();y=18;}doc.text(sr,M,y);y+=5.2;});});
+doc.save("carta-internacional-auditoria-2026.pdf");
+st.textContent="PDF gerado. Anexe ou cole o texto no seu e-mail.";});
 }
 </script>
 
