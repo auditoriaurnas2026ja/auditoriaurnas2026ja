@@ -163,6 +163,10 @@ nav a.denlink{color:#ffd400;font-weight:700}
 .dendest .d b{font:700 17px Archivo;color:#fff}
 .dendest .d small{color:#c3cde8;font-size:14px;line-height:1.45}
 .dendest .d .btn{background:#ffd400;color:#0a1f52;margin-top:auto;align-self:flex-start}
+.dendest .d .dnhow{display:block;color:#dfe6f5;border-top:1px solid #2a468f;padding-top:7px;margin-top:4px}
+.dendest .d .mailbtn{background:#fff;color:#0a1f52;margin-top:4px}
+.dendest .d .dnwhy{display:block;color:#c3cde8;font-size:13px;line-height:1.4;margin-top:2px}
+.dendest .d .mailbtn~.btn{margin-top:4px}
 .denwarn{display:inline-block;background:#f2c200;color:#0a1f52;font-weight:700;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:4px}
 .denwarn.f{background:#c3cde8}
 </style>
@@ -399,7 +403,7 @@ nav a.denlink{color:#ffd400;font-weight:700}
 </div>
 
 <h3>Para quem enviar</h3>
-<p class="note">Envie <b>do seu próprio e-mail</b>, sem disparo em massa. Alguns destinos não têm um canal próprio para este tema e podem não responder — isso está marcado com <span class="denwarn">pode ser ignorado</span>.</p>
+<p class="note">Envie <b>do seu próprio e-mail</b>, sem disparo em massa. Só o <b>Centro Carter</b> e a <b>Comissão Interamericana</b> publicam um e-mail oficial de contato — nesses, use o botão <b>"Enviar por e-mail (do seu e-mail)"</b>. Os demais só têm formulário; veja em cada um <b>como registrar e guardar o comprovante</b>. Destinos sem canal próprio para o tema estão marcados com <span class="denwarn">pode ser ignorado</span>.</p>
 <div class="dendest" id="dn_dest"></div>
 </div></section>
 
@@ -931,12 +935,12 @@ const $=i=>document.getElementById(i),v=i=>($(i)?$(i).value.trim():"");
 const EN="https://www.cartercenter.org/news/carter-center-election-expert-mission-commends-brazils-democratic-presidential-runoff-election/";
 const PT="https://www.cartercenter.org/news/a-missao-de-especialistas-eleitorais-do-carter-center-cumprimenta-a-eleicao-democratica-de-segundo-turno-presidencial-brasileiro/";
 const DEST=[
-["Carter Center","Missão de especialistas que observou a eleição de 2026. Use o formulário de contato oficial.","https://www.cartercenter.org/about/contact-us/","Abrir contato",""],
-["OEA — Observação Eleitoral (DECO)","A OEA teve missão de observação no Brasil em 2026. Departamento de Cooperação e Observação Eleitoral.","https://www.oas.org/en/spa/deco/ACERCA.ASP","Abrir página",""],
-["ONU — OHCHR (Procedimentos Especiais)","Envie informações às relatorias de direitos humanos da ONU (liberdade de expressão, independência do Judiciário).","https://www.ohchr.org/en/special-procedures-human-rights-council","Abrir página",""],
-["Comissão Interamericana — CIDH/OEA","Portal formal de petições. Exige esgotar as vias internas e trata de violação de direitos; serve como registro.","https://www.oas.org/ipsp/","Abrir portal","f"],
-["Casa Branca (EUA)","Só existe um formulário público. Não é canal próprio para queixa sobre eleição de outro país.","https://www.whitehouse.gov/contact/","Abrir formulário","w"],
-["Missão dos EUA no Brasil (embaixada e consulados)","Consulados cuidam de visto e de assistência ao cidadão; não recebem petição sobre auditoria eleitoral.","https://br.usembassy.gov/embassy-consulates/","Abrir página","w"]
+["Carter Center","Missão de especialistas que observou a eleição de 2026. E-mail oficial de consultas gerais: info@cartercenter.org. Também há formulário de contato.","https://www.cartercenter.org/about/contact-us/","Abrir contato","","Envie para info@cartercenter.org (ou pelo formulário), colando a carta. Guarde o e-mail enviado e qualquer resposta como comprovante.","info@cartercenter.org"],
+["OEA — Observação Eleitoral","A OEA teve missão de observação no Brasil em 2026. O site oficial não publica e-mail geral; use o canal de contato (endereço e telefone na página).","https://www.oas.org/en/","Abrir site da OEA","","Use o canal de contato da OEA, colando a carta. Guarde a confirmação ou o número de referência que aparecer."],
+["ONU — OHCHR (Procedimentos Especiais)","Envie informações às relatorias de direitos humanos da ONU (liberdade de expressão, independência do Judiciário).","https://www.ohchr.org/en/special-procedures-human-rights-council","Abrir página","","Envie pelo formulário/portal dos procedimentos especiais. Se o portal mostrar um número de referência, guarde-o."],
+["Comissão Interamericana — CIDH/OEA","E-mail oficial de contato: CIDHPortal@oas.org. A petição formal (regras estritas, exige esgotar as vias internas) vai pelo portal.","https://www.oas.org/ipsp/","Abrir portal","f","Para contato geral, envie para CIDHPortal@oas.org colando a carta. Para a petição formal, use o portal, que gera um número de registro — guarde-o.","CIDHPortal@oas.org"],
+["Casa Branca (EUA)","Só existe um formulário público. Não é canal próprio para queixa sobre eleição de outro país.","https://www.whitehouse.gov/contact/","Abrir formulário","w","Envie pelo formulário e guarde a tela de confirmação. Não há número de protocolo oficial."],
+["Missão dos EUA no Brasil (embaixada e consulados)","Consulados cuidam de visto e de assistência ao cidadão; não recebem petição sobre auditoria eleitoral.","https://br.usembassy.gov/","Abrir site","w","Use o formulário de contato do site e guarde a confirmação. Não é canal de petição eleitoral."]
 ];
 const dest=$("dn_dest");
 if(dest)DEST.forEach(d=>{const c=document.createElement("div");c.className="d";
@@ -944,7 +948,11 @@ const tag=d[4]==="w"?'<span class="denwarn">pode ser ignorado</span>':d[4]==="f"
 const a=document.createElement("a");a.className="btn";a.href=d[2];a.target="_blank";a.rel="noopener";a.textContent=d[3];
 const b=document.createElement("b");b.textContent=d[0];
 const s=document.createElement("small");s.innerHTML=tag+" "+d[1].replace(/</g,"&lt;");
-c.appendChild(b);c.appendChild(s);c.appendChild(a);dest.appendChild(c);});
+const how=document.createElement("small");how.className="dnhow";how.innerHTML="<b>Como registrar:</b> "+d[5].replace(/</g,"&lt;");
+c.appendChild(b);c.appendChild(s);c.appendChild(how);
+if(d[6]){const m=document.createElement("button");m.type="button";m.className="btn mailbtn";m.textContent="Enviar por e-mail (do seu e-mail)";m.addEventListener("click",()=>{const subj="Appeal for clearer transparency and independent audit channels in Brazil\u2019s 2026 elections";const body=letter();window.location.href="mailto:"+d[6]+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body.length>1800?body.slice(0,1800)+"\n\n(Full letter: use the \u201cCopiar carta em ingl\u00eas\u201d button on the website.)":body);});c.appendChild(m);
+const w=document.createElement("small");w.className="dnwhy";w.textContent="Vai pelo seu e-mail, não automático pelo site: muitos envios iguais de um só remetente virariam spam e prejudicariam a entrega.";c.appendChild(w);}
+c.appendChild(a);dest.appendChild(c);});
 const letter=()=>{
 const nome=v("dn_nome")||"[YOUR FULL NAME]",cid=v("dn_cid"),mail=v("dn_mail"),test=v("dn_test");
 const dt=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
@@ -963,6 +971,14 @@ L.push("");
 L.push("This was a preliminary statement, not the mission\u2019s final report. The Carter Center did not allege fraud and did not state that audit channels are absent. I am not alleging fraud either.");
 L.push("");
 L.push("My concern is practical. For an ordinary voter, and even for the entities legally entitled to request them, the paths to request, track and actually obtain an independent audit of the vote \u2014 and the supporting records, such as event logs, the digital vote record (RDV), the ballot-box bulletins (BU) and technical reports \u2014 are not clear, accessible or consistently answered. I respectfully ask for clearer, publicly documented, accessible and timely mechanisms for transparency and independent auditing, so that any citizen can verify the integrity of the result.");
+L.push("");
+L.push("To support this appeal, I will send supporting documentation in a follow-up e-mail. It is based on material already published on the independent website Auditoria Urnas 2026 J\u00e1 and on public records. In summary:");
+L.push("\u2014 site-generated receipts of the audit requests made through the website (these are receipts of the website, not official protocols of any authority);");
+L.push("\u2014 reports of anomalies in the voting machines\u2019 public logs, such as the message \u201cfailure to unmount the result media (MR)\u201d recorded in 497,702 of 499,178 polling-station logs in the runoff, and \u201cfailure to unmount the result media\u201d in 212 stations;");
+L.push("\u2014 a question about expired certificates: the certifying authority\u2019s certificate (AC URNA) expired on 18 July 2026, and a third-party study found 54 voting-machine certificates whose validity began after that date, signed with that authority\u2019s key;");
+L.push("\u2014 state-by-state counts of these AC URNA and MR occurrences;");
+L.push("\u2014 an independent technical report and a list of freedom-of-information requests on the vote totalization.");
+L.push("These are open technical questions raised by third-party analyses of public files; they do not, by themselves, demonstrate fraud or any change to the vote totals. I ask only that the competent authorities clarify them.");
 if(test){L.push("");L.push("In my own experience as a voter: "+test);}
 L.push("");
 L.push("Therefore, within your mandate, I respectfully ask you to take note of this appeal and to encourage Brazil\u2019s electoral authorities to establish and publicize clear and accessible channels and structures through which citizens and accredited entities can request, follow and obtain independent audits of the elections and the related public records, with transparent criteria and deadlines.");
