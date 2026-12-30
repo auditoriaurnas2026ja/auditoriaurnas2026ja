@@ -165,6 +165,7 @@ nav a.denlink{color:#ffd400;font-weight:700}
 .dendest .d .btn{background:#ffd400;color:#0a1f52;margin-top:auto;align-self:flex-start}
 .dendest .d .dnhow{display:block;color:#dfe6f5;border-top:1px solid #2a468f;padding-top:7px;margin-top:4px}
 .dendest .d .mailbtn{background:#fff;color:#0a1f52;margin-top:4px}
+.dendest .d .dnwhy{display:block;color:#c3cde8;font-size:13px;line-height:1.4;margin-top:2px}
 .dendest .d .mailbtn~.btn{margin-top:4px}
 .denwarn{display:inline-block;background:#f2c200;color:#0a1f52;font-weight:700;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:4px}
 .denwarn.f{background:#c3cde8}
@@ -949,7 +950,8 @@ const b=document.createElement("b");b.textContent=d[0];
 const s=document.createElement("small");s.innerHTML=tag+" "+d[1].replace(/</g,"&lt;");
 const how=document.createElement("small");how.className="dnhow";how.innerHTML="<b>Como registrar:</b> "+d[5].replace(/</g,"&lt;");
 c.appendChild(b);c.appendChild(s);c.appendChild(how);
-if(d[6]){const m=document.createElement("button");m.type="button";m.className="btn mailbtn";m.textContent="Enviar por e-mail (do seu e-mail)";m.addEventListener("click",()=>{const subj="Appeal for clearer transparency and independent audit channels in Brazil\u2019s 2026 elections";const body=letter();window.location.href="mailto:"+d[6]+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body.length>1800?body.slice(0,1800)+"\n\n(Full letter: use the \u201cCopiar carta em ingl\u00eas\u201d button on the website.)":body);});c.appendChild(m);}
+if(d[6]){const m=document.createElement("button");m.type="button";m.className="btn mailbtn";m.textContent="Enviar por e-mail (do seu e-mail)";m.addEventListener("click",()=>{const subj="Appeal for clearer transparency and independent audit channels in Brazil\u2019s 2026 elections";const body=letter();window.location.href="mailto:"+d[6]+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body.length>1800?body.slice(0,1800)+"\n\n(Full letter: use the \u201cCopiar carta em ingl\u00eas\u201d button on the website.)":body);});c.appendChild(m);
+const w=document.createElement("small");w.className="dnwhy";w.textContent="Vai pelo seu e-mail, não automático pelo site: muitos envios iguais de um só remetente virariam spam e prejudicariam a entrega.";c.appendChild(w);}
 c.appendChild(a);dest.appendChild(c);});
 const letter=()=>{
 const nome=v("dn_nome")||"[YOUR FULL NAME]",cid=v("dn_cid"),mail=v("dn_mail"),test=v("dn_test");
