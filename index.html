@@ -155,7 +155,7 @@ nav a.denlink{color:#ffd400;font-weight:700}
 .denpanel label{color:#0f1a14}
 .denpanel input,.denpanel textarea{background:#fff;color:#0f1a14;border:1px solid #c3cde8}
 .denpanel input:focus-visible,.denpanel textarea:focus-visible{outline:3px solid #1b3a8f;outline-offset:1px}
-#dn_copy{background:#0a1f52;color:#fff}
+#dn_copy,#dn_send{background:#0a1f52;color:#fff}
 #dn_pdf{background:transparent;color:#0b2a6f;box-shadow:inset 0 0 0 2px #0b2a6f}
 #dn_pre{white-space:pre-wrap;background:#f5f7fc;color:#0f1a14;border:1px solid #c3cde8;border-radius:8px;padding:16px;font:13.5px/1.55 ui-monospace,monospace;max-height:420px;overflow:auto;margin-top:12px}
 .dendest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:14px}
@@ -388,6 +388,14 @@ nav a.denlink{color:#ffd400;font-weight:700}
 <p style="margin:14px 0 0"><button class="btn big" type="button" id="dn_copy">Copiar carta em inglês</button> <button class="btn ghost" type="button" id="dn_pdf">Baixar carta (PDF)</button></p>
 <p class="note" id="dn_st" role="status" style="color:#4b5a51"></p>
 <pre id="dn_pre"></pre>
+<div class="densend">
+<h3 style="margin-top:4px">Receber a cópia e o comprovante por e-mail</h3>
+<p class="note" style="color:#4b5a51">O site gera um <b>comprovante</b> e envia a carta para o <b>seu</b> e-mail (preencha o campo acima). Depois <b>você</b> a envia aos órgãos pelos canais oficiais listados abaixo. O comprovante é <b>do site</b> — <b>não é protocolo</b> da ONU, da OEA nem do Centro Carter.</p>
+<div id="dn_ts" style="margin:10px 0"></div>
+<p style="margin:10px 0 0"><button class="btn big" type="button" id="dn_send">Gerar comprovante e receber por e-mail</button></p>
+<div id="dn_receipt" hidden style="margin-top:14px"></div>
+<p class="note" id="dn_sendst" role="status" style="color:#4b5a51"></p>
+</div>
 </div>
 
 <h3>Para quem enviar</h3>
@@ -980,14 +988,52 @@ upd();
 const cp=$("dn_copy");if(cp)cp.addEventListener("click",()=>{const t=letter();
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{st.textContent="Carta copiada. Cole no seu e-mail e envie para um dos destinatários abaixo.";},()=>{st.textContent="Não foi possível copiar sozinho. Selecione o texto abaixo e copie manualmente.";});}
 else{st.textContent="Selecione o texto abaixo e copie manualmente.";}});
-const pb=$("dn_pdf");if(pb)pb.addEventListener("click",()=>{
-if(!window.jspdf){st.textContent="Não foi possível gerar o PDF. Use Copiar carta em inglês.";return;}
+const makeCartaDoc=(code)=>{
 const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=18,TW=W-2*M;let y=18;
 doc.setFillColor(10,31,82);doc.rect(0,0,W,9,"F");doc.setFillColor(255,212,0);doc.rect(0,9,W,2.5,"F");
+if(code){doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text("Auditoria Urnas 2026 Já · comprovante do site (não é protocolo oficial) · "+code,M,6.2);}
 y=22;doc.setTextColor(20,20,20);doc.setFont("helvetica","normal");doc.setFontSize(11);
 letter().split("\n").forEach(ln=>{if(ln===""){y+=3.2;return;}doc.splitTextToSize(ln,TW).forEach(sr=>{if(y>284){doc.addPage();y=18;}doc.text(sr,M,y);y+=5.2;});});
-doc.save("carta-internacional-auditoria-2026.pdf");
+return doc;};
+const pb=$("dn_pdf");if(pb)pb.addEventListener("click",()=>{
+if(!window.jspdf){st.textContent="Não foi possível gerar o PDF. Use Copiar carta em inglês.";return;}
+makeCartaDoc().save("carta-internacional-auditoria-2026.pdf");
 st.textContent="PDF gerado. Anexe ou cole o texto no seu e-mail.";});
+
+const API="https://uvddtclmbvudtdndxwsp.supabase.co/functions/v1/pedido",TS_KEY="0x4AAAAAAGq0V1tGrhhHy30V";
+const hex=async s=>{try{const bu=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(bu)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){let hh=0;for(const ch of s)hh=(hh*31+ch.charCodeAt(0))>>>0;return hh.toString(16).padStart(8,"0").repeat(8);}};
+const p2=n=>String(n).padStart(2,"0");
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+if(API&&TS_KEY&&$("dn_ts"))$("dn_ts").innerHTML='<div class="cf-turnstile" data-sitekey="'+TS_KEY+'" data-language="pt-br"></div>';
+const sb=$("dn_send"),sst=$("dn_sendst"),rc=$("dn_receipt");
+const poll=(id,n)=>{n=n||0;fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"status",id:id})}).then(r=>r.json()).then(j=>{
+if(j.status==="enviado"){sst.innerHTML="<b>✅ ENVIADO</b> para o seu e-mail ("+v("dn_mail")+"). Agora envie a carta aos órgãos pelos canais oficiais abaixo.";return;}
+if(j.status==="falhou"){sst.textContent="Não foi possível enviar a cópia. Use Copiar carta em inglês ou Baixar carta (PDF).";return;}
+if(j.status==="expirado"){sst.textContent="O link de confirmação expirou. Gere o comprovante de novo.";return;}
+if(n<240)setTimeout(()=>poll(id,n+1),n<20?10000:30000);}).catch(()=>{if(n<240)setTimeout(()=>poll(id,n+1),30000);});};
+if(sb)sb.addEventListener("click",async()=>{
+const mail=v("dn_mail");
+if(!emailOk(mail)){sst.textContent="Preencha o seu e-mail no campo acima para receber a cópia e o comprovante.";const em=$("dn_mail");if(em)em.focus();return;}
+if(!window.jspdf){sst.textContent="Não foi possível gerar o PDF neste navegador. Use Copiar carta em inglês.";return;}
+const cap=(($("dn_ts")||document).querySelector('[name="cf-turnstile-response"]')||{}).value||"";
+if(TS_KEY&&!cap){sst.textContent="Marque a verificação \u201cnão sou um robô\u201d acima.";return;}
+sb.disabled=true;sst.textContent="Enviando...";
+try{
+const d=new Date(),stamp=d.toLocaleString("pt-BR"),cartaEN=letter();
+const h=await hex("AUJI26|"+mail+"|"+cartaEN+"|"+d.toISOString());
+const code="AUJI26-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+h.slice(0,8).toUpperCase();
+const foot="\n\n---\nCOMPROVANTE DO SITE: "+code+"\nGerado em "+stamp+". Impressão digital SHA-256: "+h+"\nEste comprovante registra apenas que você gerou esta carta no site Auditoria Urnas 2026 Já, que é independente e apartidário. NÃO é protocolo da ONU, da OEA, do Centro Carter nem de nenhum órgão. Para a carta chegar aos órgãos, você precisa enviá-la pelos canais oficiais listados nesta seção, do seu próprio e-mail.";
+const subject="Sua carta internacional de auditoria — cópia e comprovante "+code;
+const text="Esta é a sua cópia da carta internacional (em inglês) gerada no site Auditoria Urnas 2026 Já. A carta completa está abaixo e no PDF em anexo. Envie-a aos órgãos pelos canais oficiais listados na seção.\n\n"+cartaEN+foot;
+const pdf=makeCartaDoc(code).output("datauristring").split("base64,")[1];
+const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"solicitar",nome:v("dn_nome")||"Eleitor(a)",email:mail,cpf:"",dest:mail,subject:subject,text:text,code:code,pdf_b64:pdf,captcha:cap})});
+const j=await r.json().catch(()=>({}));
+if(!r.ok){sst.textContent=j.msg||j.erro||"Não foi possível enviar agora. Use Copiar carta em inglês ou Baixar carta (PDF).";sb.disabled=false;try{window.turnstile&&turnstile.reset();}catch(e){}return;}
+rc.hidden=false;rc.innerHTML='<div class="receipt" style="display:block"><span>Comprovante do site · não é protocolo da ONU, da OEA nem do Centro Carter</span><b>'+code+'</b><small>Gerado em '+stamp+' · SHA-256 '+h.slice(0,16)+'…</small></div>';
+sst.innerHTML="<b>📩 Falta 1 passo: confirme no seu e-mail.</b> Enviamos um link de confirmação para "+mail+" (olhe também no Spam ou Lixo eletrônico). Depois de confirmar, a carta chega ao seu e-mail; então envie-a aos órgãos pelos canais oficiais abaixo.";
+if(j.id)poll(j.id);
+}catch(e){sst.textContent="Sem conexão com o servidor. Use Copiar carta em inglês ou Baixar carta (PDF).";sb.disabled=false;}
+});
 }
 </script>
 
