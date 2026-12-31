@@ -144,6 +144,18 @@ button.btn{border:0;cursor:pointer;font:700 16px "Source Sans 3",sans-serif;marg
 .denbanner p{margin:3px 0 0;font-size:15px;opacity:.95}
 .denbanner .btn{background:var(--y);color:#0a1f52;margin:0;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 nav a.denlink{color:#ffd400;font-weight:700}
+.petbanner{background:#ffd400;color:#0a1f52;padding:16px max(5vw,16px);border-bottom:4px solid #00843d}
+.petbanner .wrap{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap;justify-content:center}
+.petbanner .txt{max-width:62ch;flex:1 1 300px}
+.petbanner b{display:block;font:800 clamp(19px,2.8vw,26px)/1.2 Archivo;letter-spacing:-.01em}
+.petbanner p{margin:5px 0 0;font-size:16px;line-height:1.45}
+.petbanner .acts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.petbanner .btn{background:#0a1f52;color:#fff;margin:0}
+.petbanner .acts a:not(.btn){color:#0a1f52;font-weight:700}
+.petcard{background:#fff;color:#14213d;border-left:8px solid #ffd400;border-radius:10px;padding:20px 22px;margin:22px 0;max-width:820px}
+.band.den .petcard h3{color:#0a1f52;margin:0 0 6px}
+.petcard ul{margin:8px 0 12px;padding-left:22px}.petcard li{margin:4px 0}
+.band.den .petcard .btn{background:#0a1f52;color:#fff}.band.den .petcard .note{color:#4b5a51}
 .band.den{background:#0a1f52;color:#eef2fb}
 .band.den h2,.band.den h3{color:#fff}
 .band.den>.wrap>p{max-width:72ch}
@@ -177,6 +189,7 @@ nav a.denlink{color:#ffd400;font-weight:700}
 <a class="brand" href="#inicio"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="2" fill="#00843d"/><path d="M13 2 24 9 13 16 2 9z" fill="#ffd400"/><circle cx="13" cy="9" r="4.2" fill="#0b2a6f"/></svg>Auditoria Urnas 2026 Já</a>
 <a href="#pedido">Fazer meu pedido</a><a href="#quem">Quem pode pedir</a><a href="#passos">Passo a passo</a><a href="#modelos">Modelos</a><a href="#levantamentos">Levantamentos</a><a class="denlink" href="#denuncia">Denúncia internacional</a><a href="#prazos">Prazos</a><a href="#contatos">Contatos TSE</a><a href="#normas">Normas</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Privacidade</a>
 </div></nav>
+<div class="petbanner"><div class="wrap"><div class="txt"><b>Petição enviada à Comissão Interamericana de Direitos Humanos (CIDH)</b><p>Ela relata a falta de canais claros para pedir auditoria das Eleições 2026. Não afirma que houve fraude. Qualquer pessoa pode baixar e ler.</p></div><div class="acts"><a class="btn petdl" href="pdf/peticao-cidh-canais-de-auditoria-2026.pdf" target="_blank" rel="noopener">Baixar a petição (PDF)</a><a href="#peticao">Ver resumo em português</a></div></div></div>
 <div class="denbanner"><div class="wrap"><div class="txt"><b>🌐 Abra uma denúncia internacional</b><p>Peça, em inglês, canais claros de auditoria das Eleições 2026 a observadores e órgãos internacionais. Carta-modelo pronta, enviada do seu próprio e-mail.</p></div><a class="btn" href="#denuncia">Abrir a denúncia</a></div></div>
 <div id="inapp" hidden style="background:#fff7cc;border-bottom:3px solid #f2c200;color:#0b2a6f;padding:12px 18px"><div style="max-width:1080px;margin:auto"><b>📱 Você está dentro do Instagram ou do Facebook.</b> Aqui o botão de baixar PDF pode não funcionar. Abra o site no navegador do celular <b>antes de preencher</b>. <span id="inappios" hidden>Toque nos <b>três pontinhos (•••)</b> no alto da tela e escolha <b>"Abrir no navegador externo"</b>.</span> <a class="btn" id="inappgo" hidden href="#" style="display:flex;width:fit-content;align-items:center;margin-top:10px">Abrir no navegador</a></div></div>
 
@@ -380,6 +393,22 @@ nav a.denlink{color:#ffd400;font-weight:700}
 <h2>Denúncia internacional por transparência e canais de auditoria</h2>
 <p>Carta-modelo <b>em inglês</b> para você, eleitor(a), enviar <b>do seu próprio e-mail</b> a observadores e órgãos internacionais, pedindo canais mais claros e acessíveis para solicitar e obter auditoria independente das Eleições 2026. É um pedido legítimo de transparência: <b>não acusa fraude nem cita pessoas</b>.</p>
 <p class="note"><b>Base honesta:</b> apoia-se no comunicado <b>preliminar</b> do Centro Carter de 27/10/2026, que elogiou a eleição como “bem organizada e transparente” e, ao mesmo tempo, apontou que o sistema de queixas e recursos é complexo, com alto grau de judicialização e decisões contraditórias. O Centro Carter <b>não</b> afirmou que há fraude nem que faltam canais de auditoria. Fontes oficiais: <a href="https://www.cartercenter.org/news/carter-center-election-expert-mission-commends-brazils-democratic-presidential-runoff-election/" target="_blank" rel="noopener">comunicado em inglês</a> · <a href="https://www.cartercenter.org/news/a-missao-de-especialistas-eleitorais-do-carter-center-cumprimenta-a-eleicao-democratica-de-segundo-turno-presidencial-brasileiro/" target="_blank" rel="noopener">em português</a>.</p>
+
+<div class="petcard" id="peticao">
+<h3>Petição enviada à CIDH em 30/12/2026</h3>
+<p>Um cidadão brasileiro apresentou à Comissão Interamericana de Direitos Humanos, órgão da OEA, uma petição sobre a dificuldade de pedir auditoria das Eleições 2026. O documento tem 9 páginas, está em inglês e leva o número 0000120987.</p>
+<p><b>O que a petição pede à Comissão:</b></p>
+<ul>
+<li>examinar os obstáculos que os cidadãos encontram para pedir auditoria;</li>
+<li>pedir ao Brasil esclarecimentos sobre os canais oficiais e se eles funcionam;</li>
+<li>avaliar a necessidade de preservar urnas, lacres, certificados digitais, mídias e registros (logs);</li>
+<li>considerar recomendar mais prazo para os pedidos de auditoria;</li>
+<li>avaliar se houve violação de direitos previstos na Convenção Americana.</li>
+</ul>
+<p>A petição diz que seu objetivo não é afirmar que houve fraude, e sim garantir acesso à fiscalização.</p>
+<p><a class="btn petdl" href="pdf/peticao-cidh-canais-de-auditoria-2026.pdf" target="_blank" rel="noopener">Baixar a petição (PDF)</a></p>
+<p class="note">O número identifica o formulário. Ele não significa que a CIDH aceitou ou analisou o caso. Esta é uma cópia pública, com os dados pessoais do autor removidos.</p>
+</div>
 
 <div class="denpanel">
 <h3>Monte a sua carta</h3>
@@ -895,7 +924,7 @@ return doc};
 /* ---- navegador interno do Instagram/Facebook: não salva arquivo gerado na página (blob:) ---- */
 const UA=navigator.userAgent,INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(UA),ANDROID=/Android/i.test(UA);
 const intent=u=>{const x=new URL(u,location.href);return "intent://"+x.host+x.pathname+x.search+x.hash.replace("#","%23")+"#Intent;scheme="+x.protocol.slice(0,-1)+";action=android.intent.action.VIEW;S.browser_fallback_url="+encodeURIComponent(x.href)+";end"};
-if(INAPP){$("inapp").hidden=false;if(ANDROID){const go=$("inappgo");go.href=intent(location.pathname);go.hidden=false;document.querySelectorAll('#docs a[href^="pdf/"],#lev a[href],#laidl').forEach(a=>{a.href=intent(a.getAttribute("href"))})}else $("inappios").hidden=false}
+if(INAPP){$("inapp").hidden=false;if(ANDROID){const go=$("inappgo");go.href=intent(location.pathname);go.hidden=false;document.querySelectorAll('#docs a[href^="pdf/"],#lev a[href],#laidl,.petdl').forEach(a=>{a.href=intent(a.getAttribute("href"))})}else $("inappios").hidden=false}
 const baixar=async(mode,nome,st)=>{const s=$(st);s.textContent="";
 if(!window.jspdf){s.textContent="Não foi possível carregar o gerador de PDF. Atualize a página e tente de novo, ou use Copiar texto.";return}
 let doc;try{doc=makePdf(mode)}catch(e){console.error(e);s.textContent="Não foi possível gerar o PDF. Use Copiar texto ou o envio automático.";return}
